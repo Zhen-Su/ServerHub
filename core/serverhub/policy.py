@@ -3,6 +3,7 @@ import logging
 
 from django.utils import timezone
 from rest_framework.exceptions import PermissionDenied
+from users.models import User
 
 from .common import lock_asset
 from .health import health_data
@@ -20,11 +21,13 @@ def check_access(asset, user, stage):
     if stage == 'session':
         # SessionSerializer holds this transaction until the INSERT commits.
         # A concurrent claim either sees this session or blocks its creation.
+        # Lock the user first, in the same order as booking/deactivation.
+        user = User.objects.select_for_update(no_key=True).filter(pk=user.pk).first()
         asset = lock_asset(asset.pk)
     pool = PoolAsset.objects.filter(asset_id=asset.pk).first()
     if not pool or not asset.is_active:
         deny('服务器不在可用资源池')
-    if not user.is_valid:
+    if not user or not user.is_valid:
         deny('该账号已停用或过期')
     pool.asset = asset
     if health_data(pool)['host'] != 'online':
