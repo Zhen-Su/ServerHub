@@ -35,6 +35,7 @@ resource_api = [
 ]
 
 api_v1 = resource_api + [
+    path('serverhub/', include('serverhub.urls')),
     path('prometheus/metrics/', api.PrometheusMetricsApi.as_view()),
     path('search/', api.GlobalSearchView.as_view()),
 ]

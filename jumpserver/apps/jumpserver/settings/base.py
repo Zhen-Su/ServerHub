@@ -131,6 +131,7 @@ DATA_UPLOAD_MAX_MEMORY_SIZE = CONFIG.DATA_UPLOAD_MAX_MEMORY_SIZE
 
 INSTALLED_APPS = [
     'orgs.apps.OrgsConfig',
+    'serverhub',
     'users.apps.UsersConfig',
     'assets.apps.AssetsConfig',
     'accounts.apps.AccountsConfig',
@@ -256,8 +257,9 @@ elif SESSION_COOKIE_DOMAIN is not None:
     SESSION_COOKIE_NAME_PREFIX = SESSION_COOKIE_DOMAIN.split('.')[0]
 else:
     SESSION_COOKIE_NAME_PREFIX = 'jms_'
-CSRF_COOKIE_NAME = '{}csrftoken'.format(SESSION_COOKIE_NAME_PREFIX)
-SESSION_COOKIE_NAME = '{}sessionid'.format(SESSION_COOKIE_NAME_PREFIX)
+# Keep the portal session separate from other applications on the same host.
+CSRF_COOKIE_NAME = 'sh_csrf'
+SESSION_COOKIE_NAME = 'sh_sessionid'
 
 SESSION_COOKIE_AGE = CONFIG.SESSION_COOKIE_AGE
 SESSION_SAVE_EVERY_REQUEST = False
