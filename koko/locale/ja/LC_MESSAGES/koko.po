@@ -1,0 +1,1361 @@
+msgid ""
+msgstr ""
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: JumpServer i18n migration\n"
+
+msgid "End session"
+msgstr "セッションを終了"
+
+msgid "Koko session ended."
+msgstr "Koko セッションを終了しました。"
+
+msgid "Connection failed"
+msgstr "接続に失敗しました"
+
+msgid "⊘ Cannot connect"
+msgstr "⊘ 接続不可"
+
+msgid "No assets in this node"
+msgstr "このノードに資産はありません"
+
+msgid "[number] Select"
+msgstr "[番号] 資産を選択"
+
+msgid "No permitted connection protocol is available for asset %s. Check its protocols and authorization rules."
+msgstr "資産 %s に利用可能な許可済み接続プロトコルがありません。資産のプロトコルと認可ルールを確認してください。"
+
+msgid "Asset %s has no available login account."
+msgstr "資産 %s に利用可能なログインアカウントがありません。"
+
+msgid "Cannot connect to this asset."
+msgstr "この資産には接続できません。"
+
+msgid "Cannot connect: asset disabled."
+msgstr "資産が無効のため接続できません。"
+
+msgid "Cannot connect: unsupported protocol (%s)."
+msgstr "非対応のプロトコル（%s）のため接続できません。"
+
+msgid "Cannot connect: no supported protocol."
+msgstr "対応プロトコルがないため接続できません。"
+
+msgid "Authorization tree unavailable. Type r to retry."
+msgstr "認可ツリーを読み込めません。r を入力して再試行してください。"
+
+msgid "Assets unavailable. Return and retry."
+msgstr "資産を読み込めません。戻って再試行してください。"
+
+msgid "Invalid number"
+msgstr "番号が無効です"
+
+msgid "No nodes"
+msgstr "ノードがありません"
+
+msgid "View all assets"
+msgstr "すべての資産を表示"
+
+msgid "View authorization tree"
+msgstr "権限ツリーを表示"
+
+msgid "View type tree"
+msgstr "種類別ツリーを表示"
+
+msgid "View favorites tree"
+msgstr "お気に入りツリーを表示"
+
+msgid "Back to assets"
+msgstr "資産一覧に戻る"
+
+msgid "Back to protocols"
+msgstr "プロトコル一覧に戻る"
+
+msgid "Back to account list"
+msgstr "アカウント一覧に戻る"
+
+msgid "Back to language selection"
+msgstr "言語選択に戻る"
+
+msgid "Back to help"
+msgstr "ヘルプに戻る"
+
+msgid "Back to authorization tree"
+msgstr "権限ツリーに戻る"
+
+msgid "Back to type tree"
+msgstr "種類別ツリーに戻る"
+
+msgid "Back to favorites tree"
+msgstr "お気に入りツリーに戻る"
+
+msgid "Invalid input."
+msgstr "入力が無効です。"
+
+msgid "Choose a number on this page."
+msgstr "このページに表示された番号を選択してください。"
+
+msgid "Select 1-%d"
+msgstr "1～%d を入力して選択"
+
+msgid "[number] View assets"
+msgstr "[番号] 資産を表示"
+
+msgid "Enter a search term"
+msgstr "検索語を入力してください。"
+
+msgid "Search condition already included: %s"
+msgstr "検索条件は追加済みです：%s"
+
+msgid "Failed to load type tree. Try again."
+msgstr "種類ツリーを読み込めません。再試行してください。"
+
+msgid "Enter {key} to view all assets"
+msgstr "{key} を入力してすべての資産を表示"
+
+msgid "Enter {key} to view the authorization tree"
+msgstr "{key} を入力して権限ツリーを表示"
+
+msgid "Enter {key} to view the type tree"
+msgstr "{key} を入力して種類別ツリーを表示"
+
+msgid "Enter {key} to view the favorites tree"
+msgstr "{key} を入力してお気に入りツリーを表示"
+
+msgid "Enter {key} to change the interface language"
+msgstr "{key} を入力して表示言語を切り替え"
+
+msgid "Enter {key} to view help"
+msgstr "{key} を入力してヘルプを表示"
+
+msgid "Enter {key} to end this session"
+msgstr "{key} を入力してこのセッションを終了"
+
+msgid "[number] Select an asset"
+msgstr "[番号] 接続する資産を選択"
+
+msgid "[number] View assets in this node"
+msgstr "[番号] このノードの資産を表示"
+
+msgid "Refresh authorization tree"
+msgstr "権限ツリーを更新"
+
+msgid "[number] Switch language"
+msgstr "[番号] 言語を切り替え"
+
+msgid "[number] Select an account"
+msgstr "[番号] アカウントを選択"
+
+msgid "[number] Select a protocol"
+msgstr "[番号] プロトコルを選択"
+
+msgid "Previous page"
+msgstr "前のページ"
+
+msgid "Next page"
+msgstr "次のページ"
+
+msgid "View help"
+msgstr "ヘルプを表示"
+
+msgid "Failed to load favorites tree. Try again."
+msgstr "お気に入りツリーを読み込めません。再試行してください。"
+
+msgid "\t%2d) Enter {{.GreenBoldColor}}%s{{.ColorEnd}} to %s%s"
+msgstr "%d) {{.GreenBoldColor}}%s{{.ColorEnd}} を入力して%sを実行してください%s"
+
+msgid "%s approved"
+msgstr "%s 承認されました"
+
+msgid "%s protocol client not installed."
+msgstr "%s プロトコルのクライアントがインストールされていません。"
+
+msgid "%s rejected"
+msgstr "%s は拒否されました"
+
+msgid "ACL reject"
+msgstr "今回のログインは拒否されました。理由はアクセス制御ポリシーによる制限です"
+
+msgid "Account <%s> and asset <%s> protocol are inconsistent."
+msgstr "システムユーザー<%s>と資産<%s>の協定が一致しません"
+
+msgid "ActionPerm"
+msgstr "操作権限"
+
+msgid "Address"
+msgstr "アドレス"
+
+msgid "AlreadyExistsPleaseRename"
+msgstr "ファイルは既に存在します。名前を変更してください"
+
+msgid "Announcement: "
+msgstr "お知らせ："
+
+msgid "Authentication failed"
+msgstr "認証に失敗しました（ユーザー名またはパスワードが間違っています）。"
+
+msgid "AvailableShortcutKey"
+msgstr "使用可能なショートカット"
+
+msgid "Back: B/b"
+msgstr "戻る：B/b"
+
+msgid "Cancel confirm"
+msgstr "ログインの確認をキャンセル"
+
+msgid "Cancel to login asset or max 3 retry"
+msgstr "資産のログインをキャンセルするか、3回の再試行を行う。"
+
+msgid "CancelFileUpload"
+msgstr "ファイルアップロードをキャンセルする"
+
+msgid "CaseSensitive"
+msgstr "大文字と小文字を区別"
+
+msgid "Clone Connect"
+msgstr "ウィンドウをコピー"
+
+msgid "Close All Tabs"
+msgstr "すべてを閉じる"
+
+msgid "Close Current Tab"
+msgstr "現在を閉じる"
+
+msgid "Command `%s` is forbidden"
+msgstr "コマンド `%s` は禁止されています ..."
+
+msgid "Comment"
+msgstr "備考"
+
+msgid "ConfirmBtn"
+msgstr "確定"
+
+msgid "ConfirmDelete"
+msgstr "このファイルを削除してもよろしいですか？"
+
+msgid "Connect idle more than %d minutes, disconnect"
+msgstr "アイドル時間が%d分を超えたため、接続が切断されました"
+
+msgid "Connect with api server failed"
+msgstr "APIサービスに接続に失敗しました"
+
+msgid "Connecting to %s@%s"
+msgstr "%s@%s に接続中…"
+
+msgid "Connecting to Database %s"
+msgstr "データベース %s への接続を開始します。"
+
+msgid "Connecting to Kubernetes %s"
+msgstr "Kubernetes %s への接続を開始します"
+
+msgid "Connecting to Kubernetes %s container %s"
+msgstr "Kubernetes %s コンテナ %s に接続を開始します"
+
+msgid "Connection refused"
+msgstr "ネットワーク接続がありません（接続が拒否されました）"
+
+msgid "CopyLink"
+msgstr "リンクと認証コードのコピー"
+
+msgid "CopyShareURLSuccess"
+msgstr "レプリケーション共有住所成功"
+
+msgid "Core API failed"
+msgstr "Core APIにエラーが発生しました"
+
+msgid "Could copy website URL to notify reviewers: %s"
+msgstr "コピー可能な監査アドレス、監査人に通知：%s"
+
+msgid "Create k8s client err: %s"
+msgstr "k8s クライアントエラーの作成：%s"
+
+msgid "CreateFolder"
+msgstr "フォルダーを作成"
+
+msgid "CreateLink"
+msgstr "リンクを作成する"
+
+msgid "CreateSuccess"
+msgstr "作成に成功しました"
+
+msgid "CurrentUser"
+msgstr "現在のユーザー"
+
+msgid "Custom Setting"
+msgstr "カスタム設定"
+
+msgid "DangerWarning"
+msgstr "これは危険な操作です"
+
+msgid "Delete"
+msgstr "削除"
+
+msgid "DownArrow"
+msgstr "下向き矢印"
+
+msgid "Download"
+msgstr "ダウンロード"
+
+msgid "DownloadProgress"
+msgstr "ダウンロード進捗"
+
+msgid "DownloadSuccess"
+msgstr "ダウンロードに成功しました"
+
+msgid "Downloading"
+msgstr "ダウンロード中"
+
+msgid "Dynamic"
+msgstr "動的アカウント"
+
+msgid "EndFileTransfer"
+msgstr "ファイル転送終了"
+
+msgid "Enter ID number directly login, multiple search use // + field, such as: //16"
+msgstr "ヒント：資産IDを入力して直接ログイン、二次検索には // + フィールドを使用します。例：//192"
+
+msgid "ExceedTransferSize"
+msgstr "最大転送サイズを超えています"
+
+msgid "Expand"
+msgstr "展開"
+
+msgid "ExpiredTime"
+msgstr "有効期限"
+
+msgid "Face ACL is not supported yet. Please use the WebTerminal to connect the asset."
+msgstr "この端末は顔認証アクセスルールをサポートしていません。web端末でのログインを使用してください"
+
+msgid "Face verification is not supported yet. Please use the WebTerminal to connect the asset."
+msgstr "この端末は顔認識認証をサポートしていません。ウェブ端末を使用してログインしてください。"
+
+msgid "FailedCreateConnection"
+msgstr "接続の作成に失敗しました"
+
+msgid "File transfer error, file transfer interrupted"
+msgstr "ファイル転送エラー、ファイル転送が中断されました"
+
+msgid "FileAlreadyExists"
+msgstr "ファイルは既に存在します"
+
+msgid "FileListError"
+msgstr "ファイルリスト情報の取得に失敗しました"
+
+msgid "FileManagement"
+msgstr "ファイル"
+
+msgid "FileManagementExpired"
+msgstr "現在のファイル管理セッションは期限切れです。"
+
+msgid "FileManagerTokenTimeout"
+msgstr "ファイル管理者のトークンがタイムアウトしました"
+
+msgid "FileTransferInterrupted"
+msgstr "ファイル転送が中断されました"
+
+msgid "FileUploadInterrupted"
+msgstr "ファイルアップロードが中断されました"
+
+msgid "Format"
+msgstr "フォーマット"
+
+msgid "General"
+msgstr "汎用"
+
+msgid "Get auth password failed"
+msgstr "認証トークンの取得に失敗しました"
+
+msgid "GetFileManagerTokenTimeOut"
+msgstr "ファイル管理トークンの取得がタイムアウトしました"
+
+msgid "GetShareUser"
+msgstr "ユーザー名の入力"
+
+msgid "HandleTask does not support protocol %s, please use web terminal to access"
+msgstr "この端末は %s プロトコルをサポートしていません。Web端末でログインしてください"
+
+msgid "Hostname"
+msgstr "ホスト名"
+
+msgid "Hotkeys"
+msgstr "ショートカットキー"
+
+msgid "ID"
+msgstr "ID"
+
+msgid "Number"
+msgstr "番号"
+
+msgid "Sequence"
+msgstr "番号"
+
+msgid "Secondary search: // + IP, hostname, or comment, e.g. //192"
+msgstr "二次検索：// + IP、ホスト名、またはコメント（例：//192）"
+
+msgid "Connect asset: enter number and press Enter"
+msgstr "資産に接続：番号を入力して Enter"
+
+msgid "Show help: enter ? and press Enter"
+msgstr "ヘルプ表示：? を入力して Enter"
+
+msgid "Asset range: %s  [b] Previous page  [n/Enter] Next page"
+msgstr "資産範囲：%s  [b] 前のページ  [n/Enter] 次のページ"
+
+msgid "Node path: %s"
+msgstr "ノードパス：%s"
+
+msgid "Asset type: %s"
+msgstr "資産タイプ：%s"
+
+msgid "Favorite path: %s"
+msgstr "お気に入りパス：%s"
+
+msgid "Search guide: //keyword (refine) · /keyword (new global search) · IP/hostname/comment"
+msgstr "検索ガイド：//キーワード（絞り込み） · /キーワード（全体を再検索） · IP/ホスト名/備考"
+
+msgid "Current search: %s"
+msgstr "現在の検索：%s"
+
+msgid "Current asset: %s"
+msgstr "現在の資産：%s"
+
+msgid "Select account: enter number and press Enter"
+msgstr "アカウント選択：番号を入力して Enter"
+
+msgid "Back: [b] + Enter"
+msgstr "戻る：[b] + Enter"
+
+msgid "Select language: enter number and press Enter; the choice is saved"
+msgstr "言語を選択：番号を入力して Enter、選択内容は保存されます"
+
+msgid "Select protocol: enter number and press Enter"
+msgstr "プロトコルを選択：番号を入力して Enter"
+
+msgid "Tree progress: %d/%d"
+msgstr "ツリー進捗：%d/%d"
+
+msgid "Browse tree: [enter] next line · [space] next page"
+msgstr "ツリー：[enter] 次の行 · [space] 次のページ"
+
+msgid "View assets: [%c + number] + Enter"
+msgstr "資産を表示：[%c + 番号] + Enter"
+
+msgid "Refresh authorization tree: [r] + Enter"
+msgstr "認可ツリーを更新：[r] + Enter"
+
+msgid "// + IP, Hostname, Comment"
+msgstr "// + IP、ホスト名、コメント"
+
+msgid "search within the current tree scope"
+msgstr "現在のツリー範囲内を検索"
+
+msgid "authorization tree"
+msgstr "認可ツリーを表示"
+
+msgid "type tree"
+msgstr "タイプツリーを表示"
+
+msgid "favorite tree"
+msgstr "お気に入りツリーを表示"
+
+msgid "Type: [ Number.Name(Asset amount) ]"
+msgstr "タイプ：[ 番号.名前(資産数) ]"
+
+msgid "Favorite: [ Number.Name(Asset amount) ]"
+msgstr "お気に入り：[ 番号.名前(資産数) ]"
+
+msgid "InputVerifyCode"
+msgstr "認証コードを入力してください"
+
+msgid "Invalid ID"
+msgstr "無効なID"
+
+msgid "JoinShare"
+msgstr "共有セッションに参加"
+
+msgid "JoinedWithSuccess"
+msgstr "正常に参加しました"
+
+msgid "KubernetesManagement"
+msgstr "Kubernetes 管理"
+
+msgid "LastModified"
+msgstr "最終修正時間"
+
+msgid "LeaveShare"
+msgstr "共有セッションから退出"
+
+msgid "LeftArrow"
+msgstr "戻る矢印"
+
+msgid "LinkAddr"
+msgstr "リンクのアドレス"
+
+msgid "List"
+msgstr "リスト"
+
+msgid "Manual"
+msgstr "手動アカウント"
+
+msgid "MatchWholeWords"
+msgstr "完全一致"
+
+msgid "Minute"
+msgstr "分"
+
+msgid "Minutes"
+msgstr "分"
+
+msgid "Must be auto login account for %s"
+msgstr "自動ログインアカウントである必要があります %s"
+
+msgid "Must be unique account for %s"
+msgstr "唯一のアカウントである必要があります %s"
+
+msgid "Must be unique asset for %s"
+msgstr "は一意の資産でなければなりません %s"
+
+msgid "MustOneFile"
+msgstr "ファイルを1つだけ選択できます"
+
+msgid "MustSelectOneFile"
+msgstr "ファイルを選択する必要があります"
+
+msgid "Name"
+msgstr "名前"
+
+msgid "Need ACL review, continue? (y/n): "
+msgstr "の审核が必要です。続けますか？(y/n):"
+
+msgid "Need ticket confirm to execute command, already send email to the reviewers"
+msgstr "実行の再確認には作業命令が必要です。審査者にメール通知が送信されました"
+
+msgid "Need ticket confirm to login, already send email to the reviewers"
+msgstr "チケットログインの再確認が必要で、監査人にメール通知が送信されました"
+
+msgid "NewFolder"
+msgstr "新しいフォルダー"
+
+msgid "No Account found."
+msgstr "アカウントが見つかりません"
+
+msgid "No Assets"
+msgstr "資産がありません"
+
+msgid "No Databases"
+msgstr "データベースがありません"
+
+msgid "No found asset"
+msgstr "一致する資産が見つかりません %s"
+
+msgid "No kubernetes"
+msgstr "kubernetesがありません"
+
+msgid "No protocol found."
+msgstr "プロトコルがありません。"
+
+msgid "No route to host"
+msgstr "ネットワーク不通（ルーティング不通）"
+
+msgid "NoActiveTerminalTabFound"
+msgstr "アクティブな端末タブが見つかりませんでした"
+
+msgid "NoData"
+msgstr "データがありません"
+
+msgid "NoLink"
+msgstr "住所なし"
+
+msgid "NoRunningTerminalFound"
+msgstr "実行中のターミナルが見つかりませんでした"
+
+msgid "Node: [ Number.Name(Asset amount) ]"
+msgstr "ノード：[ 番号.名前（資産数） ]"
+
+msgid "OnlineUser"
+msgstr "オンラインユーザー"
+
+msgid "OperationSuccessful"
+msgstr "操作に成功しました"
+
+msgid "Organization"
+msgstr "組織"
+
+msgid "Owner"
+msgstr "管理者"
+
+msgid "Page up: b\tPage down: n"
+msgstr "前のページ：b 次のページ：n"
+
+msgid "Page: %d, Count: %d, Total Page: %d, Total Count: %d"
+msgstr "ページ番号：%d、1ページの行数：%d、総ページ数：%d、総数：%d"
+
+msgid "Paste"
+msgstr "貼り付け"
+
+msgid "PauseSession"
+msgstr "セッションを一時停止"
+
+msgid "PermissionDenied"
+msgstr "権限がありません"
+
+msgid "PermissionExpired"
+msgstr "許可が期限切れになりました"
+
+msgid "PermissionValid"
+msgstr "権限は有効です"
+
+msgid "Platform"
+msgstr "プラットフォーム"
+
+msgid "Please waiting for the reviewers to confirm command `%s`, cancel by CTRL+C or CTRL+D."
+msgstr "レビュアーがコマンド `%s` を確認するまでお待ちください。キャンセルするには CTRL+C または CTRL+D を押してください。"
+
+msgid "Please waiting for the reviewers to confirm, enter q to exit. "
+msgstr "審査者の確認を待っています。ログインをキャンセルするには q を押してください。"
+
+msgid "PleaseInput"
+msgstr "入力してください"
+
+msgid "PleaseInputVerifyCode"
+msgstr "验证码を入力してください"
+
+msgid "PrimaryUser"
+msgstr "主要ユーザー"
+
+msgid "Protocol"
+msgstr "プロトコル"
+
+msgid "ReadOnly"
+msgstr "読み取り専用"
+
+msgid "Reconnect"
+msgstr "再接続"
+
+msgid "Refresh done"
+msgstr "更新完了"
+
+msgid "Remove"
+msgstr "削除"
+
+msgid "RemoveShareUser"
+msgstr "あなたはすでに共有セッションから削除されました」という意味です"
+
+msgid "RemoveUser"
+msgstr "ユーザーを削除"
+
+msgid "Rename"
+msgstr "再命名"
+
+msgid "ResumeSession"
+msgstr "セッションを再開"
+
+msgid "Reuse SSH connections (%s@%s) [Number of connections: %d]"
+msgstr "SSH接続を再利用中（%s@%s）[接続数: %d]"
+
+msgid "RightArrow"
+msgstr "進む矢印"
+
+msgid "Search: %s"
+msgstr "検索：%s"
+
+msgid "Search tip: %s"
+msgstr "検索ヒント：%s"
+
+msgid "Select account exceed max retry times."
+msgstr "アカウントの選択が最大リトライ回数を超えました。"
+
+msgid "Select protocol exceed max retry times."
+msgstr "選択したプロトコルが最大リトライ回数を超えました"
+
+msgid "SelectAction"
+msgstr "選択してください"
+
+msgid "SelectTheme"
+msgstr "テーマを選択してください"
+
+msgid "Self"
+msgstr "自分"
+
+msgid "Session max time reached, disconnect"
+msgstr "セッションが最大接続時間を超え、接続が切断されました"
+
+msgid "SessionDetail"
+msgstr "会話の詳細"
+
+msgid "SessionShare"
+msgstr "会話を共有"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "Share"
+msgstr "シェア"
+
+msgid "ShareLink"
+msgstr "リンクを共有"
+
+msgid "ShareUser"
+msgstr "共有ユーザー"
+
+msgid "ShareUserHelpText"
+msgstr "ユーザーが選択されていません。つまり、すべての人が参加できます。"
+
+msgid "Size"
+msgstr "サイズ"
+
+msgid "Start domain gateway failed %s"
+msgstr "データベースゲートウェイの起動に失敗しました%s"
+
+msgid "Switch language successfully"
+msgstr "言語の切り替えが成功しました"
+
+msgid "Switched to %s"
+msgstr "%sに切り替えました。"
+
+msgid "Sync"
+msgstr "同期"
+
+msgid "SyncUserPreferenceFailed"
+msgstr "ユーザー設定の同期に失敗しました"
+
+msgid "SyncUserPreferenceSuccess"
+msgstr "ユーザー設定の同期に成功しました"
+
+msgid "Terminal does not support protocol %s, please use web terminal to access"
+msgstr "この端末は %s プロトコルをサポートしていません。ウェブ端末を使用してログインしてください。"
+
+msgid "TerminalInstanceNotFound"
+msgstr "現在のタブのターミナルインスタンスが見つかりませんでした"
+
+msgid "TerminalInstanceNotFoundForCurrentTab"
+msgstr "現在のタブに端末インスタンスが見つかりません"
+
+msgid "The command '%s' requires review. Continue or not [Y/n]?"
+msgstr "命令 %s は再確認が必要です。続けますか？[Y/N]"
+
+msgid "The command you executed is risky and an alert notification will be sent to the administrator. Do you want to continue?[Y/N]"
+msgstr "あなたが実行した命令にはリスクがあります。警告通知が管理者に送信されます。続けますか？[Y/N]"
+
+msgid "TheCurrentTerminalInstanceWasNotFound"
+msgstr "現在のターミナルインスタンスが見つかりませんでした"
+
+msgid "ThemeColors"
+msgstr "テーマカラー"
+
+msgid "ThemeConfig"
+msgstr "テーマ"
+
+msgid "Ticket Reviewers: %s"
+msgstr "チケットレビュアー：%s"
+
+msgid "Tips: Enter asset[%s] account ID"
+msgstr "ヒント：資産[%s]のアカウント ID を入力してください"
+
+msgid "Tips: Enter protocol ID"
+msgstr "ヒント：プロトコルIDを入力してください"
+
+msgid "Tips: To set a default language, go to Personal Settings → Preferences on Web"
+msgstr "ヒント：デフォルト言語を設定するには、Web端の「個人設定 → お好み設定」に移動してください"
+
+msgid "Tips: switch language by ID (Current session only)"
+msgstr "ヒント：IDを入力して言語を切り替え"
+
+msgid "Transfer"
+msgstr "伝送"
+
+msgid "Type"
+msgstr "タイプ"
+
+msgid "UnableToGenerateWebSocketURL"
+msgstr "WebSocket URLを生成できません。パラメータが不足しています"
+
+msgid "Unknown error code: %s, detail: %s"
+msgstr "不明なエラーコード：%s、詳細：%s"
+
+msgid "Unknown status"
+msgstr "不明な状態"
+
+msgid "UpArrow"
+msgstr "上向き矢印"
+
+msgid "Upload"
+msgstr "アップロード"
+
+msgid "UploadEnd"
+msgstr "アップロードが完了しました。後の処理をお待ちください"
+
+msgid "UploadProgress"
+msgstr "アップロード進捗"
+
+msgid "UploadStart"
+msgstr "アップロード開始"
+
+msgid "UploadSuccess"
+msgstr "アップロード成功"
+
+msgid "UploadTips"
+msgstr "ファイルをここにドラッグするか、アップロードをクリックします"
+
+msgid "UploadTitle"
+msgstr "ファイルのアップロード"
+
+msgid "User"
+msgstr "ユーザー"
+
+msgid "Username"
+msgstr "ユーザー名"
+
+msgid "UsingRegularExpressions"
+msgstr "正規表現を使用"
+
+msgid "VerifyCode"
+msgstr "認証コード"
+
+msgid "WaitFileTransfer"
+msgstr "ファイル転送終了待ち"
+
+msgid "Warning"
+msgstr "警告"
+
+msgid "WebSocketClosed"
+msgstr "WebSocket 閉店"
+
+msgid "WebSocketConnectionIsClosedHelpText"
+msgstr "WebSocket接続が閉じられました。ページをリフレッシュするか、再接続してください。"
+
+msgid "Welcome to use JumpServer open source fortress system"
+msgstr "JumpServerオープンソースバリケードシステムへようこそ"
+
+msgid "Writable"
+msgstr "作成"
+
+msgid "You don't have permission login %s"
+msgstr "あなたは%sにログインする権限がありません"
+
+msgid "You get auth token failed"
+msgstr "認証トークンの取得に失敗しました"
+
+msgid "display the assets you have permission"
+msgstr "あなたが権限を持つ資産を表示"
+
+msgid "display the databases that you have permission"
+msgstr "あなたが権限を持っているデータベースを表示します"
+
+msgid "display the hosts that you have permission"
+msgstr "あなたが権限を持つホストを表示します。"
+
+msgid "display the kubernetes that you have permission"
+msgstr "あなたが権限を持っているKubernetesを表示します"
+
+msgid "display the node that you have permission"
+msgstr "あなたが権限を持つノードを表示"
+
+msgid "exit"
+msgstr "終了"
+
+msgid "get connect token err"
+msgstr "接続トークンの取得に失敗しました"
+
+msgid "have no permission to download file"
+msgstr "ファイルをダウンロードする権限がありません"
+
+msgid "have no permission to upload file"
+msgstr "ファイルのアップロード権限がありません。"
+
+msgid "i/o timeout"
+msgstr "ネットワークが接続できません（タイムアウト）"
+
+msgid "language switch"
+msgstr "言語切替"
+
+msgid "network is unreachable"
+msgstr "ネットワーク不通（ネットワーク到達不可）"
+
+msgid "not found matched username %s"
+msgstr "一致するユーザー名 %s が見つかりませんでした。"
+
+msgid "part IP, Hostname, Comment"
+msgstr "一部のIP、ホスト名、備考"
+
+msgid "part IP,, Hostname, Comment"
+msgstr "/ + IP、ホスト名、備考"
+
+msgid "print help"
+msgstr "ヘルプを表示します"
+
+msgid "refresh your assets and nodes"
+msgstr "最新のマシンとノード情報を更新します"
+
+msgid "select one asset to login"
+msgstr "資産のいずれかを選択してログイン"
+
+msgid "to search login if unique"
+msgstr "ログイン検索（唯一の場合）"
+
+msgid "Enter {key} to search, such as: /192.168"
+msgstr "{key} を入力して検索。例：/192.168"
+
+#. lang.T
+#: pkg/handler/banner.go:33
+msgid "/ + IP, Hostname, Comment"
+msgstr "/ + IP、ホスト名、コメント"
+
+#. lang.T
+#: pkg/handler/interactive.go:198
+msgid "No account found."
+msgstr "アカウントが見つかりません"
+
+#. lang.T
+#. lang.T
+#: pkg/proxy/switch.go:324 pkg/proxy/switch.go:331
+msgid "Permission has expired, disconnect"
+msgstr "権限の有効期限が切れました。"
+
+#. lang.T
+#: pkg/proxy/switch.go:341
+msgid "Terminated by admin %s"
+msgstr "%s管理者が接続を終了"
+
+#. lang.T
+#: pkg/proxy/tools.go:28
+msgid "Deployment permission denied"
+msgstr "デプロイ権限が不足しています"
+
+#. lang.T
+#: pkg/proxy/parser.go
+msgid "File exceeds maximum transfer size: %s"
+msgstr "ファイルが最大転送サイズを超えています: %s"
+
+msgid "All favorites"
+msgstr "すべてのお気に入り"
+
+msgid "No matching assets"
+msgstr "一致する資産がありません"
+
+msgid "Account"
+msgstr "アカウント"
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgid "Clear"
+msgstr "クリア"
+
+msgid "Connect"
+msgstr "接続"
+
+msgid "Confirm"
+msgstr "確認"
+
+msgid "Double-click"
+msgstr "ダブルクリック"
+
+msgid "Language"
+msgstr "言語"
+
+msgid "Page"
+msgstr "ページ"
+
+msgid "Quit"
+msgstr "終了"
+
+msgid "Search"
+msgstr "検索"
+
+msgid "Select"
+msgstr "選択"
+
+msgid "Text mode"
+msgstr "テキストモード"
+
+msgid "Interface control (mouse)"
+msgstr "画面操作(マウス)"
+
+msgid "Text selection (mouse)"
+msgstr "テキスト選択(マウス)"
+
+msgid "Switch to interface control; Koko handles mouse clicks, scrolling, and UI actions"
+msgstr "画面操作に切り替えます。Koko がクリック、スクロール、画面操作を処理します"
+
+msgid "Switch to text selection; the local terminal handles dragging and copying text"
+msgstr "テキスト選択に切り替えます。ローカル端末でドラッグ選択とコピーを行います"
+
+msgid "Asset tree"
+msgstr "アセットツリー"
+
+msgid "Clear node"
+msgstr "ノードをクリア"
+
+msgid "Clear search"
+msgstr "検索をクリア"
+
+msgid "Authorization tree"
+msgstr "認可ツリー"
+
+msgid "Type tree"
+msgstr "タイプツリー"
+
+msgid "Favorite tree"
+msgstr "お気に入りツリー"
+
+msgid "Refresh"
+msgstr "更新"
+
+msgid "Switch tree"
+msgstr "ツリーを切り替え"
+
+msgid "Switch language"
+msgstr "言語を切り替え"
+
+msgid "Search assets in the current scope"
+msgstr "現在の範囲でアセットを検索"
+
+msgid "Clear the current asset search"
+msgstr "現在のアセット検索をクリア"
+
+msgid "Move the selection up or down"
+msgstr "選択項目を上下に移動"
+
+msgid "Go to the previous or next page"
+msgstr "前または次のページへ移動"
+
+msgid "Connect to the selected asset"
+msgstr "選択したアセットに接続"
+
+msgid "Open the asset tree"
+msgstr "アセットツリーを開く"
+
+msgid "Clear the selected tree node"
+msgstr "選択したツリーノードをクリア"
+
+msgid "Switch the interface language"
+msgstr "インターフェース言語を切り替え"
+
+msgid "Switch to text mode"
+msgstr "テキストモードに切り替え"
+
+msgid "Exit the asset list"
+msgstr "アセット一覧を終了"
+
+msgid "Open shortcut help"
+msgstr "ショートカットヘルプを開く"
+
+msgid "Close shortcut help"
+msgstr "ショートカットヘルプを閉じる"
+
+msgid "View complete information for the selected item"
+msgstr "選択した項目の完全な情報を表示"
+
+msgid "Protocols supported by the current terminal"
+msgstr "現在の端末でサポートされているプロトコル"
+
+msgid "Collapse or expand the selected node"
+msgstr "選択したノードを折りたたむか展開"
+
+msgid "Use the selected node to filter assets"
+msgstr "選択したノードでアセットを絞り込む"
+
+msgid "Switch the asset tree type"
+msgstr "アセットツリーの種類を切り替え"
+
+msgid "Reload the current asset tree"
+msgstr "現在のアセットツリーを再読み込み"
+
+msgid "Apply the selected language"
+msgstr "選択した言語を適用"
+
+msgid "Select an authorized account"
+msgstr "許可されたアカウントを選択"
+
+msgid "Select a connection protocol"
+msgstr "接続プロトコルを選択"
+
+msgid "Search authorized accounts"
+msgstr "許可されたアカウントを検索"
+
+msgid "Connect using the selected account and protocol"
+msgstr "選択したアカウントとプロトコルで接続"
+
+msgid "Path"
+msgstr "パス"
+
+msgid "Asset count"
+msgstr "アセット数"
+
+msgid "Category"
+msgstr "カテゴリ"
+
+msgid "Active"
+msgstr "有効"
+
+msgid "Actions"
+msgstr "操作"
+
+msgid "Key"
+msgstr "キー"
+
+msgid "Details"
+msgstr "詳細"
+
+msgid "Refresh the current asset list and keep search and tree filters"
+msgstr "現在のアセット一覧を更新し、検索条件とツリーフィルターを保持します"
+
+msgid "Yes"
+msgstr "はい"
+
+msgid "No"
+msgstr "いいえ"
+
+msgid "My Assets"
+msgstr "私の資産"
+
+msgid "Direct connect"
+msgstr "直接接続"
+
+msgid "Multi-session"
+msgstr "マルチセッション"
+
+msgid "Sessions"
+msgstr "セッション画面"
+
+msgid "Connect to the selected asset in a native single session"
+msgstr "選択した資産にネイティブの単一セッションで接続"
+
+msgid "Open the selected asset in the multi-session workspace"
+msgstr "選択した資産をマルチセッション画面で開く"
+
+msgid "Return to the multi-session workspace"
+msgstr "マルチセッション画面に戻る"
+
+msgid "Asset list"
+msgstr "資産一覧"
+
+msgid "Switch session"
+msgstr "セッションを切り替える"
+
+msgid "Close session"
+msgstr "セッションを閉じる"
+
+msgid "Multi-session mode supports at most %d session windows"
+msgstr "マルチセッションモードで同時に開けるセッションウィンドウは最大 %d 個です"
+
+msgid "Failed to open multi-session"
+msgstr "マルチセッションを開けません"
+
+msgid "Multi-session workspace closed"
+msgstr "マルチセッション画面を閉じました"
+
+msgid "Activate shortcuts"
+msgstr "ショートカットを有効化"
+
+msgid "Next session"
+msgstr "次のセッション"
+
+msgid "Duplicate session"
+msgstr "セッションを複製"
+
+msgid "Reconnect session"
+msgstr "セッションを再接続"
+
+msgid "Move to the next session"
+msgstr "次のセッションに移動"
+
+msgid "Move to the previous session"
+msgstr "前のセッションに移動"
+
+msgid "Switch directly to session 1-9"
+msgstr "番号でセッション 1-9 に直接切り替え"
+
+msgid "Close the current session"
+msgstr "現在のセッションを閉じる"
+
+msgid "Duplicate the current session"
+msgstr "現在のセッションを複製"
+
+msgid "Reconnect the current session"
+msgstr "現在のセッションを再接続"
+
+msgid "Return to the asset list"
+msgstr "資産一覧に戻る"
+
+msgid "Send ctrl+b to the current session"
+msgstr "現在のセッションに ctrl+b を送信"
+
+msgid "Scroll content"
+msgstr "内容をスクロール"
+
+msgid "Scroll the current session down or up"
+msgstr "現在のセッション内容を下または上にスクロール"
+
+msgid "Enter session"
+msgstr "セッションに戻る"
+
+msgid "Move to the previous or next session"
+msgstr "前または次のセッションに切り替える"
+
+msgid "Enter the current session"
+msgstr "現在のセッションに戻る"
+
+msgid "Close all sessions"
+msgstr "すべてのセッションを閉じる"
+
+msgid "Close all sessions and return to the asset list"
+msgstr "すべてのセッションを閉じてアセット一覧に戻る"
+
+msgid "Session list"
+msgstr "セッション一覧"
+
+msgid "Open the session list"
+msgstr "セッション一覧を開く"
+
+msgid "Close"
+msgstr "閉じる"
+
+msgid "Immersive mode"
+msgstr "没入モード"
+
+msgid "Enter immersive mode"
+msgstr "没入モードに入る"
+
+msgid "Exit immersive mode"
+msgstr "没入モードを終了"
+
+msgid "Close the current session?"
+msgstr "現在のセッションを閉じますか？"
+
+msgid "Close all sessions and return to the asset list?"
+msgstr "すべてのセッションを閉じてアセット一覧に戻りますか？"
+
+msgid "Quit Koko"
+msgstr "Koko を終了"
+
+msgid "Quit this SSH session?"
+msgstr "この SSH セッションを終了しますか？"
+
+msgid "%d multi-sessions are still active; quitting will end them."
+msgstr "まだ %d 個のマルチセッションが実行中です。終了するとすべて終了します。"
+
+msgid "Session ended"
+msgstr "セッション終了"
+
+msgid "The current session has ended. Close this tab?"
+msgstr "現在のセッションは終了しました。このタブを閉じますか？"
+
+msgid "Keep"
+msgstr "保持"
+
+msgid "Connection token expired"
+msgstr "接続トークンの有効期限が切れました"
+
+msgid "Enroll MFA in the web console before connecting"
+msgstr "接続する前に Web コンソールで MFA を設定してください"
+
+msgid "Connection reason: "
+msgstr "接続理由: "
+
+
+msgid "MFA code: "
+msgstr "MFA コード: "
+
+
+msgid "Task ID: %s"
+msgstr "タスク ID: %s"
+
+msgid "Account push failed. Contact an administrator."
+msgstr "アカウントの配布に失敗しました。管理者に連絡してください。"
+
+msgid "Connection cancelled."
+msgstr "接続をキャンセルしました。"
+
+msgid "Enter y to continue or n to cancel."
+msgstr "続行するには y、キャンセルするには n を入力してください。"
+
+msgid "Enter q and press Enter to cancel at any step."
+msgstr "どの手順でも q を入力して Enter を押すとキャンセルできます。"
+
+msgid "Connection reason"
+msgstr "接続理由"
+
+msgid "MFA verification"
+msgstr "MFA 認証"
+
+msgid "Face verification"
+msgstr "顔認証"
+
+msgid "Connection approval"
+msgstr "接続承認"
+
+msgid "Account push"
+msgstr "アカウント配布"
+
+msgid "Connection is not ready. Start a new connection."
+msgstr "接続の準備ができていません。接続をやり直してください。"
+
+msgid "Enter a connection reason (up to 4096 characters)."
+msgstr "接続理由を入力してください（4096文字以内）。"
+
+msgid "MFA method [1]: "
+msgstr "MFA 方式 [1]: "
+
+msgid "Select a listed MFA method."
+msgstr "表示された MFA 方式を選択してください。"
+
+msgid "MFA code sent."
+msgstr "MFA コードを送信しました。"
+
+msgid "Enter the MFA code."
+msgstr "MFA コードを入力してください。"
+
+msgid "Approval is required. Submit a request? (Y/n): "
+msgstr "承認が必要です。申請しますか？ (Y/n): "
+
+msgid "Submitting approval request..."
+msgstr "承認を申請しています..."
+
+msgid "Approval granted."
+msgstr "承認されました。"
+
+msgid "Push the same-name account before connecting? (y/n): "
+msgstr "接続前に同名アカウントを配布しますか？ (y/n): "
+
+msgid "Starting account push..."
+msgstr "アカウント配布を開始しています..."
+
+msgid "Account is ready."
+msgstr "アカウントの準備が完了しました。"
+
+msgid "Connection reason saved."
+msgstr "接続理由を保存しました。"
+
+msgid "MFA verification passed."
+msgstr "MFA 認証に成功しました。"
+
+msgid "Approval rejected. Connection cancelled."
+msgstr "承認が拒否されました。接続をキャンセルしました。"
+
+msgid "Approval request closed. Connection cancelled."
+msgstr "承認申請が終了しました。接続をキャンセルしました。"
+
+msgid "Approval ticket: %s"
+msgstr "承認チケット: %s"
+
+msgid "Waiting for approval."
+msgstr "承認を待っています。"
+
+msgid "Cancel connection (q + Enter): "
+msgstr "接続をキャンセル (q + Enter): "
+
+msgid "Account push is running."
+msgstr "アカウントを配布しています。"
+
+msgid "Account push is queued."
+msgstr "アカウント配布は待機中です。"
+
+msgid "Request failed (HTTP %d)."
+msgstr "リクエストに失敗しました（HTTP %d）。"
+
+msgid "Invalid response from server."
+msgstr "サーバーからの応答が無効です。"

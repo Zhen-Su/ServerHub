@@ -1,0 +1,1361 @@
+msgid ""
+msgstr ""
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: JumpServer i18n migration\n"
+
+msgid "End session"
+msgstr "Завершить сеанс"
+
+msgid "Koko session ended."
+msgstr "Сеанс Koko завершён."
+
+msgid "Connection failed"
+msgstr "Не удалось подключиться"
+
+msgid "⊘ Cannot connect"
+msgstr "⊘ Нет подключения"
+
+msgid "No assets in this node"
+msgstr "В этом узле нет активов"
+
+msgid "[number] Select"
+msgstr "[номер] Выбрать актив"
+
+msgid "No permitted connection protocol is available for asset %s. Check its protocols and authorization rules."
+msgstr "Для актива %s нет доступного разрешённого протокола подключения. Проверьте протоколы актива и правила доступа."
+
+msgid "Asset %s has no available login account."
+msgstr "Для актива %s нет доступной учётной записи для входа."
+
+msgid "Cannot connect to this asset."
+msgstr "Не удаётся подключиться к этому активу."
+
+msgid "Cannot connect: asset disabled."
+msgstr "Подключение невозможно: актив отключён."
+
+msgid "Cannot connect: unsupported protocol (%s)."
+msgstr "Подключение невозможно: протокол (%s) не поддерживается."
+
+msgid "Cannot connect: no supported protocol."
+msgstr "Подключение невозможно: нет поддерживаемого протокола."
+
+msgid "Authorization tree unavailable. Type r to retry."
+msgstr "Дерево разрешений недоступно. Введите r для повтора."
+
+msgid "Assets unavailable. Return and retry."
+msgstr "Не удалось загрузить активы. Вернитесь и повторите попытку."
+
+msgid "Invalid number"
+msgstr "Недопустимый номер"
+
+msgid "No nodes"
+msgstr "Нет узлов"
+
+msgid "View all assets"
+msgstr "Показать все активы"
+
+msgid "View authorization tree"
+msgstr "Показать дерево доступа"
+
+msgid "View type tree"
+msgstr "Показать дерево типов"
+
+msgid "View favorites tree"
+msgstr "Показать дерево избранного"
+
+msgid "Back to assets"
+msgstr "Назад к активам"
+
+msgid "Back to protocols"
+msgstr "Назад к протоколам"
+
+msgid "Back to account list"
+msgstr "Назад к списку учётных записей"
+
+msgid "Back to language selection"
+msgstr "Назад к выбору языка"
+
+msgid "Back to help"
+msgstr "Назад к справке"
+
+msgid "Back to authorization tree"
+msgstr "Назад к дереву доступа"
+
+msgid "Back to type tree"
+msgstr "Назад к дереву типов"
+
+msgid "Back to favorites tree"
+msgstr "Назад к дереву избранного"
+
+msgid "Invalid input."
+msgstr "Недопустимый ввод."
+
+msgid "Choose a number on this page."
+msgstr "Выберите номер с текущей страницы."
+
+msgid "Select 1-%d"
+msgstr "Выберите 1-%d"
+
+msgid "[number] View assets"
+msgstr "[номер] Показать активы"
+
+msgid "Enter a search term"
+msgstr "Введите поисковый запрос."
+
+msgid "Search condition already included: %s"
+msgstr "Условие поиска уже добавлено: %s"
+
+msgid "Failed to load type tree. Try again."
+msgstr "Не удалось загрузить дерево типов. Повторите попытку."
+
+msgid "Enter {key} to view all assets"
+msgstr "Введите {key}, чтобы посмотреть все активы"
+
+msgid "Enter {key} to view the authorization tree"
+msgstr "Введите {key}, чтобы открыть дерево доступа"
+
+msgid "Enter {key} to view the type tree"
+msgstr "Введите {key}, чтобы открыть дерево типов"
+
+msgid "Enter {key} to view the favorites tree"
+msgstr "Введите {key}, чтобы открыть дерево избранного"
+
+msgid "Enter {key} to change the interface language"
+msgstr "Введите {key}, чтобы сменить язык интерфейса"
+
+msgid "Enter {key} to view help"
+msgstr "Введите {key}, чтобы открыть справку"
+
+msgid "Enter {key} to end this session"
+msgstr "Введите {key}, чтобы завершить сеанс"
+
+msgid "[number] Select an asset"
+msgstr "[номер] Выбрать актив"
+
+msgid "[number] View assets in this node"
+msgstr "[номер] Показать активы этого узла"
+
+msgid "Refresh authorization tree"
+msgstr "Обновить дерево доступа"
+
+msgid "[number] Switch language"
+msgstr "[номер] Сменить язык"
+
+msgid "[number] Select an account"
+msgstr "[номер] Выбрать учётную запись"
+
+msgid "[number] Select a protocol"
+msgstr "[номер] Выбрать протокол"
+
+msgid "Previous page"
+msgstr "Предыдущая страница"
+
+msgid "Next page"
+msgstr "Следующая страница"
+
+msgid "View help"
+msgstr "Открыть справку"
+
+msgid "Failed to load favorites tree. Try again."
+msgstr "Не удалось загрузить дерево избранного. Повторите попытку."
+
+msgid "\t%2d) Enter {{.GreenBoldColor}}%s{{.ColorEnd}} to %s%s"
+msgstr "\t%d) Введите {{.GreenBoldColor}}%s{{.ColorEnd}} чтобы %s%s"
+
+msgid "%s approved"
+msgstr "%s одобрено"
+
+msgid "%s protocol client not installed."
+msgstr "Клиент протокола %s не установлен"
+
+msgid "%s rejected"
+msgstr "%s отклонено"
+
+msgid "ACL reject"
+msgstr "Вход запрещен: ограничение политики контроля доступа"
+
+msgid "Account <%s> and asset <%s> protocol are inconsistent."
+msgstr "Протокол системного пользователя <%s> и актива <%s> не совпадают"
+
+msgid "ActionPerm"
+msgstr "Разрешения на действия"
+
+msgid "Address"
+msgstr "Адрес"
+
+msgid "AlreadyExistsPleaseRename"
+msgstr "Файл уже существует, пожалуйста, переименуйте его"
+
+msgid "Announcement: "
+msgstr "Объявление: "
+
+msgid "Authentication failed"
+msgstr "Ошибка аутентификации: неверное имя пользователя или пароль"
+
+msgid "AvailableShortcutKey"
+msgstr "Доступные горячие клавиши"
+
+msgid "Back: B/b"
+msgstr "Назад: B/b"
+
+msgid "Cancel confirm"
+msgstr "Отмена подтверждения входа"
+
+msgid "Cancel to login asset or max 3 retry"
+msgstr "Вход на актив отменён или превышен лимит 3 попыток"
+
+msgid "CancelFileUpload"
+msgstr "Отменить передачу файла"
+
+msgid "CaseSensitive"
+msgstr "Учитывать регистр"
+
+msgid "Clone Connect"
+msgstr "Клонировать окно"
+
+msgid "Close All Tabs"
+msgstr "Закрыть все вкладки"
+
+msgid "Close Current Tab"
+msgstr "Закрыть эту вкладку"
+
+msgid "Command `%s` is forbidden"
+msgstr "Команда %s запрещена"
+
+msgid "Comment"
+msgstr "Примечание"
+
+msgid "ConfirmBtn"
+msgstr "Подтвердить"
+
+msgid "ConfirmDelete"
+msgstr "Вы действительно хотите удалить этот файл?"
+
+msgid "Connect idle more than %d minutes, disconnect"
+msgstr "Превышено время простоя (%d минут). Соединение разорвано"
+
+msgid "Connect with api server failed"
+msgstr "Не удалось подключиться к API-серверу"
+
+msgid "Connecting to %s@%s"
+msgstr "Подключение к %s@%s…"
+
+msgid "Connecting to Database %s"
+msgstr "Подключение к базе данных %s..."
+
+msgid "Connecting to Kubernetes %s"
+msgstr "Подключение к Kubernetes %s..."
+
+msgid "Connecting to Kubernetes %s container %s"
+msgstr "Подключение к Kubernetes %s, контейнер %s…"
+
+msgid "Connection refused"
+msgstr "Нет соединения (соединение отклонено)"
+
+msgid "CopyLink"
+msgstr "Копировать ссылку и код"
+
+msgid "CopyShareURLSuccess"
+msgstr "URL общего доступа успешно скопирован"
+
+msgid "Core API failed"
+msgstr "Ошибка Core API"
+
+msgid "Could copy website URL to notify reviewers: %s"
+msgstr "Можно скопировать URL для проверки и уведомить проверяющего: %s"
+
+msgid "Create k8s client err: %s"
+msgstr "Ошибка создания клиента k8s: %s"
+
+msgid "CreateFolder"
+msgstr "Создать папку"
+
+msgid "CreateLink"
+msgstr "Создать ссылку для общего доступа"
+
+msgid "CreateSuccess"
+msgstr "Успешно создано"
+
+msgid "CurrentUser"
+msgstr "Текущий пользователь"
+
+msgid "Custom Setting"
+msgstr "Пользовательские настройки"
+
+msgid "DangerWarning"
+msgstr "Это опасная операция"
+
+msgid "Delete"
+msgstr "Удалить"
+
+msgid "DownArrow"
+msgstr "Стрелка вниз"
+
+msgid "Download"
+msgstr "Скачать"
+
+msgid "DownloadProgress"
+msgstr "Прогресс скачивания"
+
+msgid "DownloadSuccess"
+msgstr "Успешное скачивание"
+
+msgid "Downloading"
+msgstr "Скачивается"
+
+msgid "Dynamic"
+msgstr "Своя учетная запись"
+
+msgid "EndFileTransfer"
+msgstr "Передача файла завершена"
+
+msgid "Enter ID number directly login, multiple search use // + field, such as: //16"
+msgstr "Подсказка: введите ID ресурса для прямого входа, для расширенного поиска используйте // + значение, например: //192"
+
+msgid "ExceedTransferSize"
+msgstr "Превышен максимальный размер передачи"
+
+msgid "Expand"
+msgstr "Развернуть"
+
+msgid "ExpiredTime"
+msgstr "Срок действия"
+
+msgid "Face ACL is not supported yet. Please use the WebTerminal to connect the asset."
+msgstr "Этот терминал пока не поддерживает правила доступа по лицу, пожалуйста, войдите через веб-терминал"
+
+msgid "Face verification is not supported yet. Please use the WebTerminal to connect the asset."
+msgstr "Этот терминал не поддерживает аутентификацию по лицу, пожалуйста, войдите через веб-терминал"
+
+msgid "FailedCreateConnection"
+msgstr "Не удалось создать соединение"
+
+msgid "File transfer error, file transfer interrupted"
+msgstr "Ошибка передачи файла, передача файла была прервана"
+
+msgid "FileAlreadyExists"
+msgstr "Файл уже существует"
+
+msgid "FileListError"
+msgstr "Не удалось получить список файлов"
+
+msgid "FileManagement"
+msgstr "Управление файлами"
+
+msgid "FileManagementExpired"
+msgstr "Текущая сессия управления файлами истекла."
+
+msgid "FileManagerTokenTimeout"
+msgstr "Тайм-аут при получении токена файлового менеджера"
+
+msgid "FileTransferInterrupted"
+msgstr "Передача файлов прервана"
+
+msgid "FileUploadInterrupted"
+msgstr "Загрузка файла прервана"
+
+msgid "Format"
+msgstr "Формат"
+
+msgid "General"
+msgstr "Основной"
+
+msgid "Get auth password failed"
+msgstr "Не удалось получить пароль аутентификации"
+
+msgid "GetFileManagerTokenTimeOut"
+msgstr "Тайм-аут при получении токена управления файлами"
+
+msgid "GetShareUser"
+msgstr "Введите имя пользователя"
+
+msgid "HandleTask does not support protocol %s, please use web terminal to access"
+msgstr "Протокол %s не поддерживается этим терминалом. Используйте веб-терминал"
+
+msgid "Hostname"
+msgstr "Имя хоста"
+
+msgid "Hotkeys"
+msgstr "Горячие клавиши"
+
+msgid "ID"
+msgstr "ID"
+
+msgid "Number"
+msgstr "№"
+
+msgid "Sequence"
+msgstr "номер"
+
+msgid "Secondary search: // + IP, hostname, or comment, e.g. //192"
+msgstr "Расширенный поиск: // + IP, имя хоста или комментарий, например //192"
+
+msgid "Connect asset: enter number and press Enter"
+msgstr "Подключение к ресурсу: введите номер и нажмите Enter"
+
+msgid "Show help: enter ? and press Enter"
+msgstr "Показать справку: введите ? и нажмите Enter"
+
+msgid "Asset range: %s  [b] Previous page  [n/Enter] Next page"
+msgstr "Диапазон ресурсов: %s  [b] Предыдущая страница  [n/Enter] Следующая страница"
+
+msgid "Node path: %s"
+msgstr "Путь узла: %s"
+
+msgid "Asset type: %s"
+msgstr "Тип ресурса: %s"
+
+msgid "Favorite path: %s"
+msgstr "Путь избранного: %s"
+
+msgid "Search guide: //keyword (refine) · /keyword (new global search) · IP/hostname/comment"
+msgstr "Поиск: //запрос (уточнить) · /запрос (заново по всем) · IP/хост/комментарий"
+
+msgid "Current search: %s"
+msgstr "Текущий поиск: %s"
+
+msgid "Current asset: %s"
+msgstr "Текущий ресурс: %s"
+
+msgid "Select account: enter number and press Enter"
+msgstr "Выбор учетной записи: введите номер и нажмите Enter"
+
+msgid "Back: [b] + Enter"
+msgstr "Назад: [b] + Enter"
+
+msgid "Select language: enter number and press Enter; the choice is saved"
+msgstr "Выбор языка: введите номер и нажмите Enter; выбор будет сохранён"
+
+msgid "Select protocol: enter number and press Enter"
+msgstr "Выбор протокола: введите номер и нажмите Enter"
+
+msgid "Tree progress: %d/%d"
+msgstr "Прогресс дерева: %d/%d"
+
+msgid "Browse tree: [enter] next line · [space] next page"
+msgstr "Дерево: [enter] следующая строка · [space] следующая страница"
+
+msgid "View assets: [%c + number] + Enter"
+msgstr "Показать активы: [%c + номер] + Enter"
+
+msgid "Refresh authorization tree: [r] + Enter"
+msgstr "Обновить дерево авторизации: [r] + Enter"
+
+msgid "// + IP, Hostname, Comment"
+msgstr "// + IP, имя хоста, комментарий"
+
+msgid "search within the current tree scope"
+msgstr "искать в текущей области дерева"
+
+msgid "authorization tree"
+msgstr "показать дерево авторизаций"
+
+msgid "type tree"
+msgstr "показать дерево типов"
+
+msgid "favorite tree"
+msgstr "показать дерево избранного"
+
+msgid "Type: [ Number.Name(Asset amount) ]"
+msgstr "Тип: [ Номер.Имя(Количество ресурсов) ]"
+
+msgid "Favorite: [ Number.Name(Asset amount) ]"
+msgstr "Избранное: [ Номер.Имя(Количество ресурсов) ]"
+
+msgid "InputVerifyCode"
+msgstr "Введите код подтверждения"
+
+msgid "Invalid ID"
+msgstr "Неверный ID"
+
+msgid "JoinShare"
+msgstr "Присоединился к общей сессии"
+
+msgid "JoinedWithSuccess"
+msgstr "Успешно присоединился"
+
+msgid "KubernetesManagement"
+msgstr "Управление Kubernetes"
+
+msgid "LastModified"
+msgstr "Последнее время изменения"
+
+msgid "LeaveShare"
+msgstr "Покинул общую сессию"
+
+msgid "LeftArrow"
+msgstr "Стрелка влево"
+
+msgid "LinkAddr"
+msgstr "Адрес ссылки"
+
+msgid "List"
+msgstr "Список"
+
+msgid "Manual"
+msgstr "Ручной ввод"
+
+msgid "MatchWholeWords"
+msgstr "Точное совпадение"
+
+msgid "Minute"
+msgstr "Минута"
+
+msgid "Minutes"
+msgstr "Минут"
+
+msgid "Must be auto login account for %s"
+msgstr "УЗ %s должна быть учётной записью с автоматическим входом"
+
+msgid "Must be unique account for %s"
+msgstr "УЗ %s должна быть уникальной"
+
+msgid "Must be unique asset for %s"
+msgstr "Актив %s должен быть уникальным"
+
+msgid "MustOneFile"
+msgstr "Можно выбрать только один файл"
+
+msgid "MustSelectOneFile"
+msgstr "Необходимо выбрать файл"
+
+msgid "Name"
+msgstr "Имя"
+
+msgid "Need ACL review, continue? (y/n): "
+msgstr "Требуется проверка правил доступа. Продолжить? (y/n):"
+
+msgid "Need ticket confirm to execute command, already send email to the reviewers"
+msgstr "Выполнение команды требует проверки по заявке. Проверяющему отправлено письмо"
+
+msgid "Need ticket confirm to login, already send email to the reviewers"
+msgstr "Требуется вход в систему через заявку, уведомление отправлено утверждающему"
+
+msgid "NewFolder"
+msgstr "Создать папку"
+
+msgid "No Account found."
+msgstr "Учетная запись не найдена"
+
+msgid "No Assets"
+msgstr "Нет активов"
+
+msgid "No Databases"
+msgstr "База данных отсутствует"
+
+msgid "No found asset"
+msgstr "Совпадений для актива %s не найдено"
+
+msgid "No kubernetes"
+msgstr "Kubernetes не найден"
+
+msgid "No protocol found."
+msgstr "Нет протокола"
+
+msgid "No route to host"
+msgstr "Нет соединения (маршрут недоступен)"
+
+msgid "NoActiveTerminalTabFound"
+msgstr "Активная вкладка терминала не найдена"
+
+msgid "NoData"
+msgstr "Нет данных"
+
+msgid "NoLink"
+msgstr "Без адреса"
+
+msgid "NoRunningTerminalFound"
+msgstr "Активный терминал не найден"
+
+msgid "Node: [ Number.Name(Asset amount) ]"
+msgstr "Папка: [Номер.Название(кол-во активов)]"
+
+msgid "OnlineUser"
+msgstr "Пользователи онлайн"
+
+msgid "OperationSuccessful"
+msgstr "Операция выполнена успешно"
+
+msgid "Organization"
+msgstr "Организация"
+
+msgid "Owner"
+msgstr "Владелец"
+
+msgid "Page up: b\tPage down: n"
+msgstr "Предыдущая страница: b Следующая страница: n"
+
+msgid "Page: %d, Count: %d, Total Page: %d, Total Count: %d"
+msgstr "Страница: %d, строк на странице: %d, всего страниц: %d, всего записей: %d"
+
+msgid "Paste"
+msgstr "Вставить"
+
+msgid "PauseSession"
+msgstr "Приостановить сессию"
+
+msgid "PermissionDenied"
+msgstr "Доступ запрещен"
+
+msgid "PermissionExpired"
+msgstr "Разрешение истекло"
+
+msgid "PermissionValid"
+msgstr "Доступ разрешен"
+
+msgid "Platform"
+msgstr "Платформа"
+
+msgid "Please waiting for the reviewers to confirm command `%s`, cancel by CTRL+C or CTRL+D."
+msgstr "Пожалуйста, дождитесь проверки команды %s утверждающим. Для отмены нажмите CTRL+C или CTRL+D."
+
+msgid "Please waiting for the reviewers to confirm, enter q to exit. "
+msgstr "Ждём подтверждения проверяющего. q + Enter — отмена входа."
+
+msgid "PleaseInput"
+msgstr "Пожалуйста, введите"
+
+msgid "PleaseInputVerifyCode"
+msgstr "Пожалуйста, введите код подтверждения"
+
+msgid "PrimaryUser"
+msgstr "Основной пользователь"
+
+msgid "Protocol"
+msgstr "Протокол"
+
+msgid "ReadOnly"
+msgstr "Только просмотр"
+
+msgid "Reconnect"
+msgstr "Переподключение"
+
+msgid "Refresh done"
+msgstr "Обновлено"
+
+msgid "Remove"
+msgstr "Удалить"
+
+msgid "RemoveShareUser"
+msgstr "Вас удалили из общей сессии"
+
+msgid "RemoveUser"
+msgstr "Удалить пользователя"
+
+msgid "Rename"
+msgstr "Переименовать"
+
+msgid "ResumeSession"
+msgstr "Возобновить сессию"
+
+msgid "Reuse SSH connections (%s@%s) [Number of connections: %d]"
+msgstr "Повторное использование SSH соединения (%s@%s) [Количество соединений: %d]"
+
+msgid "RightArrow"
+msgstr "Стрелка вправо"
+
+msgid "Search: %s"
+msgstr "Поиск: %s"
+
+msgid "Search tip: %s"
+msgstr "Подсказка поиска: %s"
+
+msgid "Select account exceed max retry times."
+msgstr "Превышено максимальное число попыток выбора УЗ"
+
+msgid "Select protocol exceed max retry times."
+msgstr "Превышено максимальное количество попыток выбора протокола"
+
+msgid "SelectAction"
+msgstr "Выберите действие"
+
+msgid "SelectTheme"
+msgstr "Выберите тему"
+
+msgid "Self"
+msgstr "Я"
+
+msgid "Session max time reached, disconnect"
+msgstr "Превышено максимальное время сессии. Соединение разорвано"
+
+msgid "SessionDetail"
+msgstr "Детали сессии"
+
+msgid "SessionShare"
+msgstr "Поделиться сессией"
+
+msgid "Settings"
+msgstr "Настройки"
+
+msgid "Share"
+msgstr "Поделиться"
+
+msgid "ShareLink"
+msgstr "Поделиться ссылкой"
+
+msgid "ShareUser"
+msgstr "Поделиться с"
+
+msgid "ShareUserHelpText"
+msgstr "Пустое поле означает, что присоединиться может каждый желающий."
+
+msgid "Size"
+msgstr "Размер"
+
+msgid "Start domain gateway failed %s"
+msgstr "Не удалось запустить шлюз базы данных %s"
+
+msgid "Switch language successfully"
+msgstr "Смена языка успешно выполнена"
+
+msgid "Switched to %s"
+msgstr "Переключено на %s"
+
+msgid "Sync"
+msgstr "Синхронизация"
+
+msgid "SyncUserPreferenceFailed"
+msgstr "Ошибка синхронизации настроек"
+
+msgid "SyncUserPreferenceSuccess"
+msgstr "Настройки успешно синхронизированы"
+
+msgid "Terminal does not support protocol %s, please use web terminal to access"
+msgstr "Этот терминал не поддерживает протокол %s, пожалуйста, войдите через веб-терминал"
+
+msgid "TerminalInstanceNotFound"
+msgstr "Экземпляр терминала не найден"
+
+msgid "TerminalInstanceNotFoundForCurrentTab"
+msgstr "Экземпляр терминала не найден в текущей вкладке"
+
+msgid "The command '%s' requires review. Continue or not [Y/n]?"
+msgstr "Команда %s требует проверки. Продолжить? [Y/N]"
+
+msgid "The command you executed is risky and an alert notification will be sent to the administrator. Do you want to continue?[Y/N]"
+msgstr "Выполняемая вами команда несёт риск, уведомление будет отправлено администратору. Продолжить? [Y/N]"
+
+msgid "TheCurrentTerminalInstanceWasNotFound"
+msgstr "Текущий экземпляр терминала не найден"
+
+msgid "ThemeColors"
+msgstr "Цвета темы"
+
+msgid "ThemeConfig"
+msgstr "Настройки темы"
+
+msgid "Ticket Reviewers: %s"
+msgstr "Утверждающий заявки: %s"
+
+msgid "Tips: Enter asset[%s] account ID"
+msgstr "Подсказка: Введите ID учетной записи актива [%s]"
+
+msgid "Tips: Enter protocol ID"
+msgstr "Подсказка: введите ID протокола"
+
+msgid "Tips: To set a default language, go to Personal Settings → Preferences on Web"
+msgstr "Подсказка: если хотите установить язык по умолчанию, перейдите в веб-версию в «Личные настройки → Предпочтения»"
+
+msgid "Tips: switch language by ID (Current session only)"
+msgstr "Подсказка: введите ID, чтобы переключить язык (только для этой сессии)"
+
+msgid "Transfer"
+msgstr "Передача"
+
+msgid "Type"
+msgstr "Тип"
+
+msgid "UnableToGenerateWebSocketURL"
+msgstr "Не удалось создать URL WebSocket — отсутствуют параметры"
+
+msgid "Unknown error code: %s, detail: %s"
+msgstr "Неизвестный код ошибки: %s, подробности: %s"
+
+msgid "Unknown status"
+msgstr "Неизвестное состояние"
+
+msgid "UpArrow"
+msgstr "Кнопка вверх"
+
+msgid "Upload"
+msgstr "Загрузить"
+
+msgid "UploadEnd"
+msgstr "Загрузка завершена, пожалуйста, подождите дальнейшей обработки"
+
+msgid "UploadProgress"
+msgstr "Прогресс загрузки"
+
+msgid "UploadStart"
+msgstr "Загрузка началась"
+
+msgid "UploadSuccess"
+msgstr "Загрузка успешно завершена"
+
+msgid "UploadTips"
+msgstr "Перетащите файл сюда или нажмите для загрузки"
+
+msgid "UploadTitle"
+msgstr "Загрузить файл"
+
+msgid "User"
+msgstr "Пользователь"
+
+msgid "Username"
+msgstr "Имя пользователя"
+
+msgid "UsingRegularExpressions"
+msgstr "Использовать регулярные выражения"
+
+msgid "VerifyCode"
+msgstr "Код подтверждения"
+
+msgid "WaitFileTransfer"
+msgstr "Ожидание завершения передачи файла"
+
+msgid "Warning"
+msgstr "Предупреждение"
+
+msgid "WebSocketClosed"
+msgstr "WebSocket закрыт"
+
+msgid "WebSocketConnectionIsClosedHelpText"
+msgstr "WebSocket соединение закрыто, пожалуйста, обновите страницу или переподключитесь."
+
+msgid "Welcome to use JumpServer open source fortress system"
+msgstr "Добро пожаловать в JumpServer"
+
+msgid "Writable"
+msgstr "Просмотр и управление"
+
+msgid "You don't have permission login %s"
+msgstr "У вас нет прав на вход в %s"
+
+msgid "You get auth token failed"
+msgstr "Не удалось получить токен аутентификации"
+
+msgid "display the assets you have permission"
+msgstr "посмотреть активы, к которым у вас есть доступ"
+
+msgid "display the databases that you have permission"
+msgstr "посмотреть базы данных, к которым у вас есть доступ"
+
+msgid "display the hosts that you have permission"
+msgstr "посмотреть хосты, к которым у вас есть доступ"
+
+msgid "display the kubernetes that you have permission"
+msgstr "посмотреть доступные вам Kubernetes"
+
+msgid "display the node that you have permission"
+msgstr "посмотреть папки, к которым у вас есть доступ"
+
+msgid "exit"
+msgstr "выйти"
+
+msgid "get connect token err"
+msgstr "Ошибка получения токена подключения"
+
+msgid "have no permission to download file"
+msgstr "Нет прав на скачивание файлов"
+
+msgid "have no permission to upload file"
+msgstr "Нет прав на загрузку файлов"
+
+msgid "i/o timeout"
+msgstr "Нет соединения (тайм-аут соединения)"
+
+msgid "language switch"
+msgstr "сменить язык"
+
+msgid "network is unreachable"
+msgstr "Нет соединения (сеть недоступна)"
+
+msgid "not found matched username %s"
+msgstr "совпадений для УЗ %s не найдено"
+
+msgid "part IP, Hostname, Comment"
+msgstr "часть IP, имя хоста или примечание"
+
+msgid "part IP,, Hostname, Comment"
+msgstr "/ + IP, имя хоста или примечание"
+
+msgid "print help"
+msgstr "посмотреть помощь"
+
+msgid "refresh your assets and nodes"
+msgstr "обновить информацию об активах и папках"
+
+msgid "select one asset to login"
+msgstr "выберите один из активов для входа"
+
+msgid "to search login if unique"
+msgstr "найти подключение (если результат уникальный)"
+
+msgid "Enter {key} to search, such as: /192.168"
+msgstr "Введите {key} для поиска, например: /192.168"
+
+#. lang.T
+#: pkg/handler/banner.go:33
+msgid "/ + IP, Hostname, Comment"
+msgstr "/ + IP, имя хоста или примечание"
+
+#. lang.T
+#: pkg/handler/interactive.go:198
+msgid "No account found."
+msgstr "Учетная запись не найдена"
+
+#. lang.T
+#. lang.T
+#: pkg/proxy/switch.go:324 pkg/proxy/switch.go:331
+msgid "Permission has expired, disconnect"
+msgstr "Срок авторизации истёк. Соединение разорвано."
+
+#. lang.T
+#: pkg/proxy/switch.go:341
+msgid "Terminated by admin %s"
+msgstr "Администратор %s прервал соединение"
+
+#. lang.T
+#: pkg/proxy/tools.go:28
+msgid "Deployment permission denied"
+msgstr "Недостаточно прав для развертывания"
+
+#. lang.T
+#: pkg/proxy/parser.go
+msgid "File exceeds maximum transfer size: %s"
+msgstr "Размер файла превышает максимальный размер передачи: %s"
+
+msgid "All favorites"
+msgstr "Всё избранное"
+
+msgid "No matching assets"
+msgstr "Подходящих активов нет"
+
+msgid "Account"
+msgstr "Учётная запись"
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "Clear"
+msgstr "Очистить"
+
+msgid "Connect"
+msgstr "Подключить"
+
+msgid "Confirm"
+msgstr "Подтвердить"
+
+msgid "Double-click"
+msgstr "Двойной щелчок"
+
+msgid "Language"
+msgstr "Язык"
+
+msgid "Page"
+msgstr "Страница"
+
+msgid "Quit"
+msgstr "Выход"
+
+msgid "Search"
+msgstr "Поиск"
+
+msgid "Select"
+msgstr "Выбрать"
+
+msgid "Text mode"
+msgstr "Текстовый режим"
+
+msgid "Interface control (mouse)"
+msgstr "Управление интерфейсом (мышь)"
+
+msgid "Text selection (mouse)"
+msgstr "Выделение текста (мышь)"
+
+msgid "Switch to interface control; Koko handles mouse clicks, scrolling, and UI actions"
+msgstr "Переключиться на управление интерфейсом: Koko обрабатывает щелчки, прокрутку и действия в интерфейсе"
+
+msgid "Switch to text selection; the local terminal handles dragging and copying text"
+msgstr "Переключиться на выделение текста: локальный терминал обрабатывает выделение перетаскиванием и копирование текста"
+
+msgid "Asset tree"
+msgstr "Дерево активов"
+
+msgid "Clear node"
+msgstr "Сбросить узел"
+
+msgid "Clear search"
+msgstr "Очистить поиск"
+
+msgid "Authorization tree"
+msgstr "Дерево авторизаций"
+
+msgid "Type tree"
+msgstr "Дерево типов"
+
+msgid "Favorite tree"
+msgstr "Дерево избранного"
+
+msgid "Refresh"
+msgstr "Обновить"
+
+msgid "Switch tree"
+msgstr "Переключить дерево"
+
+msgid "Switch language"
+msgstr "Переключить язык"
+
+msgid "Search assets in the current scope"
+msgstr "Искать активы в текущей области"
+
+msgid "Clear the current asset search"
+msgstr "Очистить текущий поиск активов"
+
+msgid "Move the selection up or down"
+msgstr "Переместить выбор вверх или вниз"
+
+msgid "Go to the previous or next page"
+msgstr "Перейти на предыдущую или следующую страницу"
+
+msgid "Connect to the selected asset"
+msgstr "Подключиться к выбранному активу"
+
+msgid "Open the asset tree"
+msgstr "Открыть дерево активов"
+
+msgid "Clear the selected tree node"
+msgstr "Очистить выбранный узел дерева"
+
+msgid "Switch the interface language"
+msgstr "Сменить язык интерфейса"
+
+msgid "Switch to text mode"
+msgstr "Переключиться в текстовый режим"
+
+msgid "Exit the asset list"
+msgstr "Выйти из списка активов"
+
+msgid "Open shortcut help"
+msgstr "Открыть справку по сочетаниям клавиш"
+
+msgid "Close shortcut help"
+msgstr "Закрыть справку по сочетаниям клавиш"
+
+msgid "View complete information for the selected item"
+msgstr "Просмотреть полную информацию о выбранном элементе"
+
+msgid "Protocols supported by the current terminal"
+msgstr "Протоколы, поддерживаемые текущим терминалом"
+
+msgid "Collapse or expand the selected node"
+msgstr "Свернуть или развернуть выбранный узел"
+
+msgid "Use the selected node to filter assets"
+msgstr "Фильтровать активы по выбранному узлу"
+
+msgid "Switch the asset tree type"
+msgstr "Сменить тип дерева активов"
+
+msgid "Reload the current asset tree"
+msgstr "Перезагрузить текущее дерево активов"
+
+msgid "Apply the selected language"
+msgstr "Применить выбранный язык"
+
+msgid "Select an authorized account"
+msgstr "Выбрать разрешённую учётную запись"
+
+msgid "Select a connection protocol"
+msgstr "Выбрать протокол подключения"
+
+msgid "Search authorized accounts"
+msgstr "Искать разрешённые учётные записи"
+
+msgid "Connect using the selected account and protocol"
+msgstr "Подключиться с выбранной учётной записью и протоколом"
+
+msgid "Path"
+msgstr "Путь"
+
+msgid "Asset count"
+msgstr "Количество активов"
+
+msgid "Category"
+msgstr "Категория"
+
+msgid "Active"
+msgstr "Активен"
+
+msgid "Actions"
+msgstr "Действия"
+
+msgid "Key"
+msgstr "Ключ"
+
+msgid "Details"
+msgstr "Подробности"
+
+msgid "Refresh the current asset list and keep search and tree filters"
+msgstr "Обновить текущий список активов, сохранив поиск и фильтры дерева"
+
+msgid "Yes"
+msgstr "Да"
+
+msgid "No"
+msgstr "Нет"
+
+msgid "My Assets"
+msgstr "Мои активы"
+
+msgid "Direct connect"
+msgstr "Прямое подключение"
+
+msgid "Multi-session"
+msgstr "Мультисессия"
+
+msgid "Sessions"
+msgstr "Сеансы"
+
+msgid "Connect to the selected asset in a native single session"
+msgstr "Подключиться к выбранному активу в одном нативном сеансе"
+
+msgid "Open the selected asset in the multi-session workspace"
+msgstr "Открыть выбранный актив в мультисессионном окне"
+
+msgid "Return to the multi-session workspace"
+msgstr "Вернуться в мультисессионное окно"
+
+msgid "Asset list"
+msgstr "Список активов"
+
+msgid "Switch session"
+msgstr "Переключить сеанс"
+
+msgid "Close session"
+msgstr "Закрыть сеанс"
+
+msgid "Multi-session mode supports at most %d session windows"
+msgstr "В мультисессионном режиме можно одновременно открыть не более %d окон сеансов"
+
+msgid "Failed to open multi-session"
+msgstr "Не удалось открыть мультисессию"
+
+msgid "Multi-session workspace closed"
+msgstr "Мультисессионное окно закрыто"
+
+msgid "Activate shortcuts"
+msgstr "Активировать сочетания клавиш"
+
+msgid "Next session"
+msgstr "Следующий сеанс"
+
+msgid "Duplicate session"
+msgstr "Дублировать сеанс"
+
+msgid "Reconnect session"
+msgstr "Переподключить сеанс"
+
+msgid "Move to the next session"
+msgstr "Перейти к следующему сеансу"
+
+msgid "Move to the previous session"
+msgstr "Перейти к предыдущему сеансу"
+
+msgid "Switch directly to session 1-9"
+msgstr "Переключиться непосредственно на сеанс 1-9"
+
+msgid "Close the current session"
+msgstr "Закрыть текущий сеанс"
+
+msgid "Duplicate the current session"
+msgstr "Дублировать текущий сеанс"
+
+msgid "Reconnect the current session"
+msgstr "Переподключить текущий сеанс"
+
+msgid "Return to the asset list"
+msgstr "Вернуться к списку активов"
+
+msgid "Send ctrl+b to the current session"
+msgstr "Отправить ctrl+b в текущий сеанс"
+
+msgid "Scroll content"
+msgstr "Прокрутить содержимое"
+
+msgid "Scroll the current session down or up"
+msgstr "Прокрутить содержимое текущего сеанса вниз или вверх"
+
+msgid "Enter session"
+msgstr "Войти в сеанс"
+
+msgid "Move to the previous or next session"
+msgstr "Перейти к предыдущему или следующему сеансу"
+
+msgid "Enter the current session"
+msgstr "Войти в текущий сеанс"
+
+msgid "Close all sessions"
+msgstr "Закрыть все сеансы"
+
+msgid "Close all sessions and return to the asset list"
+msgstr "Закрыть все сеансы и вернуться к списку активов"
+
+msgid "Session list"
+msgstr "Список сеансов"
+
+msgid "Open the session list"
+msgstr "Открыть список сеансов"
+
+msgid "Close"
+msgstr "Закрыть"
+
+msgid "Immersive mode"
+msgstr "Иммерсивный режим"
+
+msgid "Enter immersive mode"
+msgstr "Войти в иммерсивный режим"
+
+msgid "Exit immersive mode"
+msgstr "Выйти из иммерсивного режима"
+
+msgid "Close the current session?"
+msgstr "Закрыть текущий сеанс?"
+
+msgid "Close all sessions and return to the asset list?"
+msgstr "Закрыть все сеансы и вернуться к списку активов?"
+
+msgid "Quit Koko"
+msgstr "Выйти из Koko"
+
+msgid "Quit this SSH session?"
+msgstr "Завершить этот сеанс SSH?"
+
+msgid "%d multi-sessions are still active; quitting will end them."
+msgstr "Ещё активно мультисеансов: %d; при выходе все они будут завершены."
+
+msgid "Session ended"
+msgstr "Сеанс завершён"
+
+msgid "The current session has ended. Close this tab?"
+msgstr "Текущий сеанс завершён. Закрыть эту вкладку?"
+
+msgid "Keep"
+msgstr "Оставить"
+
+msgid "Connection token expired"
+msgstr "Срок действия токена подключения истёк"
+
+msgid "Enroll MFA in the web console before connecting"
+msgstr "Настройте MFA в веб-консоли перед подключением"
+
+msgid "Connection reason: "
+msgstr "Причина подключения: "
+
+
+msgid "MFA code: "
+msgstr "Код MFA: "
+
+
+msgid "Task ID: %s"
+msgstr "ID задачи: %s"
+
+msgid "Account push failed. Contact an administrator."
+msgstr "Не удалось развернуть учётную запись. Обратитесь к администратору."
+
+msgid "Connection cancelled."
+msgstr "Подключение отменено."
+
+msgid "Enter y to continue or n to cancel."
+msgstr "Введите y для продолжения или n для отмены."
+
+msgid "Enter q and press Enter to cancel at any step."
+msgstr "Для отмены на любом этапе введите q и нажмите Enter."
+
+msgid "Connection reason"
+msgstr "Причина подключения"
+
+msgid "MFA verification"
+msgstr "Проверка MFA"
+
+msgid "Face verification"
+msgstr "Проверка лица"
+
+msgid "Connection approval"
+msgstr "Согласование подключения"
+
+msgid "Account push"
+msgstr "Развёртывание учётной записи"
+
+msgid "Connection is not ready. Start a new connection."
+msgstr "Подключение не готово. Начните новое подключение."
+
+msgid "Enter a connection reason (up to 4096 characters)."
+msgstr "Укажите причину подключения (до 4096 символов)."
+
+msgid "MFA method [1]: "
+msgstr "Метод MFA [1]: "
+
+msgid "Select a listed MFA method."
+msgstr "Выберите метод MFA из списка."
+
+msgid "MFA code sent."
+msgstr "Код MFA отправлен."
+
+msgid "Enter the MFA code."
+msgstr "Введите код MFA."
+
+msgid "Approval is required. Submit a request? (Y/n): "
+msgstr "Требуется согласование. Отправить заявку? (Y/n): "
+
+msgid "Submitting approval request..."
+msgstr "Отправка заявки на согласование..."
+
+msgid "Approval granted."
+msgstr "Подключение одобрено."
+
+msgid "Push the same-name account before connecting? (y/n): "
+msgstr "Развернуть одноимённую учётную запись перед подключением? (y/n): "
+
+msgid "Starting account push..."
+msgstr "Запуск развёртывания учётной записи..."
+
+msgid "Account is ready."
+msgstr "Учётная запись готова."
+
+msgid "Connection reason saved."
+msgstr "Причина подключения сохранена."
+
+msgid "MFA verification passed."
+msgstr "Проверка MFA пройдена."
+
+msgid "Approval rejected. Connection cancelled."
+msgstr "В согласовании отказано. Подключение отменено."
+
+msgid "Approval request closed. Connection cancelled."
+msgstr "Заявка на согласование закрыта. Подключение отменено."
+
+msgid "Approval ticket: %s"
+msgstr "Заявка на согласование: %s"
+
+msgid "Waiting for approval."
+msgstr "Ожидание согласования."
+
+msgid "Cancel connection (q + Enter): "
+msgstr "Отменить подключение (q + Enter): "
+
+msgid "Account push is running."
+msgstr "Идёт развёртывание учётной записи."
+
+msgid "Account push is queued."
+msgstr "Развёртывание учётной записи в очереди."
+
+msgid "Request failed (HTTP %d)."
+msgstr "Ошибка запроса (HTTP %d)."
+
+msgid "Invalid response from server."
+msgstr "Недопустимый ответ сервера."

@@ -1,0 +1,1361 @@
+msgid ""
+msgstr ""
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: JumpServer i18n migration\n"
+
+msgid "End session"
+msgstr "Encerrar sessão"
+
+msgid "Koko session ended."
+msgstr "Sessão do Koko encerrada."
+
+msgid "Connection failed"
+msgstr "Falha na conexão"
+
+msgid "⊘ Cannot connect"
+msgstr "⊘ Sem conexão"
+
+msgid "No assets in this node"
+msgstr "Este nó não tem ativos"
+
+msgid "[number] Select"
+msgstr "[número] Selecionar ativo"
+
+msgid "No permitted connection protocol is available for asset %s. Check its protocols and authorization rules."
+msgstr "Não há protocolo de conexão autorizado disponível para o ativo %s. Verifique os protocolos do ativo e as regras de autorização."
+
+msgid "Asset %s has no available login account."
+msgstr "O ativo %s não tem uma conta de acesso disponível."
+
+msgid "Cannot connect to this asset."
+msgstr "Não é possível conectar a este ativo."
+
+msgid "Cannot connect: asset disabled."
+msgstr "Não é possível conectar: ativo desativado."
+
+msgid "Cannot connect: unsupported protocol (%s)."
+msgstr "Não é possível conectar: protocolo não suportado (%s)."
+
+msgid "Cannot connect: no supported protocol."
+msgstr "Não é possível conectar: nenhum protocolo suportado."
+
+msgid "Authorization tree unavailable. Type r to retry."
+msgstr "Árvore de autorizações indisponível. Digite r para tentar novamente."
+
+msgid "Assets unavailable. Return and retry."
+msgstr "Não foi possível carregar os ativos. Volte e tente novamente."
+
+msgid "Invalid number"
+msgstr "Número inválido"
+
+msgid "No nodes"
+msgstr "Nenhum nó"
+
+msgid "View all assets"
+msgstr "Ver todos os ativos"
+
+msgid "View authorization tree"
+msgstr "Ver a árvore de autorizações"
+
+msgid "View type tree"
+msgstr "Ver a árvore de tipos"
+
+msgid "View favorites tree"
+msgstr "Ver a árvore de favoritos"
+
+msgid "Back to assets"
+msgstr "Voltar aos ativos"
+
+msgid "Back to protocols"
+msgstr "Voltar aos protocolos"
+
+msgid "Back to account list"
+msgstr "Voltar à lista de contas"
+
+msgid "Back to language selection"
+msgstr "Voltar à seleção de idioma"
+
+msgid "Back to help"
+msgstr "Voltar à ajuda"
+
+msgid "Back to authorization tree"
+msgstr "Voltar à árvore de autorizações"
+
+msgid "Back to type tree"
+msgstr "Voltar à árvore de tipos"
+
+msgid "Back to favorites tree"
+msgstr "Voltar à árvore de favoritos"
+
+msgid "Invalid input."
+msgstr "Entrada inválida."
+
+msgid "Choose a number on this page."
+msgstr "Escolha um número exibido nesta página."
+
+msgid "Select 1-%d"
+msgstr "Selecione 1-%d"
+
+msgid "[number] View assets"
+msgstr "[número] Ver ativos"
+
+msgid "Enter a search term"
+msgstr "Digite um termo de busca."
+
+msgid "Search condition already included: %s"
+msgstr "Critério de busca já incluído: %s"
+
+msgid "Failed to load type tree. Try again."
+msgstr "Falha ao carregar a árvore de tipos. Tente novamente."
+
+msgid "Enter {key} to view all assets"
+msgstr "Digite {key} para ver todos os ativos"
+
+msgid "Enter {key} to view the authorization tree"
+msgstr "Digite {key} para ver a árvore de autorizações"
+
+msgid "Enter {key} to view the type tree"
+msgstr "Digite {key} para ver a árvore de tipos"
+
+msgid "Enter {key} to view the favorites tree"
+msgstr "Digite {key} para ver a árvore de favoritos"
+
+msgid "Enter {key} to change the interface language"
+msgstr "Digite {key} para alterar o idioma da interface"
+
+msgid "Enter {key} to view help"
+msgstr "Digite {key} para ver a ajuda"
+
+msgid "Enter {key} to end this session"
+msgstr "Digite {key} para encerrar esta sessão"
+
+msgid "[number] Select an asset"
+msgstr "[número] Selecionar um ativo"
+
+msgid "[number] View assets in this node"
+msgstr "[número] Ver os ativos deste nó"
+
+msgid "Refresh authorization tree"
+msgstr "Atualizar a árvore de autorizações"
+
+msgid "[number] Switch language"
+msgstr "[número] Mudar idioma"
+
+msgid "[number] Select an account"
+msgstr "[número] Selecionar conta"
+
+msgid "[number] Select a protocol"
+msgstr "[número] Selecionar protocolo"
+
+msgid "Previous page"
+msgstr "Página anterior"
+
+msgid "Next page"
+msgstr "Próxima página"
+
+msgid "View help"
+msgstr "Ver ajuda"
+
+msgid "Failed to load favorites tree. Try again."
+msgstr "Falha ao carregar a árvore de favoritos. Tente novamente."
+
+msgid "\t%2d) Enter {{.GreenBoldColor}}%s{{.ColorEnd}} to %s%s"
+msgstr "%d) Digite {{.GreenBoldColor}}%s{{.ColorEnd}} para %s%s"
+
+msgid "%s approved"
+msgstr "%s Revisão aprovada."
+
+msgid "%s protocol client not installed."
+msgstr "O cliente do protocolo %s não está instalado"
+
+msgid "%s rejected"
+msgstr "%s foi rejeitado"
+
+msgid "ACL reject"
+msgstr "O login foi negado desta vez, devido a uma limitação da política de controle de acesso"
+
+msgid "Account <%s> and asset <%s> protocol are inconsistent."
+msgstr "O usuário do sistema <%s> e o ativo <%s> têm um acordo inconsistente"
+
+msgid "ActionPerm"
+msgstr "Permissão de Ação"
+
+msgid "Address"
+msgstr "O endereço"
+
+msgid "AlreadyExistsPleaseRename"
+msgstr "o arquivo já existe, por favor renomeie"
+
+msgid "Announcement: "
+msgstr "Anúncio:"
+
+msgid "Authentication failed"
+msgstr "Falha de autenticação (nome de usuário ou senha incorretos)"
+
+msgid "AvailableShortcutKey"
+msgstr "Atalhos disponíveis"
+
+msgid "Back: B/b"
+msgstr "Retorno: B/b"
+
+msgid "Cancel confirm"
+msgstr "Cancelar revisão de login"
+
+msgid "Cancel to login asset or max 3 retry"
+msgstr "Cancela o login no ativo ou atinge 3 tentativas"
+
+msgid "CancelFileUpload"
+msgstr "Cancelar upload de arquivo"
+
+msgid "CaseSensitive"
+msgstr "Diferenciar maiúsculas de minúsculas"
+
+msgid "Clone Connect"
+msgstr "Copiar janela"
+
+msgid "Close All Tabs"
+msgstr "Fechar tudo"
+
+msgid "Close Current Tab"
+msgstr "Fechar a atual"
+
+msgid "Command `%s` is forbidden"
+msgstr "O comando `%s` está proibido ..."
+
+msgid "Comment"
+msgstr "Observações"
+
+msgid "ConfirmBtn"
+msgstr "Confirmar"
+
+msgid "ConfirmDelete"
+msgstr "Você tem certeza de que deseja excluir este arquivo?"
+
+msgid "Connect idle more than %d minutes, disconnect"
+msgstr "Tempo ocioso superior a %d minutos, conexão encerrada"
+
+msgid "Connect with api server failed"
+msgstr "Falha ao conectar ao serviço API"
+
+msgid "Connecting to %s@%s"
+msgstr "Conectando a %s@%s…"
+
+msgid "Connecting to Database %s"
+msgstr "Iniciando a conexão com o banco de dados %s"
+
+msgid "Connecting to Kubernetes %s"
+msgstr "Iniciando conexão com Kubernetes %s"
+
+msgid "Connecting to Kubernetes %s container %s"
+msgstr "Iniciando conexão com o Kubernetes %s container %s"
+
+msgid "Connection refused"
+msgstr "Rede indisponível (conexão recusada)"
+
+msgid "CopyLink"
+msgstr "Copiar link e código"
+
+msgid "CopyShareURLSuccess"
+msgstr "Cópia de endereço compartilhado bem sucedida"
+
+msgid "Core API failed"
+msgstr "Ocorreu um erro na API Core"
+
+msgid "Could copy website URL to notify reviewers: %s"
+msgstr "Endereço de auditoria copiável, notificar auditor: %s"
+
+msgid "Create k8s client err: %s"
+msgstr "Erro ao criar cliente k8s: %s"
+
+msgid "CreateFolder"
+msgstr "criar pasta"
+
+msgid "CreateLink"
+msgstr "Criar link"
+
+msgid "CreateSuccess"
+msgstr "Criado com sucesso"
+
+msgid "CurrentUser"
+msgstr "Usuário atual"
+
+msgid "Custom Setting"
+msgstr "Configurações personalizadas"
+
+msgid "DangerWarning"
+msgstr "Essa é uma operação arriscada"
+
+msgid "Delete"
+msgstr "Excluir"
+
+msgid "DownArrow"
+msgstr "Seta para baixo"
+
+msgid "Download"
+msgstr "Baixar"
+
+msgid "DownloadProgress"
+msgstr "Progresso do download"
+
+msgid "DownloadSuccess"
+msgstr "Download bem-sucedido"
+
+msgid "Downloading"
+msgstr "Baixando"
+
+msgid "Dynamic"
+msgstr "Conta dinâmica"
+
+msgid "EndFileTransfer"
+msgstr "Transferência de arquivo concluída"
+
+msgid "Enter ID number directly login, multiple search use // + field, such as: //16"
+msgstr "Dica: insira o ID do ativo para login direto, a pesquisa secundária utiliza // + campo, como: //192"
+
+msgid "ExceedTransferSize"
+msgstr "Excede o tamanho máximo de transferência"
+
+msgid "Expand"
+msgstr "Expandir"
+
+msgid "ExpiredTime"
+msgstr "Prazo de validade"
+
+msgid "Face ACL is not supported yet. Please use the WebTerminal to connect the asset."
+msgstr "Este terminal não suporta regras de acesso por reconhecimento facial, por favor use o terminal web para fazer login"
+
+msgid "Face verification is not supported yet. Please use the WebTerminal to connect the asset."
+msgstr "Este terminal não suporta autenticação por reconhecimento facial, por favor, utilize o terminal web para login."
+
+msgid "FailedCreateConnection"
+msgstr "Falha ao criar conexão"
+
+msgid "File transfer error, file transfer interrupted"
+msgstr "Error de transferencia de archivos, la transferencia fue interrumpida"
+
+msgid "FileAlreadyExists"
+msgstr "arquivo já existe"
+
+msgid "FileListError"
+msgstr "Falha ao obter informações da lista de arquivos"
+
+msgid "FileManagement"
+msgstr "Gerenciamento de arquivos"
+
+msgid "FileManagementExpired"
+msgstr "A sessão atual de gerenciamento de arquivos expirou."
+
+msgid "FileManagerTokenTimeout"
+msgstr "Obter token do gerenciador de arquivos expirado"
+
+msgid "FileTransferInterrupted"
+msgstr "Transferência de arquivo interrompida"
+
+msgid "FileUploadInterrupted"
+msgstr "Upload de arquivo interrompido"
+
+msgid "Format"
+msgstr "Formato"
+
+msgid "General"
+msgstr "Geral"
+
+msgid "Get auth password failed"
+msgstr "Falha ao obter o token de autenticação"
+
+msgid "GetFileManagerTokenTimeOut"
+msgstr "Tempo limite na obtenção do Token de gerenciamento de arquivo"
+
+msgid "GetShareUser"
+msgstr "Digite o nome de usuário"
+
+msgid "HandleTask does not support protocol %s, please use web terminal to access"
+msgstr "Este terminal não suporta o protocolo %s, por favor utilize o terminal web para logar"
+
+msgid "Hostname"
+msgstr "Nome do host"
+
+msgid "Hotkeys"
+msgstr "Atalhos"
+
+msgid "ID"
+msgstr "ID"
+
+msgid "Number"
+msgstr "Nº"
+
+msgid "Sequence"
+msgstr "número"
+
+msgid "Secondary search: // + IP, hostname, or comment, e.g. //192"
+msgstr "Pesquisa secundária: // + IP, nome do host ou comentário, ex.: //192"
+
+msgid "Connect asset: enter number and press Enter"
+msgstr "Conectar ativo: insira o número e pressione Enter"
+
+msgid "Show help: enter ? and press Enter"
+msgstr "Mostrar ajuda: insira ? e pressione Enter"
+
+msgid "Asset range: %s  [b] Previous page  [n/Enter] Next page"
+msgstr "Intervalo de ativos: %s  [b] Página anterior  [n/Enter] Próxima página"
+
+msgid "Node path: %s"
+msgstr "Caminho do nó: %s"
+
+msgid "Asset type: %s"
+msgstr "Tipo de ativo: %s"
+
+msgid "Favorite path: %s"
+msgstr "Caminho dos favoritos: %s"
+
+msgid "Search guide: //keyword (refine) · /keyword (new global search) · IP/hostname/comment"
+msgstr "Busca: //termo (refinar) · /termo (nova busca global) · IP/host/comentário"
+
+msgid "Current search: %s"
+msgstr "Pesquisa atual: %s"
+
+msgid "Current asset: %s"
+msgstr "Ativo atual: %s"
+
+msgid "Select account: enter number and press Enter"
+msgstr "Selecionar conta: insira o número e pressione Enter"
+
+msgid "Back: [b] + Enter"
+msgstr "Voltar: [b] + Enter"
+
+msgid "Select language: enter number and press Enter; the choice is saved"
+msgstr "Selecionar idioma: digite o número e pressione Enter; a escolha será salva"
+
+msgid "Select protocol: enter number and press Enter"
+msgstr "Selecionar protocolo: digite o número e pressione Enter"
+
+msgid "Tree progress: %d/%d"
+msgstr "Progresso da árvore: %d/%d"
+
+msgid "Browse tree: [enter] next line · [space] next page"
+msgstr "Árvore: [enter] linha seguinte · [space] página seguinte"
+
+msgid "View assets: [%c + number] + Enter"
+msgstr "Ver ativos: [%c + número] + Enter"
+
+msgid "Refresh authorization tree: [r] + Enter"
+msgstr "Atualizar árvore de autorização: [r] + Enter"
+
+msgid "// + IP, Hostname, Comment"
+msgstr "// + IP, nome do host, comentário"
+
+msgid "search within the current tree scope"
+msgstr "pesquisar no escopo atual da árvore"
+
+msgid "authorization tree"
+msgstr "exibir a árvore de autorizações"
+
+msgid "type tree"
+msgstr "exibir a árvore de tipos"
+
+msgid "favorite tree"
+msgstr "exibir a árvore de favoritos"
+
+msgid "Type: [ Number.Name(Asset amount) ]"
+msgstr "Tipo: [ Número.Nome(Quantidade de ativos) ]"
+
+msgid "Favorite: [ Number.Name(Asset amount) ]"
+msgstr "Favorito: [ Número.Nome(Quantidade de ativos) ]"
+
+msgid "InputVerifyCode"
+msgstr "Por favor, insira o código de verificação"
+
+msgid "Invalid ID"
+msgstr "ID inválido"
+
+msgid "JoinShare"
+msgstr "Junte-se ao compartilhamento"
+
+msgid "JoinedWithSuccess"
+msgstr "Adicionado com sucesso"
+
+msgid "KubernetesManagement"
+msgstr "Kubernetes gerenciar"
+
+msgid "LastModified"
+msgstr "Última data de modificação"
+
+msgid "LeaveShare"
+msgstr "Sair do compartilhamento"
+
+msgid "LeftArrow"
+msgstr "Seta para trás"
+
+msgid "LinkAddr"
+msgstr "Endereço do link"
+
+msgid "List"
+msgstr "Lista"
+
+msgid "Manual"
+msgstr "Conta manual"
+
+msgid "MatchWholeWords"
+msgstr "Correspondência exata"
+
+msgid "Minute"
+msgstr "minutos"
+
+msgid "Minutes"
+msgstr "minutos"
+
+msgid "Must be auto login account for %s"
+msgstr "Deve ser uma conta de login automático %s"
+
+msgid "Must be unique account for %s"
+msgstr "Deve ser uma conta única %s"
+
+msgid "Must be unique asset for %s"
+msgstr "deve ser um ativo único %s"
+
+msgid "MustOneFile"
+msgstr "Só pode escolher um arquivo"
+
+msgid "MustSelectOneFile"
+msgstr "É necessário selecionar um arquivo"
+
+msgid "Name"
+msgstr "Nome"
+
+msgid "Need ACL review, continue? (y/n): "
+msgstr "precisa de auditoria, continuar? (s/n):"
+
+msgid "Need ticket confirm to execute command, already send email to the reviewers"
+msgstr "A execução da ordem de revisão requer um comando, um e-mail foi enviado ao revisor"
+
+msgid "Need ticket confirm to login, already send email to the reviewers"
+msgstr "Revisão de login de serviço necessário, auditor notificado por e-mail"
+
+msgid "NewFolder"
+msgstr "Criar nova pasta"
+
+msgid "No Account found."
+msgstr "Nenhuma conta encontrada"
+
+msgid "No Assets"
+msgstr "Nenhum ativo"
+
+msgid "No Databases"
+msgstr "Sem banco de dados"
+
+msgid "No found asset"
+msgstr "Ativo correspondente não encontrado %s"
+
+msgid "No kubernetes"
+msgstr "Não há kubernetes"
+
+msgid "No protocol found."
+msgstr "Nenhum protocolo"
+
+msgid "No route to host"
+msgstr "Rede indisponível (roteador inoperante)"
+
+msgid "NoActiveTerminalTabFound"
+msgstr "Não foi encontrada a guia do terminal ativo"
+
+msgid "NoData"
+msgstr "Sem dados"
+
+msgid "NoLink"
+msgstr "Sem endereço"
+
+msgid "NoRunningTerminalFound"
+msgstr "Terminal em execução não encontrado"
+
+msgid "Node: [ Number.Name(Asset amount) ]"
+msgstr "Nós: [ Número.Nome(Quantidade de ativos) ]"
+
+msgid "OnlineUser"
+msgstr "Usuários online"
+
+msgid "OperationSuccessful"
+msgstr "Ação bem-sucedida"
+
+msgid "Organization"
+msgstr "Organização"
+
+msgid "Owner"
+msgstr "Administrador"
+
+msgid "Page up: b\tPage down: n"
+msgstr "Página anterior: b Próxima página: n"
+
+msgid "Page: %d, Count: %d, Total Page: %d, Total Count: %d"
+msgstr "Número da página: %d, linhas por página: %d, total de páginas: %d, quantidade total: %d"
+
+msgid "Paste"
+msgstr "Colar"
+
+msgid "PauseSession"
+msgstr "Pausar esta sessão"
+
+msgid "PermissionDenied"
+msgstr "Sem permissão"
+
+msgid "PermissionExpired"
+msgstr "Permissão expirada"
+
+msgid "PermissionValid"
+msgstr "Permissão válida"
+
+msgid "Platform"
+msgstr "Plataforma"
+
+msgid "Please waiting for the reviewers to confirm command `%s`, cancel by CTRL+C or CTRL+D."
+msgstr "Aguarde a revisão do revisor do comando `%s`, cancele pressionando CTRL+C ou CTRL+D."
+
+msgid "Please waiting for the reviewers to confirm, enter q to exit. "
+msgstr "Aguardando a confirmação de revisão do avaliador, pressione q e enter para cancelar o login."
+
+msgid "PleaseInput"
+msgstr "Por favor, insira."
+
+msgid "PleaseInputVerifyCode"
+msgstr "Por favor, insira o código de verificação"
+
+msgid "PrimaryUser"
+msgstr "Usuário principal"
+
+msgid "Protocol"
+msgstr "Protocolo"
+
+msgid "ReadOnly"
+msgstr "somente leitura"
+
+msgid "Reconnect"
+msgstr "Reconectar"
+
+msgid "Refresh done"
+msgstr "Atualização concluída"
+
+msgid "Remove"
+msgstr "Remover"
+
+msgid "RemoveShareUser"
+msgstr "Você foi removido da sessão compartilhada"
+
+msgid "RemoveUser"
+msgstr "Remover usuário"
+
+msgid "Rename"
+msgstr "Renomear"
+
+msgid "ResumeSession"
+msgstr "Restaurar esta sessão"
+
+msgid "Reuse SSH connections (%s@%s) [Number of connections: %d]"
+msgstr "Reutilizando conexão SSH (%s@%s) [Número de conexões: %d]"
+
+msgid "RightArrow"
+msgstr "Seta para frente"
+
+msgid "Search: %s"
+msgstr "Pesquisar: %s"
+
+msgid "Search tip: %s"
+msgstr "Dica de pesquisa: %s"
+
+msgid "Select account exceed max retry times."
+msgstr "Número de contas selecionadas excede o número máximo de tentativas"
+
+msgid "Select protocol exceed max retry times."
+msgstr "Número máximo de tentativas de protocolo excedido"
+
+msgid "SelectAction"
+msgstr "Por favor, selecione"
+
+msgid "SelectTheme"
+msgstr "Por favor, selecione um tema"
+
+msgid "Self"
+msgstr "Eu"
+
+msgid "Session max time reached, disconnect"
+msgstr "A sessão excedeu o tempo máximo de conexão, desconectando"
+
+msgid "SessionDetail"
+msgstr "Detalhes da conversa"
+
+msgid "SessionShare"
+msgstr "Compartilhamento de conversa"
+
+msgid "Settings"
+msgstr "Configurações"
+
+msgid "Share"
+msgstr "Compartilhar"
+
+msgid "ShareLink"
+msgstr "Compartilhar link"
+
+msgid "ShareUser"
+msgstr "usuários de compartilhamento"
+
+msgid "ShareUserHelpText"
+msgstr "Sem usuário selecionado, permitindo que todos se juntem"
+
+msgid "Size"
+msgstr "Tamanho"
+
+msgid "Start domain gateway failed %s"
+msgstr "Falha ao iniciar o gateway do banco de dados %s"
+
+msgid "Switch language successfully"
+msgstr "Mudança de idioma bem-sucedida"
+
+msgid "Switched to %s"
+msgstr "Alterado para %s"
+
+msgid "Sync"
+msgstr "Sincronizar"
+
+msgid "SyncUserPreferenceFailed"
+msgstr "Falha na configuração de sincronização"
+
+msgid "SyncUserPreferenceSuccess"
+msgstr "Configurações sincronizadas com sucesso"
+
+msgid "Terminal does not support protocol %s, please use web terminal to access"
+msgstr "Este terminal não suporta o protocolo %s, por favor, use o terminal web para login"
+
+msgid "TerminalInstanceNotFound"
+msgstr "Não foi encontrada uma instância de terminal para a aba atual"
+
+msgid "TerminalInstanceNotFoundForCurrentTab"
+msgstr "A guia atual não encontrou a instância do terminal"
+
+msgid "The command '%s' requires review. Continue or not [Y/n]?"
+msgstr "O comando %s requer revisão, deseja continuar? [Y/N]"
+
+msgid "The command you executed is risky and an alert notification will be sent to the administrator. Do you want to continue?[Y/N]"
+msgstr "O comando que você executou possui riscos, uma notificação de alerta será enviada ao administrador. Deseja continuar? [S/N]"
+
+msgid "TheCurrentTerminalInstanceWasNotFound"
+msgstr "Instância do terminal atual não encontrada"
+
+msgid "ThemeColors"
+msgstr "Cor do tema"
+
+msgid "ThemeConfig"
+msgstr "Tema"
+
+msgid "Ticket Reviewers: %s"
+msgstr "Revisor do ticket: %s"
+
+msgid "Tips: Enter asset[%s] account ID"
+msgstr "Dica: Insira o ID da conta do ativo [%s]"
+
+msgid "Tips: Enter protocol ID"
+msgstr "Dica: insira o ID do protocolo"
+
+msgid "Tips: To set a default language, go to Personal Settings → Preferences on Web"
+msgstr "Dica: para definir a língua padrão, por favor, vá para a versão web em \"Configurações pessoais → Preferências\""
+
+msgid "Tips: switch language by ID (Current session only)"
+msgstr "Dica: digite ID para mudar de idioma"
+
+msgid "Transfer"
+msgstr "Transmissão"
+
+msgid "Type"
+msgstr "Tipo"
+
+msgid "UnableToGenerateWebSocketURL"
+msgstr "Não é possível gerar a URL do WebSocket, faltando parâmetros"
+
+msgid "Unknown error code: %s, detail: %s"
+msgstr "Código de erro desconhecido: %s, detalhes: %s"
+
+msgid "Unknown status"
+msgstr "Estado desconhecido"
+
+msgid "UpArrow"
+msgstr "Seta para cima"
+
+msgid "Upload"
+msgstr "Upload"
+
+msgid "UploadEnd"
+msgstr "O upload foi concluído, aguarde o processamento subsequente"
+
+msgid "UploadProgress"
+msgstr "Progresso do upload"
+
+msgid "UploadStart"
+msgstr "Início do upload"
+
+msgid "UploadSuccess"
+msgstr "Upload bem sucedido"
+
+msgid "UploadTips"
+msgstr "Arraste o arquivo para cá ou clique para fazer o upload"
+
+msgid "UploadTitle"
+msgstr "Enviar arquivo"
+
+msgid "User"
+msgstr "Usuário"
+
+msgid "Username"
+msgstr "Nome de usuário"
+
+msgid "UsingRegularExpressions"
+msgstr "Usar expressão regular"
+
+msgid "VerifyCode"
+msgstr "código de verificação"
+
+msgid "WaitFileTransfer"
+msgstr "Aguarde o fim da transferência do arquivo"
+
+msgid "Warning"
+msgstr "Aviso"
+
+msgid "WebSocketClosed"
+msgstr "WebSocket foi fechado"
+
+msgid "WebSocketConnectionIsClosedHelpText"
+msgstr "Conexão do WebSocket fechada, por favor, atualize a página ou reconecte-se."
+
+msgid "Welcome to use JumpServer open source fortress system"
+msgstr "Bem-vindo ao sistema de bastião de código aberto JumpServer"
+
+msgid "Writable"
+msgstr "pode escrever"
+
+msgid "You don't have permission login %s"
+msgstr "Você não tem permissão para acessar %s"
+
+msgid "You get auth token failed"
+msgstr "Falha ao obter o token de autenticação"
+
+msgid "display the assets you have permission"
+msgstr "Mostrar os ativos aos quais você tem permissão"
+
+msgid "display the databases that you have permission"
+msgstr "Mostrar os bancos de dados aos quais você tem acesso"
+
+msgid "display the hosts that you have permission"
+msgstr "Mostrar os hosts aos quais você tem acesso"
+
+msgid "display the kubernetes that you have permission"
+msgstr "Mostrar seus Kubernetes autorizados"
+
+msgid "display the node that you have permission"
+msgstr "Mostrar os nós aos quais você tem permissão"
+
+msgid "exit"
+msgstr "Sair"
+
+msgid "get connect token err"
+msgstr "Erro ao obter o token de conexão"
+
+msgid "have no permission to download file"
+msgstr "Sem permissão para baixar o arquivo"
+
+msgid "have no permission to upload file"
+msgstr "Sem permissão para enviar arquivos"
+
+msgid "i/o timeout"
+msgstr "Rede indisponível (tempo de conexão excedido)"
+
+msgid "language switch"
+msgstr "Trocar idioma"
+
+msgid "network is unreachable"
+msgstr "Rede indisponível (rede inatingível)"
+
+msgid "not found matched username %s"
+msgstr "Não foi encontrado um nome de usuário correspondente %s"
+
+msgid "part IP, Hostname, Comment"
+msgstr "Parte do IP, nome do host, observações"
+
+msgid "part IP,, Hostname, Comment"
+msgstr "/ + IP, nome do host, observações"
+
+msgid "print help"
+msgstr "Mostrar ajuda"
+
+msgid "refresh your assets and nodes"
+msgstr "Atualizando as informações mais recentes sobre máquinas e nós"
+
+msgid "select one asset to login"
+msgstr "Selecione um dos ativos para fazer o login"
+
+msgid "to search login if unique"
+msgstr "Buscar login (se único)"
+
+msgid "Enter {key} to search, such as: /192.168"
+msgstr "Digite {key} para pesquisar, por exemplo: /192.168"
+
+#. lang.T
+#: pkg/handler/banner.go:33
+msgid "/ + IP, Hostname, Comment"
+msgstr "/ + IP, Nome do Host, Comentário"
+
+#. lang.T
+#: pkg/handler/interactive.go:198
+msgid "No account found."
+msgstr "Nenhuma conta encontrada."
+
+#. lang.T
+#. lang.T
+#: pkg/proxy/switch.go:324 pkg/proxy/switch.go:331
+msgid "Permission has expired, disconnect"
+msgstr "A permissão expirou, desconecte-se"
+
+#. lang.T
+#: pkg/proxy/switch.go:341
+msgid "Terminated by admin %s"
+msgstr "Conexão terminada pelo administrador %s"
+
+#. lang.T
+#: pkg/proxy/tools.go:28
+msgid "Deployment permission denied"
+msgstr "Permissão de implantação insuficiente"
+
+#. lang.T
+#: pkg/proxy/parser.go
+msgid "File exceeds maximum transfer size: %s"
+msgstr "O arquivo excede o tamanho máximo de transferência: %s"
+
+msgid "All favorites"
+msgstr "Todos os favoritos"
+
+msgid "No matching assets"
+msgstr "Nenhum ativo encontrado"
+
+msgid "Account"
+msgstr "Conta"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Clear"
+msgstr "Limpar"
+
+msgid "Connect"
+msgstr "Conectar"
+
+msgid "Confirm"
+msgstr "Confirmar"
+
+msgid "Double-click"
+msgstr "Clique duplo"
+
+msgid "Language"
+msgstr "Idioma"
+
+msgid "Page"
+msgstr "Página"
+
+msgid "Quit"
+msgstr "Sair"
+
+msgid "Search"
+msgstr "Pesquisar"
+
+msgid "Select"
+msgstr "Selecionar"
+
+msgid "Text mode"
+msgstr "Modo texto"
+
+msgid "Interface control (mouse)"
+msgstr "Controle da interface (mouse)"
+
+msgid "Text selection (mouse)"
+msgstr "Seleção de texto (mouse)"
+
+msgid "Switch to interface control; Koko handles mouse clicks, scrolling, and UI actions"
+msgstr "Alternar para o controle da interface; o Koko gerencia cliques, rolagem e ações da interface"
+
+msgid "Switch to text selection; the local terminal handles dragging and copying text"
+msgstr "Alternar para a seleção de texto; o terminal local gerencia o arraste e a cópia de texto"
+
+msgid "Asset tree"
+msgstr "Árvore de ativos"
+
+msgid "Clear node"
+msgstr "Limpar nó"
+
+msgid "Clear search"
+msgstr "Limpar busca"
+
+msgid "Authorization tree"
+msgstr "Árvore de autorizações"
+
+msgid "Type tree"
+msgstr "Árvore de tipos"
+
+msgid "Favorite tree"
+msgstr "Árvore de favoritos"
+
+msgid "Refresh"
+msgstr "Atualizar"
+
+msgid "Switch tree"
+msgstr "Alternar árvore"
+
+msgid "Switch language"
+msgstr "Alternar idioma"
+
+msgid "Search assets in the current scope"
+msgstr "Pesquisar ativos no escopo atual"
+
+msgid "Clear the current asset search"
+msgstr "Limpar a pesquisa atual de ativos"
+
+msgid "Move the selection up or down"
+msgstr "Mover a seleção para cima ou para baixo"
+
+msgid "Go to the previous or next page"
+msgstr "Ir para a página anterior ou seguinte"
+
+msgid "Connect to the selected asset"
+msgstr "Conectar ao ativo selecionado"
+
+msgid "Open the asset tree"
+msgstr "Abrir a árvore de ativos"
+
+msgid "Clear the selected tree node"
+msgstr "Limpar o nó selecionado da árvore"
+
+msgid "Switch the interface language"
+msgstr "Alterar o idioma da interface"
+
+msgid "Switch to text mode"
+msgstr "Alternar para o modo de texto"
+
+msgid "Exit the asset list"
+msgstr "Sair da lista de ativos"
+
+msgid "Open shortcut help"
+msgstr "Abrir a ajuda de atalhos"
+
+msgid "Close shortcut help"
+msgstr "Fechar a ajuda de atalhos"
+
+msgid "View complete information for the selected item"
+msgstr "Ver informações completas do item selecionado"
+
+msgid "Protocols supported by the current terminal"
+msgstr "Protocolos compatíveis com o terminal atual"
+
+msgid "Collapse or expand the selected node"
+msgstr "Recolher ou expandir o nó selecionado"
+
+msgid "Use the selected node to filter assets"
+msgstr "Usar o nó selecionado para filtrar ativos"
+
+msgid "Switch the asset tree type"
+msgstr "Alternar o tipo de árvore de ativos"
+
+msgid "Reload the current asset tree"
+msgstr "Recarregar a árvore de ativos atual"
+
+msgid "Apply the selected language"
+msgstr "Aplicar o idioma selecionado"
+
+msgid "Select an authorized account"
+msgstr "Selecionar uma conta autorizada"
+
+msgid "Select a connection protocol"
+msgstr "Selecionar um protocolo de conexão"
+
+msgid "Search authorized accounts"
+msgstr "Pesquisar contas autorizadas"
+
+msgid "Connect using the selected account and protocol"
+msgstr "Conectar usando a conta e o protocolo selecionados"
+
+msgid "Path"
+msgstr "Caminho"
+
+msgid "Asset count"
+msgstr "Quantidade de ativos"
+
+msgid "Category"
+msgstr "Categoria"
+
+msgid "Active"
+msgstr "Ativo"
+
+msgid "Actions"
+msgstr "Ações"
+
+msgid "Key"
+msgstr "Chave"
+
+msgid "Details"
+msgstr "Detalhes"
+
+msgid "Refresh the current asset list and keep search and tree filters"
+msgstr "Atualizar a lista de ativos atual e manter os filtros de pesquisa e árvore"
+
+msgid "Yes"
+msgstr "Sim"
+
+msgid "No"
+msgstr "Não"
+
+msgid "My Assets"
+msgstr "Meus ativos"
+
+msgid "Direct connect"
+msgstr "Conexão direta"
+
+msgid "Multi-session"
+msgstr "Múltiplas sessões"
+
+msgid "Sessions"
+msgstr "Sessões"
+
+msgid "Connect to the selected asset in a native single session"
+msgstr "Conectar ao ativo selecionado em uma sessão nativa única"
+
+msgid "Open the selected asset in the multi-session workspace"
+msgstr "Abrir o ativo selecionado na área de múltiplas sessões"
+
+msgid "Return to the multi-session workspace"
+msgstr "Voltar à área de múltiplas sessões"
+
+msgid "Asset list"
+msgstr "Lista de ativos"
+
+msgid "Switch session"
+msgstr "Alternar sessão"
+
+msgid "Close session"
+msgstr "Fechar sessão"
+
+msgid "Multi-session mode supports at most %d session windows"
+msgstr "O modo multissessão permite abrir no máximo %d janelas de sessão simultaneamente"
+
+msgid "Failed to open multi-session"
+msgstr "Não foi possível abrir múltiplas sessões"
+
+msgid "Multi-session workspace closed"
+msgstr "A área de múltiplas sessões foi fechada"
+
+msgid "Activate shortcuts"
+msgstr "Ativar atalhos"
+
+msgid "Next session"
+msgstr "Próxima sessão"
+
+msgid "Duplicate session"
+msgstr "Duplicar sessão"
+
+msgid "Reconnect session"
+msgstr "Reconectar sessão"
+
+msgid "Move to the next session"
+msgstr "Ir para a próxima sessão"
+
+msgid "Move to the previous session"
+msgstr "Ir para a sessão anterior"
+
+msgid "Switch directly to session 1-9"
+msgstr "Alternar diretamente para a sessão 1-9"
+
+msgid "Close the current session"
+msgstr "Fechar a sessão atual"
+
+msgid "Duplicate the current session"
+msgstr "Duplicar a sessão atual"
+
+msgid "Reconnect the current session"
+msgstr "Reconectar a sessão atual"
+
+msgid "Return to the asset list"
+msgstr "Voltar à lista de ativos"
+
+msgid "Send ctrl+b to the current session"
+msgstr "Enviar ctrl+b para a sessão atual"
+
+msgid "Scroll content"
+msgstr "Rolar conteúdo"
+
+msgid "Scroll the current session down or up"
+msgstr "Rolar o conteúdo da sessão atual para baixo ou para cima"
+
+msgid "Enter session"
+msgstr "Entrar na sessão"
+
+msgid "Move to the previous or next session"
+msgstr "Ir para a sessão anterior ou seguinte"
+
+msgid "Enter the current session"
+msgstr "Entrar na sessão atual"
+
+msgid "Close all sessions"
+msgstr "Fechar todas as sessões"
+
+msgid "Close all sessions and return to the asset list"
+msgstr "Fechar todas as sessões e voltar à lista de ativos"
+
+msgid "Session list"
+msgstr "Lista de sessões"
+
+msgid "Open the session list"
+msgstr "Abrir a lista de sessões"
+
+msgid "Close"
+msgstr "Fechar"
+
+msgid "Immersive mode"
+msgstr "Modo imersivo"
+
+msgid "Enter immersive mode"
+msgstr "Entrar no modo imersivo"
+
+msgid "Exit immersive mode"
+msgstr "Sair do modo imersivo"
+
+msgid "Close the current session?"
+msgstr "Fechar a sessão atual?"
+
+msgid "Close all sessions and return to the asset list?"
+msgstr "Fechar todas as sessões e voltar à lista de ativos?"
+
+msgid "Quit Koko"
+msgstr "Sair do Koko"
+
+msgid "Quit this SSH session?"
+msgstr "Sair desta sessão SSH?"
+
+msgid "%d multi-sessions are still active; quitting will end them."
+msgstr "Ainda há %d sessões múltiplas ativas; ao sair, todas serão encerradas."
+
+msgid "Session ended"
+msgstr "Sessão encerrada"
+
+msgid "The current session has ended. Close this tab?"
+msgstr "A sessão atual foi encerrada. Fechar esta aba?"
+
+msgid "Keep"
+msgstr "Manter"
+
+msgid "Connection token expired"
+msgstr "O token de conexão expirou"
+
+msgid "Enroll MFA in the web console before connecting"
+msgstr "Configure o MFA no console web antes de conectar"
+
+msgid "Connection reason: "
+msgstr "Motivo da conexão: "
+
+
+msgid "MFA code: "
+msgstr "Código MFA: "
+
+
+msgid "Task ID: %s"
+msgstr "ID da tarefa: %s"
+
+msgid "Account push failed. Contact an administrator."
+msgstr "Falha no provisionamento da conta. Contate um administrador."
+
+msgid "Connection cancelled."
+msgstr "Conexão cancelada."
+
+msgid "Enter y to continue or n to cancel."
+msgstr "Digite y para continuar ou n para cancelar."
+
+msgid "Enter q and press Enter to cancel at any step."
+msgstr "Digite q e pressione Enter para cancelar em qualquer etapa."
+
+msgid "Connection reason"
+msgstr "Motivo da conexão"
+
+msgid "MFA verification"
+msgstr "Verificação MFA"
+
+msgid "Face verification"
+msgstr "Verificação facial"
+
+msgid "Connection approval"
+msgstr "Aprovação da conexão"
+
+msgid "Account push"
+msgstr "Provisionamento de conta"
+
+msgid "Connection is not ready. Start a new connection."
+msgstr "A conexão não está pronta. Inicie uma nova conexão."
+
+msgid "Enter a connection reason (up to 4096 characters)."
+msgstr "Informe o motivo da conexão (até 4096 caracteres)."
+
+msgid "MFA method [1]: "
+msgstr "Método MFA [1]: "
+
+msgid "Select a listed MFA method."
+msgstr "Selecione um dos métodos MFA listados."
+
+msgid "MFA code sent."
+msgstr "Código MFA enviado."
+
+msgid "Enter the MFA code."
+msgstr "Digite o código MFA."
+
+msgid "Approval is required. Submit a request? (Y/n): "
+msgstr "É necessária aprovação. Enviar uma solicitação? (Y/n): "
+
+msgid "Submitting approval request..."
+msgstr "Enviando solicitação de aprovação..."
+
+msgid "Approval granted."
+msgstr "Aprovação concedida."
+
+msgid "Push the same-name account before connecting? (y/n): "
+msgstr "Provisionar a conta de mesmo nome antes de conectar? (y/n): "
+
+msgid "Starting account push..."
+msgstr "Iniciando provisionamento da conta..."
+
+msgid "Account is ready."
+msgstr "A conta está pronta."
+
+msgid "Connection reason saved."
+msgstr "Motivo da conexão salvo."
+
+msgid "MFA verification passed."
+msgstr "Verificação MFA concluída."
+
+msgid "Approval rejected. Connection cancelled."
+msgstr "Aprovação rejeitada. Conexão cancelada."
+
+msgid "Approval request closed. Connection cancelled."
+msgstr "Solicitação de aprovação encerrada. Conexão cancelada."
+
+msgid "Approval ticket: %s"
+msgstr "Solicitação de aprovação: %s"
+
+msgid "Waiting for approval."
+msgstr "Aguardando aprovação."
+
+msgid "Cancel connection (q + Enter): "
+msgstr "Cancelar conexão (q + Enter): "
+
+msgid "Account push is running."
+msgstr "Provisionamento da conta em andamento."
+
+msgid "Account push is queued."
+msgstr "Provisionamento da conta na fila."
+
+msgid "Request failed (HTTP %d)."
+msgstr "Falha na solicitação (HTTP %d)."
+
+msgid "Invalid response from server."
+msgstr "Resposta inválida do servidor."

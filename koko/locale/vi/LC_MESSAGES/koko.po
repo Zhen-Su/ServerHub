@@ -1,0 +1,1330 @@
+msgid ""
+msgstr ""
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: JumpServer i18n migration\n"
+
+msgid "End session"
+msgstr "Kết thúc phiên"
+
+msgid "Koko session ended."
+msgstr "Phiên Koko đã kết thúc."
+
+msgid "Connection failed"
+msgstr "Kết nối thất bại"
+
+msgid "⊘ Cannot connect"
+msgstr "⊘ Không thể kết nối"
+
+msgid "No assets in this node"
+msgstr "Nút này chưa có tài sản"
+
+msgid "[number] Select"
+msgstr "[số] Chọn tài sản"
+
+msgid "No permitted connection protocol is available for asset %s. Check its protocols and authorization rules."
+msgstr "Không có giao thức kết nối được cấp quyền nào dùng được cho tài sản %s. Hãy kiểm tra giao thức tài sản và quy tắc phân quyền."
+
+msgid "Asset %s has no available login account."
+msgstr "Tài sản %s không có tài khoản đăng nhập khả dụng."
+
+msgid "Cannot connect to this asset."
+msgstr "Không thể kết nối tới tài sản này."
+
+msgid "Cannot connect: asset disabled."
+msgstr "Không thể kết nối: tài sản đã bị vô hiệu hóa."
+
+msgid "Cannot connect: unsupported protocol (%s)."
+msgstr "Không thể kết nối: giao thức không được hỗ trợ (%s)."
+
+msgid "Cannot connect: no supported protocol."
+msgstr "Không thể kết nối: không có giao thức được hỗ trợ."
+
+msgid "Authorization tree unavailable. Type r to retry."
+msgstr "Không tải được cây quyền. Nhập r để thử lại."
+
+msgid "Assets unavailable. Return and retry."
+msgstr "Không tải được tài sản. Quay lại và thử lại."
+
+msgid "Invalid number"
+msgstr "Số không hợp lệ"
+
+msgid "No nodes"
+msgstr "Không có nút"
+
+msgid "View all assets"
+msgstr "Xem tất cả tài sản"
+
+msgid "View authorization tree"
+msgstr "Xem cây phân quyền"
+
+msgid "View type tree"
+msgstr "Xem cây loại"
+
+msgid "View favorites tree"
+msgstr "Xem cây yêu thích"
+
+msgid "Back to assets"
+msgstr "Quay lại danh sách tài sản"
+
+msgid "Back to protocols"
+msgstr "Quay lại danh sách giao thức"
+
+msgid "Back to account list"
+msgstr "Quay lại danh sách tài khoản"
+
+msgid "Back to language selection"
+msgstr "Quay lại chọn ngôn ngữ"
+
+msgid "Back to help"
+msgstr "Quay lại trợ giúp"
+
+msgid "Back to authorization tree"
+msgstr "Quay lại cây phân quyền"
+
+msgid "Back to type tree"
+msgstr "Quay lại cây loại"
+
+msgid "Back to favorites tree"
+msgstr "Quay lại cây yêu thích"
+
+msgid "Invalid input."
+msgstr "Đầu vào không hợp lệ."
+
+msgid "Choose a number on this page."
+msgstr "Chọn số hiển thị trên trang này."
+
+msgid "Select 1-%d"
+msgstr "Nhập 1-%d để chọn"
+
+msgid "[number] View assets"
+msgstr "[số] Xem tài sản"
+
+msgid "Enter a search term"
+msgstr "Nhập từ khóa tìm kiếm."
+
+msgid "Search condition already included: %s"
+msgstr "Điều kiện tìm kiếm đã có: %s"
+
+msgid "Failed to load type tree. Try again."
+msgstr "Không tải được cây loại. Hãy thử lại."
+
+msgid "Enter {key} to view all assets"
+msgstr "Nhập {key} để xem tất cả tài sản"
+
+msgid "Enter {key} to view the authorization tree"
+msgstr "Nhập {key} để xem cây phân quyền"
+
+msgid "Enter {key} to view the type tree"
+msgstr "Nhập {key} để xem cây loại"
+
+msgid "Enter {key} to view the favorites tree"
+msgstr "Nhập {key} để xem cây yêu thích"
+
+msgid "Enter {key} to change the interface language"
+msgstr "Nhập {key} để đổi ngôn ngữ giao diện"
+
+msgid "Enter {key} to view help"
+msgstr "Nhập {key} để xem trợ giúp"
+
+msgid "Enter {key} to end this session"
+msgstr "Nhập {key} để kết thúc phiên này"
+
+msgid "[number] Select an asset"
+msgstr "[số] Chọn tài sản để kết nối"
+
+msgid "[number] View assets in this node"
+msgstr "[số] Xem tài sản trong nút này"
+
+msgid "Refresh authorization tree"
+msgstr "Làm mới cây phân quyền"
+
+msgid "[number] Switch language"
+msgstr "[số] Đổi ngôn ngữ"
+
+msgid "[number] Select an account"
+msgstr "[số] Chọn tài khoản"
+
+msgid "[number] Select a protocol"
+msgstr "[số] Chọn giao thức"
+
+msgid "Previous page"
+msgstr "Trang trước"
+
+msgid "Next page"
+msgstr "Trang tiếp"
+
+msgid "View help"
+msgstr "Xem trợ giúp"
+
+msgid "Failed to load favorites tree. Try again."
+msgstr "Không tải được cây yêu thích. Hãy thử lại."
+
+msgid "\t%2d) Enter {{.GreenBoldColor}}%s{{.ColorEnd}} to %s%s"
+msgstr "%d) Nhập {{.GreenBoldColor}}%s{{.ColorEnd}} để thực hiện %s%s"
+
+msgid "%s approved"
+msgstr "%s đã được phê duyệt."
+
+msgid "%s protocol client not installed."
+msgstr "Chưa cài đặt ứng dụng khách cho giao thức %s."
+
+msgid "%s rejected"
+msgstr "%s đã bị từ chối"
+
+msgid "ACL reject"
+msgstr "Đăng nhập lần này đã bị từ chối vì hạn chế của chính sách kiểm soát truy cập"
+
+msgid "Account <%s> and asset <%s> protocol are inconsistent."
+msgstr "Người dùng hệ thống<%s> và tài sản<%s> không nhất quán"
+
+msgid "ActionPerm"
+msgstr "Quyền hành động"
+
+msgid "Address"
+msgstr "Địa chỉ"
+
+msgid "AlreadyExistsPleaseRename"
+msgstr "Tệp đã tồn tại, vui lòng đổi tên"
+
+msgid "Announcement: "
+msgstr "Thông báo:"
+
+msgid "Authentication failed"
+msgstr "Xác thực thất bại (tên người dùng hoặc mật khẩu không chính xác)"
+
+msgid "AvailableShortcutKey"
+msgstr "Phím tắt có sẵn"
+
+msgid "Back: B/b"
+msgstr "Quay lại: B/b"
+
+msgid "Cancel confirm"
+msgstr "Hủy phê duyệt đăng nhập"
+
+msgid "Cancel to login asset or max 3 retry"
+msgstr "Hủy đăng nhập vào tài nguyên hoặc đã đạt 3 lần thử lại"
+
+msgid "CancelFileUpload"
+msgstr "Hủy tải file lên"
+
+msgid "CaseSensitive"
+msgstr "Phân biệt chữ hoa chữ thường"
+
+msgid "Clone Connect"
+msgstr "Sao chép cửa sổ"
+
+msgid "Close All Tabs"
+msgstr "Đóng tất cả"
+
+msgid "Close Current Tab"
+msgstr "Đóng hiện tại"
+
+msgid "Command `%s` is forbidden"
+msgstr "Lệnh `%s` bị cấm ..."
+
+msgid "Comment"
+msgstr "Ghi chú"
+
+msgid "ConfirmBtn"
+msgstr "Đồng ý"
+
+msgid "ConfirmDelete"
+msgstr "Bạn có chắc chắn muốn xóa tệp này không?"
+
+msgid "Connect idle more than %d minutes, disconnect"
+msgstr "thời gian rảnh rỗi vượt quá %d phút, ngắt kết nối"
+
+msgid "Connect with api server failed"
+msgstr "Kết nối dịch vụ API thất bại"
+
+msgid "Connecting to %s@%s"
+msgstr "Đang kết nối tới %s@%s…"
+
+msgid "Connecting to Database %s"
+msgstr "Bắt đầu kết nối với cơ sở dữ liệu %s"
+
+msgid "Connecting to Kubernetes %s"
+msgstr "Bắt đầu kết nối với Kubernetes %s"
+
+msgid "Connecting to Kubernetes %s container %s"
+msgstr "Bắt đầu kết nối với Kubernetes %s Container %s"
+
+msgid "Connection refused"
+msgstr "Mạng không kết nối (kết nối bị từ chối)"
+
+msgid "CopyLink"
+msgstr "Sao chép liên kết và mã xác thực."
+
+msgid "CopyShareURLSuccess"
+msgstr "Sao chép địa chỉ chia sẻ thành công"
+
+msgid "Core API failed"
+msgstr "Lỗi xảy ra tại Core API"
+
+msgid "Could copy website URL to notify reviewers: %s"
+msgstr "Địa chỉ kiểm tra có thể sao chép, thông báo cho người kiểm tra: %s"
+
+msgid "Create k8s client err: %s"
+msgstr "Tạo lỗi khách hàng k8s: %s"
+
+msgid "CreateFolder"
+msgstr "Tạo thư mục"
+
+msgid "CreateLink"
+msgstr "Tạo liên kết"
+
+msgid "CreateSuccess"
+msgstr "Tạo thành công"
+
+msgid "CurrentUser"
+msgstr "Người dùng hiện tại"
+
+msgid "Custom Setting"
+msgstr "Cài đặt tùy chỉnh"
+
+msgid "DangerWarning"
+msgstr "Đây là một hành động nguy hiểm"
+
+msgid "Delete"
+msgstr "Xóa"
+
+msgid "DownArrow"
+msgstr "Mũi tên hướng xuống"
+
+msgid "Download"
+msgstr "Tải xuống"
+
+msgid "DownloadProgress"
+msgstr "Tiến độ tải xuống"
+
+msgid "DownloadSuccess"
+msgstr "Tải xuống thành công"
+
+msgid "Downloading"
+msgstr "Đang tải xuống"
+
+msgid "Dynamic"
+msgstr "Tài khoản động"
+
+msgid "EndFileTransfer"
+msgstr "Chuyển file hoàn tất"
+
+msgid "Enter ID number directly login, multiple search use // + field, such as: //16"
+msgstr "Gợi ý: Nhập ID tài sản để đăng nhập trực tiếp, tìm kiếm cấp hai sử dụng // + lĩnh vực, ví dụ: //192"
+
+msgid "ExceedTransferSize"
+msgstr "Vượt quá kích thước truyền tải tối đa"
+
+msgid "Expand"
+msgstr "Mở rộng"
+
+msgid "ExpiredTime"
+msgstr "Thời gian hiệu lực"
+
+msgid "Face ACL is not supported yet. Please use the WebTerminal to connect the asset."
+msgstr "Thiết bị này không hỗ trợ quy tắc truy cập bằng khuôn mặt, vui lòng đăng nhập bằng thiết bị web"
+
+msgid "Face verification is not supported yet. Please use the WebTerminal to connect the asset."
+msgstr "Thiết bị đầu cuối này không hỗ trợ xác thực nhận diện khuôn mặt, vui lòng đăng nhập bằng thiết bị đầu cuối web."
+
+msgid "FailedCreateConnection"
+msgstr "Tạo kết nối thất bại"
+
+msgid "File transfer error, file transfer interrupted"
+msgstr "Lỗi truyền tệp, quá trình truyền tệp đã bị gián đoạn"
+
+msgid "FileAlreadyExists"
+msgstr "Tệp đã tồn tại"
+
+msgid "FileListError"
+msgstr "Lấy thông tin danh sách tệp thất bại"
+
+msgid "FileManagement"
+msgstr "Quản lý tập tin"
+
+msgid "FileManagementExpired"
+msgstr "Phiên quản lý tệp hiện tại đã hết hạn."
+
+msgid "FileManagerTokenTimeout"
+msgstr "Lấy Token quản lý tập tin hết thời gian"
+
+msgid "FileTransferInterrupted"
+msgstr "Chuyển tệp bị gián đoạn"
+
+msgid "FileUploadInterrupted"
+msgstr "Tải tệp bị ngắt quãng"
+
+msgid "Format"
+msgstr "Định dạng"
+
+msgid "General"
+msgstr "Chung"
+
+msgid "Get auth password failed"
+msgstr "Bạn đã không thể lấy mã xác thực"
+
+msgid "GetFileManagerTokenTimeOut"
+msgstr "Lấy Token quản lý tập tin hết thời gian"
+
+msgid "GetShareUser"
+msgstr "Nhập tên người dùng"
+
+msgid "HandleTask does not support protocol %s, please use web terminal to access"
+msgstr "Thiết bị này không hỗ trợ giao thức %s, vui lòng đăng nhập bằng thiết bị web"
+
+msgid "Hostname"
+msgstr "Tên máy chủ"
+
+msgid "Hotkeys"
+msgstr "Phím tắt"
+
+msgid "ID"
+msgstr "ID"
+
+msgid "Number"
+msgstr "STT"
+
+msgid "Sequence"
+msgstr "số"
+
+msgid "Secondary search: // + IP, hostname, or comment, e.g. //192"
+msgstr "Tìm kiếm cấp hai: // + IP, tên máy chủ hoặc ghi chú, ví dụ //192"
+
+msgid "Connect asset: enter number and press Enter"
+msgstr "Kết nối tài sản: nhập số và nhấn Enter"
+
+msgid "Show help: enter ? and press Enter"
+msgstr "Hiển thị trợ giúp: nhập ? và nhấn Enter"
+
+msgid "Asset range: %s  [b] Previous page  [n/Enter] Next page"
+msgstr "Phạm vi tài sản: %s  [b] Trang trước  [n/Enter] Trang sau"
+
+msgid "Node path: %s"
+msgstr "Đường dẫn nút: %s"
+
+msgid "Asset type: %s"
+msgstr "Loại tài sản: %s"
+
+msgid "Favorite path: %s"
+msgstr "Đường dẫn yêu thích: %s"
+
+msgid "Search guide: //keyword (refine) · /keyword (new global search) · IP/hostname/comment"
+msgstr "Tìm kiếm: //từ khóa (lọc thêm) · /từ khóa (tìm lại toàn bộ) · IP/tên máy/ghi chú"
+
+msgid "Current search: %s"
+msgstr "Tìm kiếm hiện tại: %s"
+
+msgid "Current asset: %s"
+msgstr "Tài sản hiện tại: %s"
+
+msgid "Select account: enter number and press Enter"
+msgstr "Chọn tài khoản: nhập số và nhấn Enter"
+
+msgid "Back: [b] + Enter"
+msgstr "Quay lại: [b] + Enter"
+
+msgid "Select language: enter number and press Enter; the choice is saved"
+msgstr "Chọn ngôn ngữ: nhập số và nhấn Enter; lựa chọn sẽ được lưu"
+
+msgid "Select protocol: enter number and press Enter"
+msgstr "Chọn giao thức: nhập số và nhấn Enter"
+
+msgid "Tree progress: %d/%d"
+msgstr "Tiến độ cây: %d/%d"
+
+msgid "Browse tree: [enter] next line · [space] next page"
+msgstr "Cây: [enter] dòng tiếp · [space] trang tiếp"
+
+msgid "View assets: [%c + number] + Enter"
+msgstr "Xem tài sản: [%c + số] + Enter"
+
+msgid "Refresh authorization tree: [r] + Enter"
+msgstr "Làm mới cây phân quyền: [r] + Enter"
+
+msgid "// + IP, Hostname, Comment"
+msgstr "// + IP, tên máy chủ, ghi chú"
+
+msgid "search within the current tree scope"
+msgstr "tìm trong phạm vi cây hiện tại"
+
+msgid "authorization tree"
+msgstr "hiển thị cây phân quyền"
+
+msgid "type tree"
+msgstr "hiển thị cây loại"
+
+msgid "favorite tree"
+msgstr "hiển thị cây yêu thích"
+
+msgid "Type: [ Number.Name(Asset amount) ]"
+msgstr "Loại: [ Số.Tên(Số lượng tài sản) ]"
+
+msgid "Favorite: [ Number.Name(Asset amount) ]"
+msgstr "Yêu thích: [ Số.Tên(Số lượng tài sản) ]"
+
+msgid "InputVerifyCode"
+msgstr "Xin vui lòng nhập mã xác minh"
+
+msgid "Invalid ID"
+msgstr "ID không hợp lệ"
+
+msgid "JoinShare"
+msgstr "Tham gia chia sẻ"
+
+msgid "JoinedWithSuccess"
+msgstr "Đã tham gia thành công"
+
+msgid "KubernetesManagement"
+msgstr "Quản lý Kubernetes"
+
+msgid "LastModified"
+msgstr "Thời gian chỉnh sửa cuối cùng"
+
+msgid "LeaveShare"
+msgstr "Rời khỏi chia sẻ"
+
+msgid "LeftArrow"
+msgstr "Mũi tên quay lại"
+
+msgid "LinkAddr"
+msgstr "Địa chỉ liên kết"
+
+msgid "List"
+msgstr "Danh sách"
+
+msgid "Manual"
+msgstr "Tài khoản thủ công"
+
+msgid "MatchWholeWords"
+msgstr "Khớp chính xác"
+
+msgid "Minute"
+msgstr "Phút"
+
+msgid "Minutes"
+msgstr "Phút"
+
+msgid "Must be auto login account for %s"
+msgstr "Tài khoản phải là tài khoản đăng nhập tự động %s"
+
+msgid "Must be unique account for %s"
+msgstr "Tài khoản phải là duy nhất %s"
+
+msgid "Must be unique asset for %s"
+msgstr "Phải là tài nguyên duy nhất %s"
+
+msgid "MustOneFile"
+msgstr "Chỉ có thể chọn một tệp"
+
+msgid "MustSelectOneFile"
+msgstr "Phải chọn một tệp"
+
+msgid "Name"
+msgstr "Tên"
+
+msgid "Need ACL review, continue? (y/n): "
+msgstr "cần phê duyệt, tiếp tục? (y/n):"
+
+msgid "Need ticket confirm to execute command, already send email to the reviewers"
+msgstr "Cần lệnh công việc để thực hiện phê duyệt, đã gửi email thông báo cho người phê duyệt"
+
+msgid "Need ticket confirm to login, already send email to the reviewers"
+msgstr "Cần đăng nhập công việc để kiểm tra và đã gửi email thông báo cho người kiểm tra"
+
+msgid "NewFolder"
+msgstr "Thư mục mới"
+
+msgid "No Account found."
+msgstr "Không tìm thấy tài khoản"
+
+msgid "No Assets"
+msgstr "Không có tài sản"
+
+msgid "No Databases"
+msgstr "không có cơ sở dữ liệu"
+
+msgid "No found asset"
+msgstr "Không tìm thấy tài sản phù hợp %s"
+
+msgid "No kubernetes"
+msgstr "Không có Kubernetes"
+
+msgid "No protocol found."
+msgstr "Không có giao thức"
+
+msgid "No route to host"
+msgstr "Mạng không ổn định (đường truyền không thông)"
+
+msgid "NoActiveTerminalTabFound"
+msgstr "Không tìm thấy tab terminal hoạt động"
+
+msgid "NoData"
+msgstr "Không có dữ liệu"
+
+msgid "NoLink"
+msgstr "Không có địa chỉ"
+
+msgid "NoRunningTerminalFound"
+msgstr "Không tìm thấy terminal đang chạy"
+
+msgid "Node: [ Number.Name(Asset amount) ]"
+msgstr "nút: [ Số.Tên (số lượng tài sản) ]"
+
+msgid "OnlineUser"
+msgstr "Người dùng trực tuyến"
+
+msgid "OperationSuccessful"
+msgstr "Thao tác thành công"
+
+msgid "Organization"
+msgstr "Tổ chức"
+
+msgid "Owner"
+msgstr "Quản lý"
+
+msgid "Page up: b\tPage down: n"
+msgstr "Trang trước: b Trang tiếp theo: n"
+
+msgid "Page: %d, Count: %d, Total Page: %d, Total Count: %d"
+msgstr "Số trang: %d, số dòng mỗi trang: %d, tổng số trang: %d, tổng số lượng: %d"
+
+msgid "Paste"
+msgstr "Dán vào"
+
+msgid "PauseSession"
+msgstr "Tạm dừng phiên này"
+
+msgid "PermissionDenied"
+msgstr "Không có quyền"
+
+msgid "PermissionExpired"
+msgstr "Quyền đã hết hạn"
+
+msgid "PermissionValid"
+msgstr "Quyền vẫn còn hiệu lực"
+
+msgid "Platform"
+msgstr "Nền tảng"
+
+msgid "Please waiting for the reviewers to confirm command `%s`, cancel by CTRL+C or CTRL+D."
+msgstr "Vui lòng chờ người xem xét xem xét lệnh `%s`, hủy bằng CTRL+C hoặc CTRL+D."
+
+msgid "Please waiting for the reviewers to confirm, enter q to exit. "
+msgstr "Đang chờ người kiểm tra xác nhận, nhấn q và Enter để hủy đăng nhập."
+
+msgid "PleaseInput"
+msgstr "Vui lòng nhập"
+
+msgid "PleaseInputVerifyCode"
+msgstr "Vui lòng nhập mã xác thực"
+
+msgid "PrimaryUser"
+msgstr "Người dùng chính"
+
+msgid "Protocol"
+msgstr "Giao thức"
+
+msgid "ReadOnly"
+msgstr "Chỉ đọc"
+
+msgid "Reconnect"
+msgstr "Kết nối lại"
+
+msgid "Refresh done"
+msgstr "làm mới hoàn tất"
+
+msgid "Remove"
+msgstr "Gỡ bỏ"
+
+msgid "RemoveShareUser"
+msgstr "Bạn đã bị gỡ khỏi phiên chia sẻ."
+
+msgid "RemoveUser"
+msgstr "Gỡ bỏ người dùng"
+
+msgid "Rename"
+msgstr "Đổi tên"
+
+msgid "ResumeSession"
+msgstr "Khôi phục phiên này"
+
+msgid "Reuse SSH connections (%s@%s) [Number of connections: %d]"
+msgstr "Tái sử dụng kết nối SSH (%s@%s) [Số lượng kết nối: %d]"
+
+msgid "RightArrow"
+msgstr "Mũi tên tiến lên"
+
+msgid "Search: %s"
+msgstr "Tìm kiếm: %s"
+
+msgid "Search tip: %s"
+msgstr "Gợi ý tìm kiếm: %s"
+
+msgid "Select account exceed max retry times."
+msgstr "Số tài khoản đã vượt quá số lần thử tối đa"
+
+msgid "Select protocol exceed max retry times."
+msgstr "chọn giao thức vượt quá số lần thử tối đa."
+
+msgid "SelectAction"
+msgstr "Vui lòng chọn"
+
+msgid "SelectTheme"
+msgstr "Chọn chủ đề"
+
+msgid "Self"
+msgstr "Tôi"
+
+msgid "Session max time reached, disconnect"
+msgstr "Phiên đã vượt quá thời gian kết nối tối đa, ngắt kết nối"
+
+msgid "SessionDetail"
+msgstr "Chi tiết phiên hoạt động."
+
+msgid "SessionShare"
+msgstr "Chia sẻ phiên"
+
+msgid "Settings"
+msgstr "Cài đặt"
+
+msgid "Share"
+msgstr "Chia sẻ"
+
+msgid "ShareLink"
+msgstr "Chia sẻ liên kết"
+
+msgid "ShareUser"
+msgstr "Chia sẻ người dùng"
+
+msgid "ShareUserHelpText"
+msgstr "Chưa chọn người dùng, tức là cho phép mọi người tham gia"
+
+msgid "Size"
+msgstr "Kích thước"
+
+msgid "Start domain gateway failed %s"
+msgstr "Không thể khởi động cổng cơ sở dữ liệu%s"
+
+msgid "Switch language successfully"
+msgstr "chuyển ngôn ngữ thành công"
+
+msgid "Switched to %s"
+msgstr "Đã chuyển sang %s"
+
+msgid "Sync"
+msgstr "Đồng bộ"
+
+msgid "SyncUserPreferenceFailed"
+msgstr "Đồng bộ cài đặt thất bại"
+
+msgid "SyncUserPreferenceSuccess"
+msgstr "Cài đặt đồng bộ thành công"
+
+msgid "Terminal does not support protocol %s, please use web terminal to access"
+msgstr "Thiết bị này không hỗ trợ %sprotocol, vui lòng đăng nhập bằng thiết bị web"
+
+msgid "TerminalInstanceNotFound"
+msgstr "Không tìm thấy phiên bản terminal của tab hiện tại"
+
+msgid "TerminalInstanceNotFoundForCurrentTab"
+msgstr "Không tìm thấy phiên bản terminal trong tab hiện tại"
+
+msgid "The command '%s' requires review. Continue or not [Y/n]?"
+msgstr "lệnh %s cần được xem xét, có tiếp tục không? [Y/N]"
+
+msgid "The command you executed is risky and an alert notification will be sent to the administrator. Do you want to continue?[Y/N]"
+msgstr "Lệnh bạn thực hiện có nguy cơ, thông báo cảnh báo sẽ được gửi đến quản lý. Có muốn tiếp tục không? [Y/N]"
+
+msgid "TheCurrentTerminalInstanceWasNotFound"
+msgstr "Không tìm thấy phiên bản terminal hiện tại"
+
+msgid "ThemeColors"
+msgstr "Màu sắc chủ đề"
+
+msgid "ThemeConfig"
+msgstr "Chủ đề"
+
+msgid "Ticket Reviewers: %s"
+msgstr "Người xem xét công việc: %s"
+
+msgid "Tips: Enter asset[%s] account ID"
+msgstr "Gợi ý: Nhập ID tài khoản của tài sản [%s]"
+
+msgid "Tips: Enter protocol ID"
+msgstr "Gợi ý: Nhập ID giao thức"
+
+msgid "Tips: To set a default language, go to Personal Settings → Preferences on Web"
+msgstr "Gợi ý: Để thiết lập ngôn ngữ mặc định, vui lòng truy cập vào trang Web \"Cài đặt cá nhân → Tùy chọn\""
+
+msgid "Tips: switch language by ID (Current session only)"
+msgstr "Gợi ý: Nhập ID để chuyển đổi ngôn ngữ"
+
+msgid "Transfer"
+msgstr "Truyền tải"
+
+msgid "Type"
+msgstr "Loại"
+
+msgid "UnableToGenerateWebSocketURL"
+msgstr "Không thể tạo URL WebSocket, thiếu tham số"
+
+msgid "Unknown error code: %s, detail: %s"
+msgstr "Mã lỗi không xác định: %s, chi tiết: %s"
+
+msgid "Unknown status"
+msgstr "Trạng thái không xác định"
+
+msgid "UpArrow"
+msgstr "Mũi tên lên"
+
+msgid "Upload"
+msgstr "Tải lên"
+
+msgid "UploadEnd"
+msgstr "Tải lên đã hoàn tất, vui lòng chờ xử lý tiếp theo"
+
+msgid "UploadProgress"
+msgstr "Tiến độ tải lên"
+
+msgid "UploadStart"
+msgstr "Bắt đầu tải lên"
+
+msgid "UploadSuccess"
+msgstr "Tải lên thành công"
+
+msgid "UploadTips"
+msgstr "Kéo file đến đây, hoặc nhấp vào tải lên"
+
+msgid "UploadTitle"
+msgstr "Tải lên tệp"
+
+msgid "User"
+msgstr "Người dùng"
+
+msgid "Username"
+msgstr "Tên người dùng"
+
+msgid "UsingRegularExpressions"
+msgstr "Sử dụng biểu thức chính quy"
+
+msgid "VerifyCode"
+msgstr "Mã xác thực"
+
+msgid "WaitFileTransfer"
+msgstr "Chờ đợi kết thúc truyền tệp"
+
+msgid "Warning"
+msgstr "Cảnh báo"
+
+msgid "WebSocketClosed"
+msgstr "WebSocket đã đóng"
+
+msgid "WebSocketConnectionIsClosedHelpText"
+msgstr "Kết nối WebSocket đã bị đóng, vui lòng làm mới trang hoặc kết nối lại."
+
+msgid "Welcome to use JumpServer open source fortress system"
+msgstr "Chào mừng bạn đến với hệ thống JumpServer mã nguồn mở"
+
+msgid "Writable"
+msgstr "Có thể ghi"
+
+msgid "You don't have permission login %s"
+msgstr "Bạn không có quyền đăng nhập vào %s"
+
+msgid "You get auth token failed"
+msgstr "Bạn đã không lấy được mã thông báo xác thực"
+
+msgid "display the assets you have permission"
+msgstr "Hiển thị tài sản mà bạn có quyền truy cập"
+
+msgid "display the databases that you have permission"
+msgstr "hiển thị cơ sở dữ liệu mà bạn có quyền truy cập"
+
+msgid "display the hosts that you have permission"
+msgstr "Hiển thị các máy chủ mà bạn có quyền"
+
+msgid "display the kubernetes that you have permission"
+msgstr "hiển thị các Kubernetes mà bạn có quyền truy cập"
+
+msgid "display the node that you have permission"
+msgstr "Hiển thị các nút mà bạn có quyền truy cập"
+
+msgid "exit"
+msgstr "Thoát"
+
+msgid "get connect token err"
+msgstr "Lỗi lấy mã kết nối"
+
+msgid "have no permission to download file"
+msgstr "Không có quyền tải xuống tệp"
+
+msgid "have no permission to upload file"
+msgstr "Không có quyền tải lên tệp"
+
+msgid "i/o timeout"
+msgstr "Mạng không ổn định (thời gian kết nối đã hết)"
+
+msgid "language switch"
+msgstr "Chuyển đổi ngôn ngữ"
+
+msgid "network is unreachable"
+msgstr "mạng không thông (mạng không thể tiếp cận)"
+
+msgid "not found matched username %s"
+msgstr "Không tìm thấy tên người dùng khớp %s"
+
+msgid "part IP, Hostname, Comment"
+msgstr "Một phần IP, tên máy chủ, ghi chú"
+
+msgid "part IP,, Hostname, Comment"
+msgstr "/ + IP, tên máy chủ, ghi chú"
+
+msgid "print help"
+msgstr "Hiển thị trợ giúp"
+
+msgid "refresh your assets and nodes"
+msgstr "làm mới thông tin máy và nút mới nhất"
+
+msgid "select one asset to login"
+msgstr "Chọn một tài sản để đăng nhập"
+
+msgid "to search login if unique"
+msgstr "Tìm kiếm đăng nhập (nếu duy nhất)"
+
+msgid "Enter {key} to search, such as: /192.168"
+msgstr "Nhập {key} để tìm kiếm, ví dụ: /192.168"
+
+msgid "All favorites"
+msgstr "Tất cả mục yêu thích"
+
+msgid "No matching assets"
+msgstr "Không có tài sản phù hợp"
+
+msgid "Account"
+msgstr "Tài khoản"
+
+msgid "Cancel"
+msgstr "Hủy"
+
+msgid "Clear"
+msgstr "Xóa"
+
+msgid "Connect"
+msgstr "Kết nối"
+
+msgid "Confirm"
+msgstr "Xác nhận"
+
+msgid "Double-click"
+msgstr "Nhấp đúp"
+
+msgid "Language"
+msgstr "Ngôn ngữ"
+
+msgid "Page"
+msgstr "Trang"
+
+msgid "Quit"
+msgstr "Thoát"
+
+msgid "Search"
+msgstr "Tìm kiếm"
+
+msgid "Select"
+msgstr "Chọn"
+
+msgid "Text mode"
+msgstr "Chế độ văn bản"
+
+msgid "Interface control (mouse)"
+msgstr "Điều khiển giao diện (chuột)"
+
+msgid "Text selection (mouse)"
+msgstr "Chọn văn bản (chuột)"
+
+msgid "Switch to interface control; Koko handles mouse clicks, scrolling, and UI actions"
+msgstr "Chuyển sang điều khiển giao diện; Koko xử lý nhấp chuột, cuộn và các thao tác giao diện"
+
+msgid "Switch to text selection; the local terminal handles dragging and copying text"
+msgstr "Chuyển sang chọn văn bản; thiết bị đầu cuối cục bộ xử lý kéo chọn và sao chép văn bản"
+
+msgid "Asset tree"
+msgstr "Cây tài sản"
+
+msgid "Clear node"
+msgstr "Xóa nút"
+
+msgid "Clear search"
+msgstr "Xóa tìm kiếm"
+
+msgid "Authorization tree"
+msgstr "Cây phân quyền"
+
+msgid "Type tree"
+msgstr "Cây loại"
+
+msgid "Favorite tree"
+msgstr "Cây yêu thích"
+
+msgid "Refresh"
+msgstr "Làm mới"
+
+msgid "Switch tree"
+msgstr "Chuyển cây"
+
+msgid "Switch language"
+msgstr "Chuyển ngôn ngữ"
+
+msgid "Search assets in the current scope"
+msgstr "Tìm kiếm tài sản trong phạm vi hiện tại"
+
+msgid "Clear the current asset search"
+msgstr "Xóa tìm kiếm tài sản hiện tại"
+
+msgid "Move the selection up or down"
+msgstr "Di chuyển lựa chọn lên hoặc xuống"
+
+msgid "Go to the previous or next page"
+msgstr "Chuyển đến trang trước hoặc trang sau"
+
+msgid "Connect to the selected asset"
+msgstr "Kết nối đến tài sản đã chọn"
+
+msgid "Open the asset tree"
+msgstr "Mở cây tài sản"
+
+msgid "Clear the selected tree node"
+msgstr "Xóa nút cây đã chọn"
+
+msgid "Switch the interface language"
+msgstr "Chuyển ngôn ngữ giao diện"
+
+msgid "Switch to text mode"
+msgstr "Chuyển sang chế độ văn bản"
+
+msgid "Exit the asset list"
+msgstr "Thoát danh sách tài sản"
+
+msgid "Open shortcut help"
+msgstr "Mở trợ giúp phím tắt"
+
+msgid "Close shortcut help"
+msgstr "Đóng trợ giúp phím tắt"
+
+msgid "View complete information for the selected item"
+msgstr "Xem thông tin đầy đủ của mục đã chọn"
+
+msgid "Protocols supported by the current terminal"
+msgstr "Các giao thức được thiết bị đầu cuối hiện tại hỗ trợ"
+
+msgid "Collapse or expand the selected node"
+msgstr "Thu gọn hoặc mở rộng nút đã chọn"
+
+msgid "Use the selected node to filter assets"
+msgstr "Dùng nút đã chọn để lọc tài sản"
+
+msgid "Switch the asset tree type"
+msgstr "Chuyển loại cây tài sản"
+
+msgid "Reload the current asset tree"
+msgstr "Tải lại cây tài sản hiện tại"
+
+msgid "Apply the selected language"
+msgstr "Áp dụng ngôn ngữ đã chọn"
+
+msgid "Select an authorized account"
+msgstr "Chọn tài khoản được cấp quyền"
+
+msgid "Select a connection protocol"
+msgstr "Chọn giao thức kết nối"
+
+msgid "Search authorized accounts"
+msgstr "Tìm kiếm tài khoản được cấp quyền"
+
+msgid "Connect using the selected account and protocol"
+msgstr "Kết nối bằng tài khoản và giao thức đã chọn"
+
+msgid "Path"
+msgstr "Đường dẫn"
+
+msgid "Asset count"
+msgstr "Số lượng tài sản"
+
+msgid "Category"
+msgstr "Danh mục"
+
+msgid "Active"
+msgstr "Đang hoạt động"
+
+msgid "Actions"
+msgstr "Hành động"
+
+msgid "Key"
+msgstr "Khóa"
+
+msgid "Details"
+msgstr "Chi tiết"
+
+msgid "Refresh the current asset list and keep search and tree filters"
+msgstr "Làm mới danh sách tài sản hiện tại và giữ nguyên bộ lọc tìm kiếm và cây"
+
+msgid "Yes"
+msgstr "Có"
+
+msgid "No"
+msgstr "Không"
+
+msgid "My Assets"
+msgstr "Tài sản của tôi"
+
+msgid "Direct connect"
+msgstr "Kết nối trực tiếp"
+
+msgid "Multi-session"
+msgstr "Đa phiên"
+
+msgid "Sessions"
+msgstr "Các phiên"
+
+msgid "Connect to the selected asset in a native single session"
+msgstr "Kết nối đến tài sản đã chọn bằng một phiên gốc"
+
+msgid "Open the selected asset in the multi-session workspace"
+msgstr "Mở tài sản đã chọn trong không gian đa phiên"
+
+msgid "Return to the multi-session workspace"
+msgstr "Quay lại không gian đa phiên"
+
+msgid "Asset list"
+msgstr "Danh sách tài sản"
+
+msgid "Switch session"
+msgstr "Chuyển phiên"
+
+msgid "Close session"
+msgstr "Đóng phiên"
+
+msgid "Multi-session mode supports at most %d session windows"
+msgstr "Chế độ đa phiên chỉ hỗ trợ mở đồng thời tối đa %d cửa sổ phiên"
+
+msgid "Failed to open multi-session"
+msgstr "Không thể mở đa phiên"
+
+msgid "Multi-session workspace closed"
+msgstr "Không gian đa phiên đã đóng"
+
+msgid "Activate shortcuts"
+msgstr "Kích hoạt phím tắt"
+
+msgid "Next session"
+msgstr "Phiên tiếp theo"
+
+msgid "Duplicate session"
+msgstr "Nhân đôi phiên"
+
+msgid "Reconnect session"
+msgstr "Kết nối lại phiên"
+
+msgid "Move to the next session"
+msgstr "Chuyển đến phiên tiếp theo"
+
+msgid "Move to the previous session"
+msgstr "Chuyển đến phiên trước"
+
+msgid "Switch directly to session 1-9"
+msgstr "Chuyển trực tiếp đến phiên 1-9"
+
+msgid "Close the current session"
+msgstr "Đóng phiên hiện tại"
+
+msgid "Duplicate the current session"
+msgstr "Nhân đôi phiên hiện tại"
+
+msgid "Reconnect the current session"
+msgstr "Kết nối lại phiên hiện tại"
+
+msgid "Return to the asset list"
+msgstr "Quay lại danh sách tài sản"
+
+msgid "Send ctrl+b to the current session"
+msgstr "Gửi ctrl+b đến phiên hiện tại"
+
+msgid "Scroll content"
+msgstr "Cuộn nội dung"
+
+msgid "Scroll the current session down or up"
+msgstr "Cuộn nội dung phiên hiện tại xuống hoặc lên"
+
+msgid "Enter session"
+msgstr "Vào phiên"
+
+msgid "Move to the previous or next session"
+msgstr "Chuyển đến phiên trước hoặc tiếp theo"
+
+msgid "Enter the current session"
+msgstr "Vào phiên hiện tại"
+
+msgid "Close all sessions"
+msgstr "Đóng tất cả phiên"
+
+msgid "Close all sessions and return to the asset list"
+msgstr "Đóng tất cả phiên và quay lại danh sách tài sản"
+
+msgid "Session list"
+msgstr "Danh sách phiên"
+
+msgid "Open the session list"
+msgstr "Mở danh sách phiên"
+
+msgid "Close"
+msgstr "Đóng"
+
+msgid "Immersive mode"
+msgstr "Chế độ tập trung"
+
+msgid "Enter immersive mode"
+msgstr "Vào chế độ tập trung"
+
+msgid "Exit immersive mode"
+msgstr "Thoát chế độ tập trung"
+
+msgid "Close the current session?"
+msgstr "Đóng phiên hiện tại?"
+
+msgid "Close all sessions and return to the asset list?"
+msgstr "Đóng tất cả phiên và quay lại danh sách tài sản?"
+
+msgid "Quit Koko"
+msgstr "Thoát Koko"
+
+msgid "Quit this SSH session?"
+msgstr "Thoát phiên SSH này?"
+
+msgid "%d multi-sessions are still active; quitting will end them."
+msgstr "Vẫn còn %d phiên đa cửa sổ đang hoạt động; khi thoát, tất cả sẽ kết thúc."
+
+msgid "Session ended"
+msgstr "Phiên đã kết thúc"
+
+msgid "The current session has ended. Close this tab?"
+msgstr "Phiên hiện tại đã kết thúc. Đóng thẻ này?"
+
+msgid "Keep"
+msgstr "Giữ lại"
+
+msgid "Connection token expired"
+msgstr "Mã kết nối đã hết hạn"
+
+msgid "Enroll MFA in the web console before connecting"
+msgstr "Hãy thiết lập MFA trong bảng điều khiển web trước khi kết nối"
+
+msgid "Connection reason: "
+msgstr "Lý do kết nối: "
+
+
+msgid "MFA code: "
+msgstr "Mã MFA: "
+
+
+msgid "Task ID: %s"
+msgstr "ID tác vụ: %s"
+
+msgid "Account push failed. Contact an administrator."
+msgstr "Đẩy tài khoản thất bại. Liên hệ quản trị viên."
+
+msgid "Connection cancelled."
+msgstr "Đã hủy kết nối."
+
+msgid "Enter y to continue or n to cancel."
+msgstr "Nhập y để tiếp tục hoặc n để hủy."
+
+msgid "Enter q and press Enter to cancel at any step."
+msgstr "Nhập q rồi nhấn Enter để hủy ở bất kỳ bước nào."
+
+msgid "Connection reason"
+msgstr "Lý do kết nối"
+
+msgid "MFA verification"
+msgstr "Xác thực MFA"
+
+msgid "Face verification"
+msgstr "Xác thực khuôn mặt"
+
+msgid "Connection approval"
+msgstr "Phê duyệt kết nối"
+
+msgid "Account push"
+msgstr "Đẩy tài khoản"
+
+msgid "Connection is not ready. Start a new connection."
+msgstr "Kết nối chưa sẵn sàng. Hãy bắt đầu kết nối mới."
+
+msgid "Enter a connection reason (up to 4096 characters)."
+msgstr "Nhập lý do kết nối (tối đa 4096 ký tự)."
+
+msgid "MFA method [1]: "
+msgstr "Phương thức MFA [1]: "
+
+msgid "Select a listed MFA method."
+msgstr "Chọn một phương thức MFA trong danh sách."
+
+msgid "MFA code sent."
+msgstr "Đã gửi mã MFA."
+
+msgid "Enter the MFA code."
+msgstr "Nhập mã MFA."
+
+msgid "Approval is required. Submit a request? (Y/n): "
+msgstr "Cần phê duyệt. Gửi yêu cầu? (Y/n): "
+
+msgid "Submitting approval request..."
+msgstr "Đang gửi yêu cầu phê duyệt..."
+
+msgid "Approval granted."
+msgstr "Đã được phê duyệt."
+
+msgid "Push the same-name account before connecting? (y/n): "
+msgstr "Đẩy tài khoản cùng tên trước khi kết nối? (y/n): "
+
+msgid "Starting account push..."
+msgstr "Đang bắt đầu đẩy tài khoản..."
+
+msgid "Account is ready."
+msgstr "Tài khoản đã sẵn sàng."
+
+msgid "Connection reason saved."
+msgstr "Đã lưu lý do kết nối."
+
+msgid "MFA verification passed."
+msgstr "Xác thực MFA thành công."
+
+msgid "Approval rejected. Connection cancelled."
+msgstr "Phê duyệt bị từ chối. Đã hủy kết nối."
+
+msgid "Approval request closed. Connection cancelled."
+msgstr "Yêu cầu phê duyệt đã đóng. Đã hủy kết nối."
+
+msgid "Approval ticket: %s"
+msgstr "Yêu cầu phê duyệt: %s"
+
+msgid "Waiting for approval."
+msgstr "Đang chờ phê duyệt."
+
+msgid "Cancel connection (q + Enter): "
+msgstr "Hủy kết nối (q + Enter): "
+
+msgid "Account push is running."
+msgstr "Đang đẩy tài khoản."
+
+msgid "Account push is queued."
+msgstr "Đẩy tài khoản đang chờ trong hàng đợi."
+
+msgid "Request failed (HTTP %d)."
+msgstr "Yêu cầu thất bại (HTTP %d)."
+
+msgid "Invalid response from server."
+msgstr "Phản hồi từ máy chủ không hợp lệ."

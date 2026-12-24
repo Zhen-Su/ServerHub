@@ -1,0 +1,1362 @@
+msgid ""
+msgstr ""
+"Language: zh\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: JumpServer i18n migration\n"
+
+msgid "End session"
+msgstr "结束会话"
+
+msgid "Koko session ended."
+msgstr "Koko 会话已结束。"
+
+msgid "Connection failed"
+msgstr "连接失败"
+
+msgid "⊘ Cannot connect"
+msgstr "⊘ 无法连接"
+
+msgid "No assets in this node"
+msgstr "该节点暂无资产"
+
+msgid "[number] Select"
+msgstr "[序号] 选择资产"
+
+msgid "No permitted connection protocol is available for asset %s. Check its protocols and authorization rules."
+msgstr "当前用户没有资产 %s 可用的授权连接协议，请检查资产协议与授权规则。"
+
+msgid "Asset %s has no available login account."
+msgstr "资产 %s 没有可用的登录账号。"
+
+msgid "Cannot connect to this asset."
+msgstr "无法连接此资产。"
+
+msgid "Cannot connect: asset disabled."
+msgstr "资产已禁用，无法连接。"
+
+msgid "Cannot connect: unsupported protocol (%s)."
+msgstr "协议（%s）不支持，无法连接。"
+
+msgid "Cannot connect: no supported protocol."
+msgstr "没有支持的协议，无法连接。"
+
+msgid "Authorization tree unavailable. Type r to retry."
+msgstr "授权树加载失败，输入 r 重试。"
+
+msgid "Assets unavailable. Return and retry."
+msgstr "资产加载失败。返回后重试。"
+
+msgid "Invalid number"
+msgstr "序号无效"
+
+msgid "No nodes"
+msgstr "暂无节点"
+
+msgid "View all assets"
+msgstr "查看全部资产"
+
+msgid "View authorization tree"
+msgstr "查看授权树"
+
+msgid "View type tree"
+msgstr "查看类型树"
+
+msgid "View favorites tree"
+msgstr "查看收藏树"
+
+msgid "Back to assets"
+msgstr "返回资产列表"
+
+msgid "Back to protocols"
+msgstr "返回协议列表"
+
+msgid "Back to account list"
+msgstr "返回账号列表"
+
+msgid "Back to language selection"
+msgstr "返回语言切换页"
+
+msgid "Back to help"
+msgstr "返回帮助页"
+
+msgid "Back to authorization tree"
+msgstr "返回授权树"
+
+msgid "Back to type tree"
+msgstr "返回类型树"
+
+msgid "Back to favorites tree"
+msgstr "返回收藏树"
+
+msgid "Invalid input."
+msgstr "输入无效。"
+
+msgid "Choose a number on this page."
+msgstr "请选择当前页显示的序号。"
+
+msgid "Select 1-%d"
+msgstr "输入 1-%d 选择"
+
+msgid "[number] View assets"
+msgstr "[序号] 查看资产"
+
+msgid "Enter a search term"
+msgstr "请输入搜索词。"
+
+msgid "Search condition already included: %s"
+msgstr "已包含搜索条件：%s"
+
+msgid "Failed to load type tree. Try again."
+msgstr "类型树加载失败，请重试。"
+
+msgid "Enter {key} to view all assets"
+msgstr "输入 {key} 查看全部资产"
+
+msgid "Enter {key} to view the authorization tree"
+msgstr "输入 {key} 查看授权树"
+
+msgid "Enter {key} to view the type tree"
+msgstr "输入 {key} 查看类型树"
+
+msgid "Enter {key} to view the favorites tree"
+msgstr "输入 {key} 查看收藏树"
+
+msgid "Enter {key} to change the interface language"
+msgstr "输入 {key} 切换界面语言"
+
+msgid "Enter {key} to view help"
+msgstr "输入 {key} 查看帮助"
+
+msgid "Enter {key} to end this session"
+msgstr "输入 {key} 退出当前会话"
+
+msgid "[number] Select an asset"
+msgstr "[序号] 选择资产"
+
+msgid "[number] View assets in this node"
+msgstr "[序号] 查看节点资产"
+
+msgid "Refresh authorization tree"
+msgstr "刷新授权树"
+
+msgid "[number] Switch language"
+msgstr "[序号] 切换语言"
+
+msgid "[number] Select an account"
+msgstr "[序号] 选择账号"
+
+msgid "[number] Select a protocol"
+msgstr "[序号] 选择协议"
+
+msgid "Previous page"
+msgstr "上一页"
+
+msgid "Next page"
+msgstr "下一页"
+
+msgid "View help"
+msgstr "查看帮助"
+
+msgid "Failed to load favorites tree. Try again."
+msgstr "收藏树加载失败，请重试。"
+
+msgid "\t%2d) Enter {{.GreenBoldColor}}%s{{.ColorEnd}} to %s%s"
+msgstr "\t%d) 输入 {{.GreenBoldColor}}%s{{.ColorEnd}} %s%s"
+
+msgid "%s approved"
+msgstr "%s 审核通过"
+
+msgid "%s protocol client not installed."
+msgstr "%s 协议的客户端未安装"
+
+msgid "%s rejected"
+msgstr "%s 审核拒绝"
+
+msgid "ACL reject"
+msgstr "本次登录已拒绝，原因是访问控制策略的限制"
+
+msgid "Account <%s> and asset <%s> protocol are inconsistent."
+msgstr "系统用户<%s>和资产<%s>协议不一致"
+
+msgid "ActionPerm"
+msgstr "操作权限"
+
+msgid "Address"
+msgstr "地址"
+
+msgid "AlreadyExistsPleaseRename"
+msgstr "文件已存在，请重命名"
+
+msgid "Announcement: "
+msgstr "公告："
+
+msgid "Authentication failed"
+msgstr "认证失败（用户名或密码错误）"
+
+msgid "AvailableShortcutKey"
+msgstr "可用快捷键"
+
+msgid "Back: B/b"
+msgstr "返回：B/b"
+
+msgid "Cancel confirm"
+msgstr "取消登录复核"
+
+msgid "Cancel to login asset or max 3 retry"
+msgstr "取消登录资产或达到3次重试"
+
+msgid "CancelFileUpload"
+msgstr "取消文件上传"
+
+msgid "CaseSensitive"
+msgstr "区分大小写"
+
+msgid "Clone Connect"
+msgstr "复制窗口"
+
+msgid "Close All Tabs"
+msgstr "关闭所有"
+
+msgid "Close Current Tab"
+msgstr "关闭当前"
+
+msgid "Command `%s` is forbidden"
+msgstr "命令 `%s` 是被禁止的 ..."
+
+msgid "Comment"
+msgstr "备注"
+
+msgid "ConfirmBtn"
+msgstr "确定"
+
+msgid "ConfirmDelete"
+msgstr "您确定要删除该文件吗？"
+
+msgid "Connect idle more than %d minutes, disconnect"
+msgstr "空闲时间超过%d分钟，断开连接"
+
+msgid "Connect with api server failed"
+msgstr "连接API服务失败"
+
+msgid "Connecting to %s@%s"
+msgstr "正在连接 %s@%s…"
+
+msgid "Connecting to Database %s"
+msgstr "开始连接数据库 %s"
+
+msgid "Connecting to Kubernetes %s"
+msgstr "开始连接Kubernetes %s"
+
+msgid "Connecting to Kubernetes %s container %s"
+msgstr "开始连接Kubernetes %s 容器 %s"
+
+msgid "Connection refused"
+msgstr "网络不通（连接拒绝）"
+
+msgid "CopyLink"
+msgstr "复制链接及验证码"
+
+msgid "CopyShareURLSuccess"
+msgstr "复制分享地址成功"
+
+msgid "Core API failed"
+msgstr "Core API 发生错误"
+
+msgid "Could copy website URL to notify reviewers: %s"
+msgstr "可复制审核地址，通知审核人：%s"
+
+msgid "Create k8s client err: %s"
+msgstr "创建 k8s 客户端错误：%s"
+
+msgid "CreateFolder"
+msgstr "创建文件夹"
+
+msgid "CreateLink"
+msgstr "创建链接"
+
+msgid "CreateSuccess"
+msgstr "创建成功"
+
+msgid "CurrentUser"
+msgstr "当前用户"
+
+msgid "Custom Setting"
+msgstr "自定义设置"
+
+msgid "DangerWarning"
+msgstr "这是一个危险的操作"
+
+msgid "Delete"
+msgstr "删除"
+
+msgid "DownArrow"
+msgstr "向下箭头"
+
+msgid "Download"
+msgstr "下载"
+
+msgid "DownloadProgress"
+msgstr "下载进度"
+
+msgid "DownloadSuccess"
+msgstr "下载成功"
+
+msgid "Downloading"
+msgstr "正在下载"
+
+msgid "Dynamic"
+msgstr "动态账号"
+
+msgid "EndFileTransfer"
+msgstr "文件传输结束"
+
+msgid "Enter ID number directly login, multiple search use // + field, such as: //16"
+msgstr "提示：输入资产序号直接登录，二级搜索使用 // + 字段，如：//192"
+
+msgid "ExceedTransferSize"
+msgstr "超过最大传输大小"
+
+msgid "Expand"
+msgstr "展开"
+
+msgid "ExpiredTime"
+msgstr "有效期限"
+
+msgid "Face ACL is not supported yet. Please use the WebTerminal to connect the asset."
+msgstr "该终端不支持人脸访问规则，请使用web终端登录"
+
+msgid "Face verification is not supported yet. Please use the WebTerminal to connect the asset."
+msgstr "该终端不支持人脸识别认证，请使用web终端登录"
+
+msgid "FailedCreateConnection"
+msgstr "创建连接失败"
+
+msgid "File transfer error, file transfer interrupted"
+msgstr "文件传输错误，文件传输已中断"
+
+msgid "FileAlreadyExists"
+msgstr "文件已存在"
+
+msgid "FileListError"
+msgstr "获取文件列表信息失败"
+
+msgid "FileManagement"
+msgstr "文件管理"
+
+msgid "FileManagementExpired"
+msgstr "当前文件管理会话已过期。"
+
+msgid "FileManagerTokenTimeout"
+msgstr "获取文件管理器 Token 超时"
+
+msgid "FileTransferInterrupted"
+msgstr "文件传输中断"
+
+msgid "FileUploadInterrupted"
+msgstr "文件上传中断"
+
+msgid "Format"
+msgstr "格式"
+
+msgid "General"
+msgstr "通用"
+
+msgid "Get auth password failed"
+msgstr "你获取认证令牌失败"
+
+msgid "GetFileManagerTokenTimeOut"
+msgstr "获取文件管理 Token 超时"
+
+msgid "GetShareUser"
+msgstr "输入用户名"
+
+msgid "HandleTask does not support protocol %s, please use web terminal to access"
+msgstr "该终端不支持 %s 协议，请使用web终端登录"
+
+msgid "Hostname"
+msgstr "主机名"
+
+msgid "Hotkeys"
+msgstr "快捷键"
+
+msgid "ID"
+msgstr "ID"
+
+msgid "Number"
+msgstr "序号"
+
+msgid "Sequence"
+msgstr "序号"
+
+msgid "Secondary search: // + IP, hostname, or comment, e.g. //192"
+msgstr "二级搜索：// + IP、主机名或备注，例如 //192"
+
+msgid "Connect asset: enter number and press Enter"
+msgstr "连接资产：输入序号并回车"
+
+msgid "Show help: enter ? and press Enter"
+msgstr "显示帮助：输入 ? 并回车"
+
+msgid "Asset range: %s  [b] Previous page  [n/Enter] Next page"
+msgstr "资产范围：%s  [b] 上一页  [n/Enter] 下一页"
+
+msgid "Node path: %s"
+msgstr "节点路径：%s"
+
+msgid "Asset type: %s"
+msgstr "资产类型：%s"
+
+msgid "Favorite path: %s"
+msgstr "收藏路径：%s"
+
+msgid "Search guide: //keyword (refine) · /keyword (new global search) · IP/hostname/comment"
+msgstr "搜索指南：//关键词（继续筛选） · /关键词（重新全局搜索） · IP/主机名/备注"
+
+msgid "Current search: %s"
+msgstr "当前搜索：%s"
+
+msgid "Current asset: %s"
+msgstr "当前资产：%s"
+
+msgid "Select account: enter number and press Enter"
+msgstr "选择账号：输入序号并回车"
+
+msgid "Back: [b] + Enter"
+msgstr "返回：[b] + 回车"
+
+msgid "Select language: enter number and press Enter; the choice is saved"
+msgstr "选择语言：输入序号并回车，选择会保存"
+
+msgid "Select protocol: enter number and press Enter"
+msgstr "选择协议：输入序号并回车"
+
+msgid "Tree progress: %d/%d"
+msgstr "树进度：%d/%d"
+
+msgid "Browse tree: [enter] next line · [space] next page"
+msgstr "浏览树：[enter] 下一行 · [space] 下一页"
+
+msgid "View assets: [%c + number] + Enter"
+msgstr "查看资产：[%c + 序号] + 回车"
+
+msgid "Refresh authorization tree: [r] + Enter"
+msgstr "刷新授权树：[r] + 回车"
+
+msgid "// + IP, Hostname, Comment"
+msgstr "// + IP、主机名、备注"
+
+msgid "search within the current tree scope"
+msgstr "在当前树范围内搜索"
+
+msgid "authorization tree"
+msgstr "查看授权树"
+
+msgid "type tree"
+msgstr "查看类型树"
+
+msgid "favorite tree"
+msgstr "查看收藏树"
+
+msgid "Type: [ Number.Name(Asset amount) ]"
+msgstr "类型：[ 序号.名称(资产数量) ]"
+
+msgid "Favorite: [ Number.Name(Asset amount) ]"
+msgstr "收藏：[ 序号.名称(资产数量) ]"
+
+msgid "InputVerifyCode"
+msgstr "请输入验证码"
+
+msgid "Invalid ID"
+msgstr "无效 ID"
+
+msgid "JoinShare"
+msgstr "加入共享"
+
+msgid "JoinedWithSuccess"
+msgstr "已成功加入"
+
+msgid "KubernetesManagement"
+msgstr "Kubernetes 管理"
+
+msgid "LastModified"
+msgstr "最后修改时间"
+
+msgid "LeaveShare"
+msgstr "离开共享"
+
+msgid "LeftArrow"
+msgstr "后退箭头"
+
+msgid "LinkAddr"
+msgstr "链接地址"
+
+msgid "List"
+msgstr "列表"
+
+msgid "Manual"
+msgstr "手动账号"
+
+msgid "MatchWholeWords"
+msgstr "全字匹配"
+
+msgid "Minute"
+msgstr "分钟"
+
+msgid "Minutes"
+msgstr "分"
+
+msgid "Must be auto login account for %s"
+msgstr "必须是自动登录账号 %s"
+
+msgid "Must be unique account for %s"
+msgstr "必须是唯一的账号 %s"
+
+msgid "Must be unique asset for %s"
+msgstr "必须是唯一的资产 %s"
+
+msgid "MustOneFile"
+msgstr "只能选择一个文件"
+
+msgid "MustSelectOneFile"
+msgstr "必须选择一个文件"
+
+msgid "Name"
+msgstr "名称"
+
+msgid "Need ACL review, continue? (y/n): "
+msgstr "需要审核，继续？(y/n): "
+
+msgid "Need ticket confirm to execute command, already send email to the reviewers"
+msgstr "需要工单命令执行复核，已发邮件通知审核人"
+
+msgid "Need ticket confirm to login, already send email to the reviewers"
+msgstr "需要工单登录复核，已发邮件通知审核人"
+
+msgid "NewFolder"
+msgstr "新建文件夹"
+
+msgid "No Account found."
+msgstr "未发现账号"
+
+msgid "No Assets"
+msgstr "没有资产"
+
+msgid "No Databases"
+msgstr "无数据库"
+
+msgid "No found asset"
+msgstr "未发现匹配的资产 %s"
+
+msgid "No kubernetes"
+msgstr "没有kubernetes"
+
+msgid "No protocol found."
+msgstr "无协议"
+
+msgid "No route to host"
+msgstr "网络不通（路由不通）"
+
+msgid "NoActiveTerminalTabFound"
+msgstr "未找到活动终端标签页"
+
+msgid "NoData"
+msgstr "无数据"
+
+msgid "NoLink"
+msgstr "无地址"
+
+msgid "NoRunningTerminalFound"
+msgstr "未找到正在运行的终端"
+
+msgid "Node: [ Number.Name(Asset amount) ]"
+msgstr "节点：[ 序号.名称(资产数量) ]"
+
+msgid "OnlineUser"
+msgstr "在线用户"
+
+msgid "OperationSuccessful"
+msgstr "操作成功"
+
+msgid "Organization"
+msgstr "组织"
+
+msgid "Owner"
+msgstr "管理者"
+
+msgid "Page up: b\tPage down: n"
+msgstr "上一页：b 下一页：n"
+
+msgid "Page: %d, Count: %d, Total Page: %d, Total Count: %d"
+msgstr "页码：%d，每页行数：%d，总页数：%d，总数量：%d"
+
+msgid "Paste"
+msgstr "粘贴"
+
+msgid "PauseSession"
+msgstr "暂停此会话"
+
+msgid "PermissionDenied"
+msgstr "没有权限"
+
+msgid "PermissionExpired"
+msgstr "权限已过期"
+
+msgid "PermissionValid"
+msgstr "权限有效"
+
+msgid "Platform"
+msgstr "平台"
+
+msgid "Please waiting for the reviewers to confirm command `%s`, cancel by CTRL+C or CTRL+D."
+msgstr "请等待审核人复核命令 `%s`，取消按 CTRL+C 或 CTRL+D。"
+
+msgid "Please waiting for the reviewers to confirm, enter q to exit. "
+msgstr "等待审核人复核确认，按 q 回车取消登录。"
+
+msgid "PleaseInput"
+msgstr "请输入"
+
+msgid "PleaseInputVerifyCode"
+msgstr "请输入验证码"
+
+msgid "PrimaryUser"
+msgstr "主用户"
+
+msgid "Protocol"
+msgstr "协议"
+
+msgid "ReadOnly"
+msgstr "只读"
+
+msgid "Reconnect"
+msgstr "重新连接"
+
+msgid "Refresh done"
+msgstr "刷新完成"
+
+msgid "Remove"
+msgstr "移除"
+
+msgid "RemoveShareUser"
+msgstr "你已经被移除共享会话"
+
+msgid "RemoveUser"
+msgstr "移除用户"
+
+msgid "Rename"
+msgstr "重命名"
+
+msgid "ResumeSession"
+msgstr "恢复此会话"
+
+msgid "Reuse SSH connections (%s@%s) [Number of connections: %d]"
+msgstr "复用SSH连接（%s@%s）[连接数量: %d]"
+
+msgid "RightArrow"
+msgstr "前进箭头"
+
+msgid "Search: %s"
+msgstr "搜索：%s"
+
+msgid "Search tip: %s"
+msgstr "搜索指南：%s"
+
+msgid "Select account exceed max retry times."
+msgstr "选择账号超过最大重试次数"
+
+msgid "Select protocol exceed max retry times."
+msgstr "选择协议超过最大重试次数"
+
+msgid "SelectAction"
+msgstr "请选择"
+
+msgid "SelectTheme"
+msgstr "请选择主题"
+
+msgid "Self"
+msgstr "我"
+
+msgid "Session max time reached, disconnect"
+msgstr "会话超过最大连接时间，断开连接"
+
+msgid "SessionDetail"
+msgstr "会话详情"
+
+msgid "SessionShare"
+msgstr "会话分享"
+
+msgid "Settings"
+msgstr "设置"
+
+msgid "Share"
+msgstr "分享"
+
+msgid "ShareLink"
+msgstr "分享链接"
+
+msgid "ShareUser"
+msgstr "分享用户"
+
+msgid "ShareUserHelpText"
+msgstr "未选择用户，即允许所有人加入"
+
+msgid "Size"
+msgstr "大小"
+
+msgid "Start domain gateway failed %s"
+msgstr "启动数据库网关失败%s"
+
+msgid "Switch language successfully"
+msgstr "切换语言成功"
+
+msgid "Switched to %s"
+msgstr "已切换至%s"
+
+msgid "Sync"
+msgstr "同步"
+
+msgid "SyncUserPreferenceFailed"
+msgstr "同步设置失败"
+
+msgid "SyncUserPreferenceSuccess"
+msgstr "同步设置成功"
+
+msgid "Terminal does not support protocol %s, please use web terminal to access"
+msgstr "该终端不支持 %s 协议，请使用web终端登录"
+
+msgid "TerminalInstanceNotFound"
+msgstr "未找到当前选项卡的终端实例"
+
+msgid "TerminalInstanceNotFoundForCurrentTab"
+msgstr "当前标签页未找到终端实例"
+
+msgid "The command '%s' requires review. Continue or not [Y/n]?"
+msgstr "命令 %s 需要复核，是否继续？[Y/N]"
+
+msgid "The command you executed is risky and an alert notification will be sent to the administrator. Do you want to continue?[Y/N]"
+msgstr "您执行的命令存在风险，告警通知将发送给管理员。是否继续？[Y/N]"
+
+msgid "TheCurrentTerminalInstanceWasNotFound"
+msgstr "当前终端实例未找到"
+
+msgid "ThemeColors"
+msgstr "主题颜色"
+
+msgid "ThemeConfig"
+msgstr "主题"
+
+msgid "Ticket Reviewers: %s"
+msgstr "工单审核人：%s "
+
+msgid "Tips: Enter asset[%s] account ID"
+msgstr "提示：输入资产[%s]的账号ID"
+
+msgid "Tips: Enter protocol ID"
+msgstr "提示：输入协议ID"
+
+msgid "Tips: To set a default language, go to Personal Settings → Preferences on Web"
+msgstr "提示：如需设置默认语言，请前往 Web 端「个人设置 → 偏好设置」"
+
+msgid "Tips: switch language by ID (Current session only)"
+msgstr "提示：输入ID切换语言"
+
+msgid "Transfer"
+msgstr "传输"
+
+msgid "Type"
+msgstr "类型"
+
+msgid "UnableToGenerateWebSocketURL"
+msgstr "无法生成 WebSocket URL, 缺少参数"
+
+msgid "Unknown error code: %s, detail: %s"
+msgstr "未知错误代码：%s，详情：%s"
+
+msgid "Unknown status"
+msgstr "未知状态"
+
+msgid "UpArrow"
+msgstr "向上箭头"
+
+msgid "Upload"
+msgstr "上传"
+
+msgid "UploadEnd"
+msgstr "上传已完成，请等待后续处理"
+
+msgid "UploadProgress"
+msgstr "上传进度"
+
+msgid "UploadStart"
+msgstr "上传开始"
+
+msgid "UploadSuccess"
+msgstr "上传成功"
+
+msgid "UploadTips"
+msgstr "将文件拖到此处，或点击上传"
+
+msgid "UploadTitle"
+msgstr "上传文件"
+
+msgid "User"
+msgstr "用户"
+
+msgid "Username"
+msgstr "用户名"
+
+msgid "UsingRegularExpressions"
+msgstr "使用正则表达式"
+
+msgid "VerifyCode"
+msgstr "验证码"
+
+msgid "WaitFileTransfer"
+msgstr "等待文件传输结束"
+
+msgid "Warning"
+msgstr "警告"
+
+msgid "WebSocketClosed"
+msgstr "WebSocket 已关闭"
+
+msgid "WebSocketConnectionIsClosedHelpText"
+msgstr "WebSocket 连接已关闭，请刷新页面或重新连接。"
+
+msgid "Welcome to use JumpServer open source fortress system"
+msgstr "欢迎使用JumpServer开源堡垒机系统"
+
+msgid "Writable"
+msgstr "可写"
+
+msgid "You don't have permission login %s"
+msgstr "你无权限登陆%s"
+
+msgid "You get auth token failed"
+msgstr "你获取认证令牌失败"
+
+msgid "display the assets you have permission"
+msgstr "查看授权的资产"
+
+msgid "display the databases that you have permission"
+msgstr "显示您有权限的数据库"
+
+msgid "display the hosts that you have permission"
+msgstr "显示您有权限的主机"
+
+msgid "display the kubernetes that you have permission"
+msgstr "显示您有权限的Kubernetes"
+
+msgid "display the node that you have permission"
+msgstr "显示您有权限的节点"
+
+msgid "exit"
+msgstr "退出"
+
+msgid "get connect token err"
+msgstr "获取连接令牌失败"
+
+msgid "have no permission to download file"
+msgstr "无权限下载文件"
+
+msgid "have no permission to upload file"
+msgstr "无权限上传文件"
+
+msgid "i/o timeout"
+msgstr "网络不通（连接超时）"
+
+msgid "language switch"
+msgstr "切换语言"
+
+msgid "network is unreachable"
+msgstr "网络不通（网络不可达）"
+
+msgid "not found matched username %s"
+msgstr "未发现匹配的用户名 %s"
+
+msgid "part IP, Hostname, Comment"
+msgstr "部分IP，主机名，备注"
+
+msgid "part IP,, Hostname, Comment"
+msgstr "/ + IP，主机名，备注"
+
+msgid "print help"
+msgstr "显示帮助"
+
+msgid "refresh your assets and nodes"
+msgstr "刷新最新的机器和节点信息"
+
+msgid "select one asset to login"
+msgstr "选择其中一个资产登录"
+
+msgid "to search login if unique"
+msgstr "搜索登录(如果唯一)"
+
+msgid "Enter {key} to search, such as: /192.168"
+msgstr "输入 {key} 搜索，如：/192.168"
+
+#. lang.T
+#: pkg/handler/banner.go:33
+msgid "/ + IP, Hostname, Comment"
+msgstr "/ + IP，主机名，备注"
+
+#. lang.T
+#: pkg/handler/interactive.go:198
+msgid "No account found."
+msgstr "未发现账号"
+
+#. lang.T
+#. lang.T
+#: pkg/proxy/switch.go:324 pkg/proxy/switch.go:331
+msgid "Permission has expired, disconnect"
+msgstr "授权已过期，断开连接"
+
+#. lang.T
+#: pkg/proxy/switch.go:341
+msgid "Terminated by admin %s"
+msgstr "%s 管理员终断连接"
+
+#. lang.T
+#: pkg/proxy/tools.go:28
+msgid "Deployment permission denied"
+msgstr "部署权限不足"
+
+#. lang.T
+#: pkg/proxy/parser.go
+msgid "File exceeds maximum transfer size: %s"
+msgstr "文件超过最大传输大小：%s"
+
+msgid "All favorites"
+msgstr "全部收藏"
+
+msgid "No matching assets"
+msgstr "没有匹配资产"
+
+msgid "Account"
+msgstr "账号"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Clear"
+msgstr "清空"
+
+msgid "Connect"
+msgstr "连接"
+
+msgid "Confirm"
+msgstr "确认"
+
+msgid "Double-click"
+msgstr "双击"
+
+msgid "Language"
+msgstr "语言"
+
+msgid "Page"
+msgstr "翻页"
+
+msgid "Quit"
+msgstr "退出"
+
+msgid "Search"
+msgstr "搜索"
+
+msgid "Select"
+msgstr "选择"
+
+msgid "Text mode"
+msgstr "纯文本模式"
+
+msgid "Interface control (mouse)"
+msgstr "界面操作(鼠标)"
+
+msgid "Text selection (mouse)"
+msgstr "文本选择(鼠标)"
+
+msgid "Switch to interface control; Koko handles mouse clicks, scrolling, and UI actions"
+msgstr "切换到界面操作，由 Koko 接管鼠标，可点击、滚动和操作界面"
+
+msgid "Switch to text selection; the local terminal handles dragging and copying text"
+msgstr "切换到文本选择，由本地终端接管鼠标，可拖动选择和复制文本"
+
+msgid "Asset tree"
+msgstr "资产树"
+
+msgid "Clear node"
+msgstr "清除节点"
+
+msgid "Clear search"
+msgstr "清除搜索"
+
+msgid "Authorization tree"
+msgstr "授权树"
+
+msgid "Type tree"
+msgstr "类型树"
+
+msgid "Favorite tree"
+msgstr "收藏树"
+
+msgid "Refresh"
+msgstr "刷新"
+
+msgid "Switch tree"
+msgstr "切换树"
+
+msgid "Switch language"
+msgstr "切换语言"
+
+msgid "Search assets in the current scope"
+msgstr "在当前范围内搜索资产"
+
+msgid "Clear the current asset search"
+msgstr "清除当前资产搜索"
+
+msgid "Move the selection up or down"
+msgstr "向上或向下移动选中项"
+
+msgid "Go to the previous or next page"
+msgstr "切换到上一页或下一页"
+
+msgid "Connect to the selected asset"
+msgstr "连接选中的资产"
+
+msgid "Open the asset tree"
+msgstr "打开资产树"
+
+msgid "Clear the selected tree node"
+msgstr "清除当前选中的树节点"
+
+msgid "Switch the interface language"
+msgstr "切换界面语言"
+
+msgid "Switch to text mode"
+msgstr "切换到纯文本模式"
+
+msgid "Exit the asset list"
+msgstr "退出资产列表"
+
+msgid "Open shortcut help"
+msgstr "打开快捷键帮助"
+
+msgid "Close shortcut help"
+msgstr "关闭快捷键帮助"
+
+msgid "View complete information for the selected item"
+msgstr "查看所选项目的完整信息"
+
+msgid "Protocols supported by the current terminal"
+msgstr "当前终端支持的协议"
+
+msgid "Collapse or expand the selected node"
+msgstr "折叠或展开选中的节点"
+
+msgid "Use the selected node to filter assets"
+msgstr "使用选中的节点筛选资产"
+
+msgid "Switch the asset tree type"
+msgstr "切换资产树类型"
+
+msgid "Reload the current asset tree"
+msgstr "重新加载当前资产树"
+
+msgid "Apply the selected language"
+msgstr "应用选中的语言"
+
+msgid "Select an authorized account"
+msgstr "选择授权账号"
+
+msgid "Select a connection protocol"
+msgstr "选择连接协议"
+
+msgid "Search authorized accounts"
+msgstr "搜索授权账号"
+
+msgid "Connect using the selected account and protocol"
+msgstr "使用选中的账号和协议连接"
+
+msgid "Path"
+msgstr "路径"
+
+msgid "Asset count"
+msgstr "资产数量"
+
+msgid "Category"
+msgstr "类别"
+
+msgid "Active"
+msgstr "激活"
+
+msgid "Actions"
+msgstr "动作"
+
+msgid "Key"
+msgstr "键"
+
+msgid "Details"
+msgstr "详情"
+
+msgid "Refresh the current asset list and keep search and tree filters"
+msgstr "刷新当前资产列表，并保留搜索和资产树筛选条件"
+
+msgid "Yes"
+msgstr "是"
+
+msgid "No"
+msgstr "否"
+
+msgid "My Assets"
+msgstr "我的资产"
+
+msgid "Direct connect"
+msgstr "原生连接"
+
+msgid "Multi-session"
+msgstr "多会话"
+
+msgid "Sessions"
+msgstr "会话窗口"
+
+msgid "Connect to the selected asset in a native single session"
+msgstr "在原生单会话中连接选中的资产"
+
+msgid "Open the selected asset in the multi-session workspace"
+msgstr "在多会话窗口中打开选中的资产"
+
+msgid "Return to the multi-session workspace"
+msgstr "返回多会话窗口"
+
+msgid "Asset list"
+msgstr "资产列表"
+
+msgid "Switch session"
+msgstr "切换会话"
+
+msgid "Close session"
+msgstr "关闭会话"
+
+msgid "Multi-session mode supports at most %d session windows"
+msgstr "多会话模式最多支持同时打开 %d 个会话窗口"
+
+msgid "Failed to open multi-session"
+msgstr "无法打开多会话"
+
+msgid "Multi-session workspace closed"
+msgstr "多会话管理页已关闭"
+
+msgid "Activate shortcuts"
+msgstr "激活快捷键"
+
+msgid "Next session"
+msgstr "下一个会话"
+
+msgid "Duplicate session"
+msgstr "复制会话"
+
+msgid "Reconnect session"
+msgstr "重连会话"
+
+msgid "Move to the next session"
+msgstr "切换到下一个会话"
+
+msgid "Move to the previous session"
+msgstr "切换到上一个会话"
+
+msgid "Switch directly to session 1-9"
+msgstr "按编号切换到对应会话"
+
+msgid "Close the current session"
+msgstr "关闭当前会话"
+
+msgid "Duplicate the current session"
+msgstr "复制当前会话"
+
+msgid "Reconnect the current session"
+msgstr "重新连接当前会话"
+
+msgid "Return to the asset list"
+msgstr "返回资产列表"
+
+msgid "Send ctrl+b to the current session"
+msgstr "向当前会话发送 ctrl+b"
+
+msgid "Scroll content"
+msgstr "滚动内容"
+
+msgid "Scroll the current session down or up"
+msgstr "向下或向上滚动当前会话内容"
+
+msgid "Enter session"
+msgstr "进入会话"
+
+msgid "Move to the previous or next session"
+msgstr "切换到左侧或右侧会话"
+
+msgid "Enter the current session"
+msgstr "进入当前会话"
+
+msgid "Close all sessions"
+msgstr "关闭所有会话"
+
+msgid "Close all sessions and return to the asset list"
+msgstr "关闭所有会话并返回资产列表"
+
+msgid "Session list"
+msgstr "会话列表"
+
+msgid "Open the session list"
+msgstr "打开会话列表"
+
+msgid "Close"
+msgstr "关闭"
+
+msgid "Immersive mode"
+msgstr "沉浸模式"
+
+msgid "Enter immersive mode"
+msgstr "进入沉浸模式"
+
+msgid "Exit immersive mode"
+msgstr "退出沉浸模式"
+
+msgid "Close the current session?"
+msgstr "确定关闭当前会话？"
+
+msgid "Close all sessions and return to the asset list?"
+msgstr "确定关闭所有会话并返回资产列表？"
+
+msgid "Quit Koko"
+msgstr "退出 Koko"
+
+msgid "Quit this SSH session?"
+msgstr "确定退出本次 SSH 会话吗？"
+
+msgid "%d multi-sessions are still active; quitting will end them."
+msgstr "仍有 %d 个多会话未结束，退出后将一并结束。"
+
+msgid "Session ended"
+msgstr "会话已结束"
+
+msgid "The current session has ended. Close this tab?"
+msgstr "当前会话已结束，是否关闭此标签？"
+
+msgid "Keep"
+msgstr "保留"
+
+msgid "Connection token expired"
+msgstr "连接令牌已过期"
+
+msgid "Enroll MFA in the web console before connecting"
+msgstr "请先在 Web 控制台配置 MFA，再连接资产"
+
+msgid "Connection reason: "
+msgstr "连接原因："
+
+
+msgid "MFA code: "
+msgstr "MFA 验证码："
+
+
+msgid "Task ID: %s"
+msgstr "任务 ID：%s"
+
+msgid "Account push failed. Contact an administrator."
+msgstr "账号推送失败，请联系管理员。"
+
+
+msgid "Connection cancelled."
+msgstr "已取消连接。"
+
+msgid "Enter y to continue or n to cancel."
+msgstr "输入 y 继续，或输入 n 取消。"
+
+msgid "Enter q and press Enter to cancel at any step."
+msgstr "任何步骤均可输入 q 并回车取消连接。"
+
+msgid "Connection reason"
+msgstr "连接原因"
+
+msgid "MFA verification"
+msgstr "MFA 验证"
+
+msgid "Face verification"
+msgstr "人脸验证"
+
+msgid "Connection approval"
+msgstr "连接审批"
+
+msgid "Account push"
+msgstr "推送账号"
+
+msgid "Connection is not ready. Start a new connection."
+msgstr "本次连接尚未就绪，请重新发起连接。"
+
+msgid "Enter a connection reason (up to 4096 characters)."
+msgstr "请输入连接原因，最多 4096 个字符。"
+
+msgid "MFA method [1]: "
+msgstr "选择 MFA 方式 [1]："
+
+msgid "Select a listed MFA method."
+msgstr "请选择列表中的 MFA 方式。"
+
+msgid "MFA code sent."
+msgstr "MFA 验证码已发送。"
+
+msgid "Enter the MFA code."
+msgstr "请输入 MFA 验证码。"
+
+msgid "Approval is required. Submit a request? (Y/n): "
+msgstr "本次连接需要审批，是否提交申请？(Y/n)："
+
+msgid "Submitting approval request..."
+msgstr "正在提交审批申请…"
+
+msgid "Approval granted."
+msgstr "审批已通过。"
+
+msgid "Push the same-name account before connecting? (y/n): "
+msgstr "连接前需要推送同名账号，是否继续？(y/n)："
+
+msgid "Starting account push..."
+msgstr "正在启动账号推送…"
+
+msgid "Account is ready."
+msgstr "账号已就绪。"
+
+msgid "Connection reason saved."
+msgstr "连接原因已保存。"
+
+msgid "MFA verification passed."
+msgstr "MFA 验证已通过。"
+
+msgid "Approval rejected. Connection cancelled."
+msgstr "审批被拒绝，已取消连接。"
+
+msgid "Approval request closed. Connection cancelled."
+msgstr "审批申请已关闭，已取消连接。"
+
+msgid "Approval ticket: %s"
+msgstr "审批工单：%s"
+
+msgid "Waiting for approval."
+msgstr "正在等待审批。"
+
+msgid "Cancel connection (q + Enter): "
+msgstr "取消连接（输入 q 并回车）："
+
+msgid "Account push is running."
+msgstr "正在推送账号。"
+
+msgid "Account push is queued."
+msgstr "账号推送已排队，等待执行。"
+
+msgid "Request failed (HTTP %d)."
+msgstr "请求失败（HTTP %d）。"
+
+msgid "Invalid response from server."
+msgstr "服务端响应异常，请重新发起连接。"
