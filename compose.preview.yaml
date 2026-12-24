@@ -1,0 +1,21 @@
+x-node: &node
+  image: serverhub-next-target:local
+  pull_policy: never
+  restart: unless-stopped
+  entrypoint: ["/bin/sh", "-ec"]
+  command: ["mkdir -p /run/sshd && ssh-keygen -A && exec /usr/sbin/sshd -D -e -o PermitRootLogin=yes -o PasswordAuthentication=yes"]
+  networks: [pool]
+  mem_limit: 192m
+services:
+  node1:
+    <<: *node
+    hostname: dev-01
+  node2:
+    <<: *node
+    hostname: dev-02
+  node3:
+    <<: *node
+    hostname: test-01
+  node4:
+    <<: *node
+    hostname: test-02
