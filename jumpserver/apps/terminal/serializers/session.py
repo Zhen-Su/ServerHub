@@ -1,4 +1,5 @@
 from django.conf import settings
+from django.db import transaction
 from django.utils import translation
 from django.utils.translation import gettext_lazy as _
 from rest_framework import serializers
@@ -236,7 +237,11 @@ class SessionSerializer(BulkOrgResourceModelSerializer):
                 validated_data['comment'] = reason if not comment or comment == reason else '{}\n\n{}: {}'.format(
                     reason, _('Comment'), comment,
                 )
-        return super().create(validated_data)
+        # Hold the same asset lock as the reservation request through INSERT.
+        from serverhub.policy import check_access
+        with transaction.atomic():
+            check_access(asset, user, 'session')
+            return super().create(validated_data)
 
     def update(self, instance, validated_data):
         validated_data.pop('token_id', None)
