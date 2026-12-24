@@ -1,6 +1,5 @@
 """Use the native authentication flow and keep its bearer token server-side."""
 import re
-from django.core.cache import cache
 from django.db import transaction, IntegrityError
 from django.middleware.csrf import get_token, rotate_token
 from django.urls import path
@@ -8,7 +7,6 @@ from rest_framework.authentication import SessionAuthentication
 from rest_framework.response import Response
 from authentication.api.token import TokenCreateApi
 from authentication.backends.drf import AccessTokenAuthentication
-from common.auth.cache import BEARER_TOKEN_KEY
 from orgs.utils import set_to_default_org
 from rbac.builtin import BuiltinRole
 from terminal.models import Session
@@ -24,9 +22,8 @@ def public(user, admin=None):
 
 
 def clear_session(request):
-    token = request.session.get('hub_bearer')
-    if token:
-        cache.delete(BEARER_TOKEN_KEY.format(token=token))
+    # Core can reuse a server-only bearer for two sessions from one IP.
+    # Only revoke the current session ID. No bearer ever reaches the browser.
     request.session.flush()
 
 
@@ -46,8 +43,6 @@ class Login(TokenCreateApi):
         token = response.data.get('token')
         user = AccessTokenAuthentication.authenticate_credentials(token)[0] if token else None
         if not user or not Member.objects.filter(user=user).exists():
-            if token:
-                cache.delete(BEARER_TOKEN_KEY.format(token=token))
             request.session.flush()
             return Response({'detail': '账号或密码错误，或当前账号不可用'}, status=401)
         request.session.cycle_key()
@@ -61,7 +56,7 @@ class Login(TokenCreateApi):
 @endpoint('GET', public=True)
 def me(request):
     get_token(request)
-    return Response({'manage_users': True, 'user': public(request.user) if request.user else None})
+    return Response({'manage_users': True, 'user': public(request.user) if request.user.is_authenticated else None})
 
 
 @endpoint('POST', public=True)

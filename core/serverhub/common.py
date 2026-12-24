@@ -1,7 +1,6 @@
 """Shared authentication and the default organization's pool grant."""
 from functools import wraps
 from secrets import compare_digest
-from django.core.cache import cache
 from django.http import Http404
 from django.utils.timezone import now
 from rest_framework.authentication import SessionAuthentication
@@ -62,7 +61,10 @@ def endpoint(*methods, admin=False, public=False):
                     fail(401, '登录已失效，请重新登录')
                 if admin and not is_admin(user):
                     fail(403, '仅管理员可执行此操作')
-                request.user = user
+                if user:
+                    request.user = user
+                if request.method in ('POST', 'PATCH') and not isinstance(request.data, dict):
+                    fail(422, '请提交有效的表单')
                 response = fn(request, *args, **kwargs)
             except HubError as exc:
                 response = Response(exc.data, status=exc.status)
