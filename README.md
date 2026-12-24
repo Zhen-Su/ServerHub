@@ -31,11 +31,28 @@ python -B ops/start.py --preview
 4. 独占人可以自行释放，没有人排队时可以续期。管理员可以强制释放。释放及到期会请求网关断开持有人的会话，确认结束后再交接。单独关闭终端不会提前释放独占。
 5. 后台每 15 秒探测一次 SSH 端口，连接和申请前会再次检查。在线状态过期、未确认或离线时会阻止操作。会话、独占和排队变化通过 SSE 通知浏览器，断线时自动重连并定时刷新。
 
-## 代码与复验
+## 源码目录
 
-- [上游构建](ops/build_stock.py) 固定 Core 与 PAM 子模块版本并校验归档。上游源代码按需下载到 `.runtime/upstream`，仓库包含工作台全部自定义代码以及可复现构建的脚本。
-- [Core 构建](core/Dockerfile) 使用本地源码编译的 Core 和虚拟环境，官方同版本一体化镜像提供未修改的 KoKo、数据库、缓存和离线资源。[补丁](core/patch.py) 只在构建副本中应用。外部界面由 [Vue 工作台](frontend/src) 提供。
-- [共享与独占策略](core/serverhub/policy.py) 在签发连接令牌、取用凭证和登记会话时重复校验。[独占与排队](core/serverhub/leases.py) 和会话登记锁定同一条资产记录。后台任务见 [worker.py](core/serverhub/worker.py)。
+本仓库包含 v5.2.1 的完整源码快照。直接克隆即可编辑，PAM 客户端已经展开到 Core 目录。各组件保留上游许可证和版权声明。
+
+| 本地源码 | 官方版本 | 工作台用途 |
+| --- | --- | --- |
+| [jumpserver](jumpserver) | [Core · b68e5c3](https://github.com/jumpserver/jumpserver/tree/b68e5c3c48de3296a666f56d73cd9f4dcc44b7a6) | 在原生 Django 项目内直接开发和构建 |
+| [apps/accounts/clients](jumpserver/apps/accounts/clients) | [PAM · 64cd281](https://github.com/jumpserver/pam-clients/tree/64cd2816569916df50330e0deb60bcb53a63e9ba) | 随 Core 从本地源码编译 |
+| [koko](koko) | [KoKo · 488a6b7](https://github.com/jumpserver/koko/tree/488a6b7d500a8d2209b481a8bb51f1071e215761) | 保留网关源码。当前部署使用同版本官方二进制 |
+| [lina](lina) | [Lina · b955643](https://github.com/jumpserver/lina/tree/b955643dae4ddb840e135b5720db301b9d8248ef) | 官方管理前端源码，供独立开发 |
+| [luna](luna) | [Luna · 6b1d838](https://github.com/jumpserver/luna/tree/6b1d83812929c0cd4048f1ac410f7357a2a2e0de) | 官方网页终端源码，供独立开发 |
+| [frontend](frontend/src) | ServerHub | 对外提供的 Vue 工作台与内置终端 |
+
+[工作台后端](jumpserver/apps/serverhub) 位于 Core 的 `apps` 下，包含成员权限、分组、主机检测、使用记录和排队交接。修改 [设置](jumpserver/apps/jumpserver/settings/base.py) 和 [路由](jumpserver/apps/jumpserver/urls.py) 即可调整应用注册。
+
+[共享与独占策略](jumpserver/apps/serverhub/policy.py) 由 Core 在[签发令牌](jumpserver/apps/authentication/api/connection_token.py)、[取用凭证](jumpserver/apps/authentication/services/connection_token.py)及[登记会话](jumpserver/apps/terminal/serializers/session.py)时调用。[申请独占](jumpserver/apps/serverhub/leases.py)和登记会话锁定同一条资产记录。[后台任务](jumpserver/apps/serverhub/worker.py)负责回收、交接、健康检测和实时同步。
+
+## 源码构建与复验
+
+Compose 使用 [jumpserver/Dockerfile](jumpserver/Dockerfile) 的 `serverhub` 阶段，构建上下文为本地 `jumpserver/`。Core、PAM 及工作台都直接从仓库编译。同版本一体化基础镜像提供数据库、缓存、网关和初始化数据。改动源文件后重新运行相应的启动命令即可应用修改，依赖未变化时 Docker 可复用缓存。
+
+- 查看上游原始 Core 可以执行 `git show 5d98818:jumpserver/apps/jumpserver/urls.py`。用 `git diff b68311a HEAD -- jumpserver/apps` 查看基于完整源码导入版本的应用改动。
 - 在空闲的本机预览环境中，安装 Python 包 `requests` 和 `paramiko`，执行 `python -B scripts/check_lease.py`。脚本使用预览账号在 `test-02` 验证真实 SSH 登录、共享、冲突提示、排队、续期、强制释放和并发申请。默认需要端口 8090 和 2223，测试期间不要在该主机上进行其他操作。
 
 ## 运维与范围
