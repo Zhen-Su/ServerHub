@@ -1,0 +1,46 @@
+name: serverhub-next
+services:
+  core:
+    image: serverhub-next-core:local
+    build: ./core
+    pull_policy: never
+    restart: unless-stopped
+    environment:
+      SECRET_KEY: ${CORE_SECRET:?Run python ops/start.py}
+      BOOTSTRAP_TOKEN: ${CORE_TOKEN:?Run python ops/start.py}
+      DB_PASSWORD: ${DB_PASSWORD:?Run python ops/start.py}
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?Run python ops/start.py}
+      TZ: Asia/Shanghai
+      DOMAINS: core,localhost,127.0.0.1,localhost:${APP_PORT},127.0.0.1:${APP_PORT}
+      SITE_URL: http://127.0.0.1:${APP_PORT}
+      SERVERHUB_SSH_PORT: ${SSH_PORT}
+      LANGUAGE_CODE: zh
+    volumes:
+      - state:/opt/data
+      - postgres:/var/lib/postgresql
+      - ./.env:/run/serverhub.env:ro
+    ports:
+      - "127.0.0.1:${SSH_PORT}:2222"
+    networks: [entry, pool]
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "-s", "-o", "/dev/null", "http://127.0.0.1/api/health/"]
+      interval: 10s
+      timeout: 4s
+      start_period: 180s
+      retries: 6
+  web:
+    image: serverhub-next-web:local
+    build: ./frontend
+    pull_policy: never
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${APP_PORT}:80"
+    networks: [entry]
+    depends_on: [core]
+volumes:
+  state: {}
+  postgres: {}
+networks:
+  entry: {}
+  pool:
+    internal: true
