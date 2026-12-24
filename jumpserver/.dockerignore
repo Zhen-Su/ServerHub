@@ -26,3 +26,12 @@ apps/accounts/clients/**/jms_pam_config.py
 apps/accounts/clients/**/jms_pam_config.sh
 apps/accounts/clients/**/agent.json
 apps/accounts/clients/**/bootstrap.json
+**/.env*
+**/.runtime
+**/.venv
+**/__pycache__
+**/*.pyc
+**/*.pyo
+**/node_modules
+**/config.yml
+**/config.yaml

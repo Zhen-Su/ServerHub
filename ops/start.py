@@ -4,7 +4,6 @@ import os
 from pathlib import Path
 import secrets
 import subprocess
-import sys
 import time
 import urllib.request
 from preview import seed
@@ -77,8 +76,6 @@ def main():
         if not exists('serverhub-next-target:local'):
             subprocess.run(['docker', 'build', '-t', 'serverhub-next-target:local',
                             '-f', 'ops/Dockerfile.target', 'ops'], check=True)
-    if not exists('sh-lab521-core-stock:local'):
-        subprocess.run([sys.executable, '-B', 'ops/build_stock.py'], check=True)
     subprocess.run(compose + ['build', 'core', 'web'], env=env, check=True)
     # Recreate only this project's Core to apply the current admin password.
     subprocess.run(compose + ['up', '-d', '--no-build', '--force-recreate', '--no-deps', 'core'],

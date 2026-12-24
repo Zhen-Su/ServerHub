@@ -6,38 +6,46 @@ ENV PATH=/usr/local/go/bin:$PATH
 RUN pip install --no-cache-dir build setuptools wheel
 WORKDIR /src/pam-clients
 COPY apps/accounts/clients/ ./
-RUN test -f distribution.py && test -f agent/go.mod \
-    || (echo "Initialize PAM clients: git submodule update --init --recursive apps/accounts/clients" >&2; exit 1)
+RUN test -f distribution.py && test -f agent/go.mod
 RUN --mount=type=cache,target=/root/go/pkg/mod \
     --mount=type=cache,target=/root/.cache/go-build \
     python distribution.py --output /out
 
-FROM jumpserver/core-base:20261119_030707 AS stage-build
-
-ARG VERSION
-
+FROM jumpserver/core-base:20261119_030707 AS dependencies
 WORKDIR /opt/jumpserver
-
-ADD . .
-COPY --from=stage-pam-build /out/ /opt/jumpserver/apps/static/pam/
-
-RUN test -f apps/accounts/clients/go/go.mod \
-    || (echo "Initialize PAM clients: git submodule update --init --recursive apps/accounts/clients" >&2; exit 1)
-
-RUN echo > /opt/jumpserver/config.yml \
-    && \
-    if [ -n "${VERSION}" ]; then \
-        sed -i "s@VERSION = .*@VERSION = '${VERSION}'@g" apps/jumpserver/const.py; \
-    fi
-RUN set -ex \
-    && export SECRET_KEY=$(head -c100 < /dev/urandom | base64 | tr -dc A-Za-z0-9 | head -c 48) \
-    && . /opt/py3/bin/activate \
+COPY pyproject.toml .
+RUN . /opt/py3/bin/activate \
     && uv pip install --extra-index-url https://pypi.org/simple/ -r pyproject.toml \
-    && rm -rf /root/.cache/ \
-    && cd apps \
-    && python manage.py compilemessages
+    && uv pip check \
+    && rm -rf /root/.cache/
 
+FROM dependencies AS stage-build
+COPY . .
+COPY --from=stage-pam-build /out/ /opt/jumpserver/apps/static/pam/
+# Windows checkouts do not preserve the executable bit on scripts.
+RUN set -eu; \
+    test -f apps/accounts/clients/go/go.mod; \
+    chmod +x entrypoint.sh jms apps/manage.py apps/ops/ansible/serialized_ssh.py \
+        requirements/download_face_models.py utils/*.sh utils/playbooks/change_password/start.sh; \
+    touch config.yml; \
+    export SECRET_KEY="$(head -c 36 /dev/urandom | base64)"; \
+    cd apps; \
+    /opt/py3/bin/python manage.py compilemessages; \
+    /opt/py3/bin/python -m compileall -q serverhub
 
+# Compose runs this target. Keep the integrated gateway and offline resources.
+FROM jumpserver/jms_all:v5.2.1 AS serverhub
+USER root
+WORKDIR /opt/jumpserver
+RUN set -eu; mkdir /tmp/offline; cd apps; \
+    cp --parents accounts/automations/check_account/leak_passwords.db common/utils/ip/geoip/GeoLite2-City.mmdb common/utils/ip/ipip/ipipfree.ipdb /tmp/offline/; \
+    cd ..; rm -rf apps .venv utils
+COPY --from=stage-build /opt/jumpserver/ ./
+RUN cp -a /tmp/offline/. apps/
+COPY serverhub-supervisor.conf /etc/supervisor/conf.d/serverhub.conf
+WORKDIR /opt
+
+# Standalone Core image.
 FROM python:3.14-slim-trixie
 ENV LANG=en_US.UTF-8 \
     PATH=/opt/py3/bin:$PATH

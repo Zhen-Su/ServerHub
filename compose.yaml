@@ -2,7 +2,9 @@ name: serverhub-next
 services:
   core:
     image: serverhub-next-core:local
-    build: ./core
+    build:
+      context: ./jumpserver
+      target: serverhub
     pull_policy: never
     restart: unless-stopped
     environment:
