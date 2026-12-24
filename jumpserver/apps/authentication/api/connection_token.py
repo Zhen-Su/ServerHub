@@ -983,6 +983,8 @@ class ConnectionTokenViewSet(AuthFaceMixin, ExtraActionApiMixin, RootOrgViewMixi
             if account.has_secret:
                 data['input_secret_type'] = ''
 
+        from serverhub.policy import check_access
+        check_access(asset, user, 'issue')
         data['acl_context'] = self._validate_acl(user, asset, account, connect_method, protocol)
         data['is_active'] = not data['acl_context'].get('requirements')
         if self.face_monitor_token and data['acl_context'].get('face_online'):
