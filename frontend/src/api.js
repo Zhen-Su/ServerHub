@@ -1,3 +1,5 @@
+export const apiRoot = '/api/v1/serverhub'
+
 export async function api(path, method = 'GET', data) {
   const options = {
     method,
@@ -6,20 +8,27 @@ export async function api(path, method = 'GET', data) {
     headers: { 'X-Requested-With': 'XMLHttpRequest', 'Content-Type': 'application/json' },
     signal: AbortSignal.timeout(45000),
   }
+  // 在每次写操作前读取，登录时会轮换 CSRF 令牌。
+  if (method !== 'GET') {
+    const token = document.cookie.match(/(?:^|;\s*)sh_csrf=([^;]+)/)?.[1]
+    if (token) options.headers['X-CSRFToken'] = token
+  }
   if (data !== undefined) options.body = JSON.stringify(data)
   let res
   try {
-    res = await fetch('/api' + path, options)
+    res = await fetch(apiRoot + path, options)
   } catch {
     throw new Error('暂时无法连接服务，请刷新确认最新状态')
   }
   const result = res.status === 204 ? null : await res.json().catch(() => null)
   if (!res.ok) {
-    const detail = result?.detail
+    const detail = result?.detail || Object.values(result ?? {}).find(Array.isArray)?.[0]
     const err = new Error(
       typeof detail === 'string'
         ? detail
-        : res.status === 422
+        : res.status === 403
+          ? '当前账号无权执行此操作，或登录状态已失效。'
+          : res.status === 400 || res.status === 422
           ? '请检查填写的内容是否符合要求'
           : '服务暂时不可用，请稍后刷新',
     )
