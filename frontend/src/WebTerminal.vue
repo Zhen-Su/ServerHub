@@ -1,78 +1,57 @@
 <script setup>
-import { computed, ref, onMounted, onBeforeUnmount, nextTick, watch } from 'vue'
+import { computed, ref, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import { Terminal } from '@xterm/xterm'
 import { FitAddon } from '@xterm/addon-fit'
-import { X, LoaderCircle, Terminal as Shell, ExternalLink } from 'lucide-vue-next'
-import { connectionPasswordLabel, hostBlock } from './api'
+import { X, LoaderCircle, Terminal as Shell } from 'lucide-vue-next'
+import { api, hostBlock } from './api'
+import { openTerminal } from './terminal'
 import '@xterm/xterm/css/xterm.css'
 
 const props = defineProps({ item: Object, currentAsset: Object, now: Number, user: Object, account: String })
 const emit = defineEmits(['close'])
 const hostMessage = computed(() => hostBlock(props.currentAsset, props.now))
 const shared = !props.item.lease
-const dialog = ref(),
-  screen = ref(),
-  password = ref(''),
-  stage = ref('idle'),
-  error = ref('')
+const dialog = ref(), screen = ref(), stage = ref('idle'), error = ref('')
 const states = { idle: '待连接', connecting: '连接中', online: '已连接', closed: '已断开' }
-watch(
-  () => connectionPasswordLabel(props.user),
-  () => {
-    if (stage.value !== 'connecting') password.value = ''
-  },
-)
-let term, fit, socket, resize
-function send(packet) {
-  if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify(packet))
+let term, fit, transport, resize, disposed = false
+
+function disconnected(message) {
+  if (disposed) return
+  error.value = message || (stage.value === 'online'
+    ? '终端已断开。若授权仍有效，可以重新连接。'
+    : '连接未建立，请检查登录状态和服务器的使用状态。')
+  stage.value = 'closed'
+  transport = null
 }
-function dimensions() {
-  return { cols: Math.min(1000, term.cols), rows: Math.min(500, term.rows) }
-}
-function connect() {
-  if (hostMessage.value || !password.value || stage.value === 'connecting' || stage.value === 'online') return
+
+async function connect() {
+  if (hostMessage.value || stage.value === 'connecting' || stage.value === 'online') return
   error.value = ''
   stage.value = 'connecting'
   term.reset()
   fit.fit()
-  const protocol = location.protocol === 'https:' ? 'wss:' : 'ws:'
-  const ws = new WebSocket(
-    protocol +
-      '//' +
-      location.host +
-      '/api/terminal/' +
-      encodeURIComponent(props.item.access_id || props.item.lease.id),
-  )
-  socket = ws
-  ws.onopen = () => {
-    if (ws !== socket) return ws.close()
-    send({ type: 'auth', password: password.value, ...dimensions() })
-    password.value = ''
-  }
-  ws.onmessage = async (event) => {
-    if (socket !== ws) return
-    const msg = JSON.parse(event.data)
-    if (msg.type === 'output') term.write(msg.data)
-    if (msg.type === 'error') error.value = msg.message
-    if (msg.type === 'ready') {
-      stage.value = 'online'
-      await nextTick()
-      fit.fit()
-      term.focus()
-    }
-  }
-  ws.onclose = () => {
-    if (ws !== socket) return
-    password.value = ''
-    if (!error.value)
-      error.value =
-        stage.value === 'online'
-          ? '终端已断开。若授权仍有效，可以重新连接。'
-          : '连接未建立，请检查登录状态和服务器的使用状态。'
-    stage.value = 'closed'
-    socket = null
+  try {
+    const credentials = await api('/assets/' + props.item.id + '/terminal', 'POST', {})
+    if (disposed) return
+    transport = openTerminal(credentials, {
+      dimensions: () => ({ cols: Math.min(1000, term.cols), rows: Math.min(500, term.rows) }),
+      output: (bytes) => term.write(bytes),
+      ready() {
+        stage.value = 'online'
+        nextTick(() => {
+          if (disposed || !transport) return
+          fit.fit()
+          transport.resize()
+          term.focus()
+        })
+      },
+      disconnected,
+    })
+  } catch (e) {
+    disconnected(e.status ? e.message : '建立终端连接失败，请重试。')
   }
 }
+
 onMounted(() => {
   dialog.value.showModal()
   term = new Terminal({
@@ -90,22 +69,17 @@ onMounted(() => {
   fit = new FitAddon()
   term.loadAddon(fit)
   term.open(screen.value)
-  term.onData((data) => {
-    if (stage.value !== 'online') return
-    for (let i = 0; i < data.length; i += 8192) send({ type: 'input', data: data.slice(i, i + 8192) })
-  })
-  term.onResize(() => {
-    if (stage.value === 'online') send({ type: 'resize', ...dimensions() })
-  })
+  term.onData((data) => transport?.input(data))
+  term.onBinary((data) => transport?.input(Uint8Array.from(data, (char) => char.charCodeAt(0))))
+  term.onResize(() => transport?.resize())
   resize = new ResizeObserver(() => fit.fit())
   resize.observe(screen.value)
+  connect()
 })
 onBeforeUnmount(() => {
+  disposed = true
   resize?.disconnect()
-  const previous = socket
-  socket = null
-  previous?.close()
-  password.value = ''
+  transport?.close()
   term?.dispose()
 })
 </script>
@@ -130,37 +104,13 @@ onBeforeUnmount(() => {
         <p>
           当前 ServerHub 账号为 <b>{{ user.username }}</b>
         </p>
-        <label class="label" for="gateway-password">{{ connectionPasswordLabel(user) }}</label>
-        <input
-          id="gateway-password"
-          type="password"
-          v-model="password"
-          required
-          maxlength="128"
-          autofocus
-          autocomplete="off"
-          :disabled="!!hostMessage || stage === 'connecting'"
-        />
-        <p v-if="user.password_sync_pending" class="fine">
-          重新登录 ServerHub 即可同步密码，之后连接服务器也使用登录密码。
-        </p>
-        <p v-else-if="user.jms_mode === 'linked'" class="fine">个人连接密码与 ServerHub 登录密码分开管理。</p>
         <p v-if="hostMessage" class="shell-error" role="status">{{ hostMessage }}</p>
         <p v-else-if="error" class="shell-error" role="alert">{{ error }}</p>
         <button class="btn primary" :disabled="!!hostMessage || stage === 'connecting'">
           <LoaderCircle v-if="stage === 'connecting'" class="spin" />{{
-            stage === 'connecting' ? '正在连接…' : '连接服务器'
+            stage === 'connecting' ? '正在连接…' : '重新连接'
           }}
         </button>
-        <a v-if="!hostMessage && item.connect_url" :href="item.connect_url" target="_blank" rel="noopener noreferrer"
-          >需要多因素认证？打开网页终端 <ExternalLink
-        /></a>
-        <p
-          v-if="!hostMessage && item.connect_url && user.connection_username && user.connection_username !== user.username"
-          class="fine"
-        >
-          网页终端请使用 <b>{{ user.connection_username }}</b> 和 {{ connectionPasswordLabel(user) }} 登录。
-        </p>
       </form>
     </div>
     <div class="shell-foot">
@@ -237,31 +187,16 @@ onBeforeUnmount(() => {
   color: white;
   margin: 0 0 12px;
 }
-.auth-box p,
-.auth-box label {
+.auth-box p {
   color: #ccd9ef;
   font-size: 13px;
 }
 .auth-box b {
   color: #f4f8ff;
 }
-.auth-box input {
-  background: #10192b;
-  color: #eef2ff;
-  border-color: #435777;
-}
 .auth-box .btn {
   width: 100%;
   margin: 20px 0 16px;
-}
-.auth-box a {
-  font-size: 12px;
-  color: #aec9ff;
-}
-.auth-box a svg {
-  width: 13px;
-  height: 13px;
-  vertical-align: middle;
 }
 .auth-box .shell-error {
   color: #ffb4aa;
