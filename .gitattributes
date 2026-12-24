@@ -1,2 +1,9 @@
 * text=auto eol=lf
 *.svg text eol=lf
+
+# Preserve the original upstream blobs and executable modes on all platforms.
+jumpserver/** -text !eol
+koko/** -text !eol
+lina/** -text !eol
+luna/** -text !eol
+jumpserver/apps/serverhub/** text eol=lf
