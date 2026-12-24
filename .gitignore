@@ -230,3 +230,4 @@ node_modules/
 *.log
 *.tar.gz
 *.zip
+*.tsbuildinfo
