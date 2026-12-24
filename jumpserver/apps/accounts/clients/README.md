@@ -142,29 +142,11 @@ python3 -m pip install jms-pam==1.0.2
 
 CLI 提供 `get_accounts` 和 `get_secret ACCOUNT_ID`，通过运行中的 PAM Agent 查询，并标明 API / 本地最新值来源。macOS / Linux 开发可用 `init-local` 和 `run --local` 前台运行，记录私有 `events.jsonl` 并原子更新最新凭据文件；生产配置也支持可选的 `event_file`。
 
-## 独立发布与 JumpServer 集成
+## 在 ServerHub 中构建
 
-本仓库独立维护 Python、Go、Java、Node.js、cURL SDK 和 PAM Agent。
-客户端协议版本为 1；客户端版本独立于 JumpServer 服务端版本。
+本目录包含 Python、Go、Java、Node.js、cURL SDK 和 PAM Agent 的源码，已随 Core 一起纳入仓库。客户端版本独立于服务端版本。
 
-推送 `vX.Y.Z` tag 后，Release CI 测试 PAM Agent，并为 Linux、macOS、Windows 的 amd64 / arm64 架构构建二进制。
-统一构建脚本还生成 Python wheel / sdist、各 SDK 源码包、manifest 和 SHA256SUMS，上传到草稿 Release。
-完整协议测试由 SDK contracts CI 执行。发布前检查 CI 均通过，然后发布草稿。
-当前源码版本为 `1.0.3`（待发布）；PyPI 已发布版本仍为 `1.0.2`。
-Go 模块位于 `github.com/jumpserver/pam-clients/go`；Go 子模块使用 `go/vX.Y.Z` tag，
-需要通过 Go 模块代理分发时，应同时创建该 tag。
-
-JumpServer 在 `apps/accounts/clients` 保留本仓库的 submodule，固定到已验证提交：
-
-```bash
-git submodule update --init --recursive apps/accounts/clients
-```
-
-后端继续从原路径读取文档和示例。更新客户端时，在 submodule 中检出指定版本，
-然后在 JumpServer 提交新的 gitlink。构建后端镜像前必须初始化 submodule。
-Core 的 Dockerfile 在独立构建阶段运行 `distribution.py`，将产物复制到
-`apps/static/pam/<客户端版本>/`；启动时由 collectstatic 收集到 `data/static/pam/`，由 docker-web 的 Nginx 提供下载。
-docker-web 不再单独固定或下载 PAM 客户端版本。接入向导默认使用随 Core 镜像交付的 wheel、源码包及校验过的 Agent。
+[Core 的 Dockerfile](../../../Dockerfile) 运行 `distribution.py`，生成各平台的 Agent、Python 安装包、SDK 源码包和校验文件。产物存放在镜像的 `apps/static/pam/<客户端版本>/` 下。
 
 本地构建同一批产物：
 
@@ -173,7 +155,7 @@ python3 -m pip install build setuptools wheel
 python3 distribution.py --output dist
 ```
 
-输出到 `dist/<客户端版本>/`。`--platforms linux/amd64,linux/arm64` 可缩小本地验证范围；镜像和 Release 默认包含全部六个平台。
+输出到 `dist/<客户端版本>/`。`--platforms linux/amd64,linux/arm64` 可缩小本地验证范围；镜像默认包含全部六个平台。
 脚本拒绝覆盖已有版本目录，失败时不会留下可下载的半成品。`SHA256SUMS` 覆盖所有发行文件和 manifest。
 
 ## PAM Agent 与 Go SDK
@@ -191,36 +173,5 @@ go build -trimpath -o pam-agent ./cmd/pam-agent
 ```
 
 仓库根目录运行 `go test -race ./go/... ./agent/...` 可同时验证两个模块。
-
-
-## Python SDK 自动发布
-
-`.github/workflows/publish-python.yml` 在 GitHub Release 发布时构建 wheel / sdist，
-校验版本与 tag 一致，然后通过 PyPI Trusted Publishing 上传。推送普通提交或仅创建 tag
-不会上传 PyPI；支持在 Actions 中输入已经发布的 release tag 手动重试。
-CI 也会检查包构建、元数据和 wheel 安装。`jms-pam==1.0.2` 已发布。
-
-一次性设置：
-
-1. 在 PyPI `jumpserver` 组织中创建或添加 `jms-pam` 项目。
-2. 项目 Publishing 中添加 GitHub Trusted Publisher，填写下表。
-3. 在 GitHub 仓库 Settings → Environments 创建 `pypi`，与 PyPI 中的名称保持一致。
-
-| PyPI 设置项 | 值 |
-| --- | --- |
-| Project name | `jms-pam` |
-| Owner | `jumpserver`（GitHub owner） |
-| Repository name | `pam-clients` |
-| Workflow name | `publish-python.yml`（不含目录） |
-| Environment name | `pypi` |
-
-该方案不需要设置用户名、密码、API Token 或自定义 GitHub Secret。
-`id-token: write` 已在发布 job 中声明，临时认证由 GitHub Actions 与 PyPI 完成。
-PyPI 项目名为全局名称，组织归属不改变 `pip install jms-pam` 的命令。
-
-每次发版前更新 `python/jms_pam/_version.py`，例如 `1.0.2`，再打对应的 `v1.0.2` tag。
-Python 包版本由该文件统一读取；发布 workflow 会检查包版本与 tag 相符。
-先配置 Trusted Publisher，再发布 GitHub Release。首次发布成功后，企业可同步发行包
-到内部 PyPI 镜像，应用直接使用 `python3 -m pip install jms-pam`。
 
 ## 1.0.2 账号与事件接口
