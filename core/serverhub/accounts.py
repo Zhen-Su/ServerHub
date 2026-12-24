@@ -1,6 +1,7 @@
 """Use the native authentication flow and keep its bearer token server-side."""
 import re
 from django.db import transaction, IntegrityError
+from django.db.models import F
 from django.middleware.csrf import get_token, rotate_token
 from django.urls import path
 from rest_framework.authentication import SessionAuthentication
@@ -42,11 +43,13 @@ class Login(TokenCreateApi):
         response = super().create(request, *args, **kwargs)
         token = response.data.get('token')
         user = AccessTokenAuthentication.authenticate_credentials(token)[0] if token else None
-        if not user or not Member.objects.filter(user=user).exists():
+        member = Member.objects.filter(user=user).first() if user else None
+        if not member:
             request.session.flush()
             return Response({'detail': '账号或密码错误，或当前账号不可用'}, status=401)
         request.session.cycle_key()
         request.session['hub_bearer'] = token
+        request.session['hub_version'] = member.session_version
         request.session['hub_key'] = user.get_session_auth_hash()
         request.session.set_expiry(8 * 3600)
         rotate_token(request)
@@ -135,6 +138,7 @@ def activate(request, user_id):
     if active:
         grant().users.add(user)
     else:
+        Member.objects.filter(user=user).update(session_version=F('session_version') + 1)
         grant().users.remove(user)
     log(request.user, '启用用户' if active else '停用用户', user.name)
     return Response(public(user))

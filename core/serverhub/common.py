@@ -40,7 +40,8 @@ def session_user(session):
         return None
     if not user or not compare_digest(user.get_session_auth_hash(), session.get('hub_key', '')):
         return None
-    return user if Member.objects.filter(user=user).exists() else None
+    valid = Member.objects.filter(user=user, session_version=session.get('hub_version')).exists()
+    return user if valid else None
 
 
 def endpoint(*methods, admin=False, public=False):

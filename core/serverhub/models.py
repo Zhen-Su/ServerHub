@@ -7,6 +7,7 @@ from django.utils.timezone import now
 class Member(models.Model):
     user = models.OneToOneField('users.User', primary_key=True, on_delete=models.CASCADE)
     admin = models.BooleanField(default=False)
+    session_version = models.PositiveIntegerField(default=1)
 
 
 class PoolGroup(models.Model):
