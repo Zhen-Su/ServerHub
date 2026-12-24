@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
-import { ArrowUpRight, Clock3, Copy, Info, LoaderCircle, Monitor, Terminal } from 'lucide-vue-next'
-import { api, stamp, canShare, hostBlock, connectionPasswordLabel } from './api'
+import { Clock3, Copy, Info, LoaderCircle, Monitor, Terminal } from 'lucide-vue-next'
+import { api, stamp, canShare, hostBlock } from './api'
 
 const props = defineProps({ item: Object, currentAsset: Object, user: Object, options: Object, now: Number })
 const emit = defineEmits(['close', 'next', 'refresh', 'copy'])
@@ -15,7 +15,7 @@ const clientFields = [
   ['port', '端口'],
   ['username', '用户名'],
 ]
-const passwordSource = computed(() => connectionPasswordLabel(props.user))
+
 const preparing = ref(false)
 const error = ref('')
 const hostMessage = computed(() => hostBlock(props.currentAsset, props.now))
@@ -28,7 +28,6 @@ const blocked = computed(() => {
   if (a.queue.length) return '已有成员等待独占，暂停新共享连接。'
   return canShare(a) ? '' : '服务器状态已变化，请返回查看最新状态。'
 })
-// Shared grants renew on the server. Their initial expiry does not limit saved SSH settings.
 const expired = computed(() => !shared && Date.parse(props.currentAsset.lease?.expires_at) <= props.now)
 let request = 0
 watch(
@@ -51,7 +50,7 @@ async function prepare() {
   error.value = ''
   try {
     const result = await api('/assets/' + props.item.id + '/connect', 'POST', {})
-    if (!result?.access_id) throw Error('未获取到连接信息，请重试')
+    if (!result?.ssh_command) throw Error('未获取到连接信息，请重试')
     if (seq === request) access.value = result
   } catch (e) {
     if (seq === request) error.value = e.message
@@ -100,7 +99,7 @@ async function prepare() {
             </div>
             <div>
               <dt>密码</dt>
-              <dd>在客户端输入 {{ passwordSource }}</dd>
+              <dd>在客户端输入 ServerHub 登录密码</dd>
             </div>
           </dl>
         </template>
@@ -115,28 +114,17 @@ async function prepare() {
               <Copy />
             </button>
           </div>
-          <p class="sub fine">请按提示输入 <strong>{{ passwordSource }}</strong>。</p>
+          <p class="sub fine">请按提示输入 <strong>ServerHub 登录密码</strong>。</p>
         </template>
         <p class="sub fine ssh-identity">
           <template v-if="user.connection_username && user.connection_username !== user.username">
             SSH 连接账号为 <strong>{{ user.connection_username }}</strong>，请保留完整用户名。
           </template>
-          <template v-if="user.password_sync_pending">连接密码待同步。</template>
-          <template v-else>登录密码和连接密码{{ user.jms_mode === 'managed' ? '同步更新' : '分开管理' }}。</template>
           系统会自动代填服务器的 <strong>{{ options.account }}</strong> 密码。
         </p>
       </div>
       <p class="desc" v-else-if="options.terminal">
-        输入 <strong>{{ passwordSource }}</strong> 验证身份，连接后使用
-        <strong>{{ options.account }}</strong> 账号。
-      </p>
-      <p v-if="!options.terminal && connection.connect_url" :class="connection.ssh_command ? 'sub fine' : 'desc'">
-        登录网页终端时，<template v-if="user.connection_username">
-          用户名填写 <strong>{{ user.connection_username }}</strong>，
-        </template>密码填写 {{ passwordSource }}。
-      </p>
-      <p v-if="user.password_sync_pending" class="sub fine">
-        重新登录 ServerHub 即可同步密码，之后连接服务器也使用登录密码。
+        内置终端会以 <strong>{{ options.account }}</strong> 身份登录服务器。
       </p>
       <div v-if="shared" class="notice">
         <Info />
@@ -152,24 +140,12 @@ async function prepare() {
       <button v-if="hostMessage && options.terminal" class="btn primary" disabled>
         <Terminal />打开内置终端
       </button>
-      <button v-else-if="hostMessage" class="btn primary" disabled>
-        <Terminal />打开网页终端<ArrowUpRight />
-      </button>
       <template v-else-if="!blocked && !preparing">
         <button v-if="shared && error" class="btn primary" @click="prepare">重试</button>
         <template v-else-if="!expired">
           <button v-if="options.terminal" class="btn primary" @click="emit('next', 'terminal', connection)">
             <Terminal />打开内置终端
           </button>
-          <a
-            class="btn primary"
-            v-else-if="connection.connect_url"
-            :href="connection.connect_url"
-            target="_blank"
-            rel="noopener noreferrer"
-            @click="emit('close')"
-            ><Terminal />打开网页终端<ArrowUpRight
-          /></a>
         </template>
       </template>
     </footer>

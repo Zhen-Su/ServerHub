@@ -142,7 +142,6 @@ const minutes = ref(Math.min(booking ? 120 : 60, maxExtra.value)),
   purpose = ref(''),
   custom = ref(![30, 60, 120, 240].includes(minutes.value))
 const fields = ref({ username: '', name: '', is_admin: false, password: '', current_password: '' })
-const managed = computed(() => (original || props.user).jms_mode === 'managed')
 const loading = ref(false),
   error = ref('')
 const destructive = ['release', 'cancel', 'disable', 'remove'].includes(kind)
@@ -217,7 +216,7 @@ async function submit() {
       disable: '已停用成员',
       enable: '已启用成员',
     }
-    if (kind === 'release') msg.release = result.pending ? '正在断开连接，确认后将自动释放' : '已释放服务器'
+    if (kind === 'release') msg.release = result?.pending ? '正在断开连接，确认后将自动释放' : '已释放服务器'
     emit('done', msg[operation] || title.value + '成功', result)
   } catch (e) {
     if (e.status === 409 || e.status === 404) emit('refresh')
@@ -452,7 +451,7 @@ async function submit() {
             autofocus
           ></textarea>
         </template>
-        <div class="sub fine">到期或释放会结束本次授权及对应连接。有人排队时不可续期。</div>
+        <div class="sub fine">到期或释放后会断开本次独占的连接。有人排队时不可续期。</div>
       </template>
       <template v-if="kind === 'create'">
         <label class="label" for="account">用户名</label>
@@ -496,16 +495,12 @@ async function submit() {
           {{
             kind === 'create'
               ? '登录 ServerHub 和连接服务器使用同一个密码。'
-              : managed
-                ? '修改后，登录 ServerHub 和连接服务器都使用新密码。'
-                : '此密码仅用于登录 ServerHub。连接服务器时，仍需输入原有的个人连接密码。'
+              : '修改后，登录 ServerHub 和连接服务器都使用新密码。'
           }}
         </div>
       </template>
       <p class="desc" v-if="kind === 'disable' || kind === 'enable'">
-        确认{{ kind === 'enable' ? '启用' : '停用' }}成员 {{ item.name }} 的{{
-          managed ? '登录和连接账号' : 'ServerHub 账号'
-        }}？
+        确认{{ kind === 'enable' ? '启用' : '停用' }}成员 {{ item.name }} 的登录和连接账号？
       </p>
       <p class="desc" v-if="kind === 'remove'">
         确认从服务器池移出 {{ item.name }}？服务器、托管账号和历史记录均会保留，以后可重新导入。
@@ -515,7 +510,7 @@ async function submit() {
           mine
             ? '确认结束本次独占？请先保存工作。'
             : '确认强制结束 ' + item.lease.user_name + ' 的独占？请先与使用人确认。'
-        }}释放后将撤销本次授权并断开相关会话。
+        }}释放后会断开本次独占的会话。
       </div>
       <p class="desc" v-if="kind === 'cancel'">
         当前排在第 {{ queued + 1 }} 位。取消后如需再次申请，将从队尾开始排队。

@@ -99,10 +99,6 @@ export function assetState(asset) {
 export const canShare = (asset) =>
   !asset.lease && !asset.queue.length && ['free', 'shared', 'unknown'].includes(asset.status)
 export const sharing = (asset) => !asset.lease && asset.sessions?.some((s) => s.mine)
-export function connectionPasswordLabel(user) {
-  if (user.password_sync_pending) return '原个人连接密码'
-  return user.jms_mode === 'managed' ? 'ServerHub 登录密码' : '个人连接密码'
-}
 export const sessionName = (s) => s.user_name || s.username || '未识别用户'
 export function onlinePeople(sessions = []) {
   const people = new Map()

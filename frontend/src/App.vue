@@ -181,9 +181,6 @@ async function refresh(manual = false) {
       target === 'history' ? api('/history') : target === 'members' ? api('/users') : null,
     ])
     if (seq !== generation || user.value !== viewer) return
-    if (typeof board.password_sync_pending === 'boolean') {
-      viewer.password_sync_pending = board.password_sync_pending
-    }
     options.value = {
       manageAssets: board.manage_assets,
       manageUsers: profile.value.manage_users,
@@ -555,17 +552,7 @@ onUnmounted(() => {
                   </div>
                 </td>
                 <td>{{ p.username }}</td>
-                <td>
-                  <span v-if="p.password_sync_pending" title="本人重新登录 ServerHub 后，连接密码会与登录密码同步">
-                    待同步
-                  </span>
-                  <span
-                    v-else
-                    :title="p.jms_mode === 'managed' ? '登录和连接使用同一个密码' : '登录密码和个人连接密码分开管理'"
-                  >
-                    {{ p.jms_mode === 'managed' ? '统一管理' : '分开管理' }}
-                  </span>
-                </td>
+                <td title="登录网站和连接服务器使用同一个密码">统一管理</td>
                 <td>{{ p.is_admin ? '管理员' : '普通成员' }}</td>
                 <td>
                   <span class="badge" :class="p.active ? 'free' : 'offline'">{{
@@ -577,7 +564,7 @@ onUnmounted(() => {
                     <span v-if="p.password_from_config" class="sub" title="密码由部署配置统一管理">配置管理</span>
                     <button v-else class="link" @click="open(p.id === user.id ? 'password' : 'reset', p)">
                       {{ p.id === user.id ? '修改密码' : '重置密码' }}</button><button
-                      v-if="p.id !== user.id"
+                      v-if="p.id !== user.id && !p.password_from_config"
                       class="link"
                       :class="{ 'danger-text': p.active }"
                       @click="open(p.active ? 'disable' : 'enable', p)"

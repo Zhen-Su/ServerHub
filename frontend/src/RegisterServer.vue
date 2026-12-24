@@ -117,7 +117,7 @@ async function submit() {
           placeholder="输入该主机的登录密码"
         />
         <p class="sub fine">
-          主机密码由连接服务托管，ServerHub 不保存或修改主机密码。请确保 SSH 网关能访问该地址。
+          系统会托管主机密码，成员连接时无需获取该密码。请确保 SSH 网关能访问此地址。
         </p>
       </template>
       <label for="register-group" class="label">资源组</label>
