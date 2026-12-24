@@ -55,6 +55,9 @@ def get_connection_token_secret(token, serializer_factory, *, expire_now=True, p
         # Only personal tokens load a version-bound credential during validation.
         # account_object reuses it on this request-local token instance.
         token.is_valid(include_personal_secret=True)
+        # A reservation can start between token creation and credential retrieval.
+        from serverhub.policy import check_access
+        check_access(token.asset, token.user, 'consume')
         account = token.account_object
     except Exception as error:
         record_connection_token_credential_audit(token, result='failed', error=error)
