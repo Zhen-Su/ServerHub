@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ServerHub 本地密钥和运行产物
+.env*
+!.env.example
+.runtime/
+node_modules/
+*.log
+*.tar.gz
+*.zip
