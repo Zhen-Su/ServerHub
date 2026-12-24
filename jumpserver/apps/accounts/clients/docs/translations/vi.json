@@ -1,0 +1,312 @@
+{
+  "agent_store_title": "Lưu trữ tài khoản store",
+  "agent_socket_title": "API cục bộ socket",
+  "agent_service_title": "Cập nhật ứng dụng service",
+  "curl_note": "Cần Bash, cURL, OpenSSL và base64. Thay ASSET và ACCOUNT; bảo đảm chuỗi truy vấn dùng để ký được mã hóa đúng như cURL thực sự gửi.",
+  "guide": "Hướng dẫn sử dụng",
+  "requirements": "Yêu cầu môi trường",
+  "configure": "Cấu hình và chạy",
+  "targets": "Ví dụ mặc định truy vấn tài sản ubuntu_docker và tài khoản root. Đổi thành tên thực tế đã được cấp quyền trong mã. Chạy lệnh từ thư mục gốc kho mã. Kết quả chứa bí mật, không đưa vào nhật ký ứng dụng.",
+  "response": "Yêu cầu và phản hồi",
+  "troubleshooting": "Khắc phục sự cố",
+  "credential_policies": "Tích hợp chính sách thông tin xác thực",
+  "policy_access": "Chi tiết chữ ký và bảng giao thức dưới đây dùng để chẩn đoán. Dùng phương thức SDK cho chính sách thông tin xác thực hoặc Go pam-agent qua tệp JSON, EnvironmentFile hay Unix Socket.",
+  "signature": "Ký HMAC-SHA256 theo thứ tự tiêu đề bên dưới. request-target chứa đường dẫn và truy vấn đã mã hóa, Digest dùng SHA-256 của đúng phần thân, X-JMS-Request-ID là UUID duy nhất, Date là thời gian HTTP UTC. Đặt X-JMS-Client-Version, X-JMS-Protocol-Version: 1 và X-JMS-Config-Schema-Version: 0 cho SDK. API và WebSocket dùng AK/SK ứng dụng cùng instance_id ổn định, duy nhất; tạo lại chữ ký cho mỗi yêu cầu và lần kết nối lại.",
+  "confirmation": "Lấy tài khoản bằng `account_id`. Xác minh kết nối và áp dụng thay đổi trước khi báo `success` hoặc `failed` qua `event_id`. Nhận sự kiện hoặc lấy mật khẩu không có nghĩa là áp dụng thành công. Sự kiện và snapshot có `event_id`, `account_id`, `account_revision`; hãy kiểm tra phiên bản. Nhận lệnh bằng `running` và xử lý lặp lại an toàn.",
+  "receipts": "received chỉ có nghĩa là đã đọc sự kiện. Trước khi xử lý sự kiện nghiệp vụ có event_id, gửi received trên cùng WebSocket; snapshot và pong không cần biên nhận. Đồng bộ ảnh chụp mỗi lần kết nối/kết nối lại, xử lý credential.secret.updated / credential.switch.published / credential.refresh.requested, thu hồi quyền và thay đổi cấu hình.",
+  "python_intro": "Python 3.9+ cung cấp SDK chính sách thông tin xác thực. Go pam-agent phân phối qua tệp cục bộ, hành động cố định hoặc Socket cục bộ mà không cần Python. Chạy trực tiếp trên Linux, macOS và Windows; cài đặt systemd tích hợp chỉ dành cho Linux.",
+  "agent_title": "Tích hợp JumpServer PAM Agent",
+  "agent_setup": "[Linux x86_64 (amd64)](/download/pam/pam-agent-linux-amd64) · [Linux ARM64](/download/pam/pam-agent-linux-arm64) · [SHA256SUMS](/download/pam/SHA256SUMS)\n\n```bash\n# Run in the directory containing the downloaded PAM Agent and SHA256SUMS.\ncase \"$(uname -m)\" in\n  x86_64) agent_arch=amd64 ;;\n  aarch64|arm64) agent_arch=arm64 ;;\n  *) echo \"Unsupported CPU architecture\"; exit 1 ;;\nesac\nsha256sum --ignore-missing --check SHA256SUMS && \\\nsudo install -m 0755 \"./pam-agent-linux-${agent_arch}\" /usr/local/bin/pam-agent\n```",
+  "local_api": "API cục bộ và xác nhận",
+  "agent_confirm": "Lấy tài khoản bằng `account_id`. Xác minh kết nối và áp dụng thay đổi trước khi báo `success` hoặc `failed` qua `event_id`. Nhận sự kiện hoặc lấy mật khẩu không có nghĩa là áp dụng thành công. Sự kiện và snapshot có `event_id`, `account_id`, `account_revision`; hãy kiểm tra phiên bản. Nhận lệnh bằng `running` và xử lý lặp lại an toàn.",
+  "recovery": "PAM Agent đồng bộ khi khởi động, có thông báo liên quan và theo chu kỳ, mặc định 300 giây. Lỗi tạm thời giữ giá trị còn quyền. Thu hồi rõ ràng hoặc vô hiệu hóa ứng dụng chặn đọc cục bộ và xóa tệp chuẩn ngay cả khi làm mới thất bại. Tệp nghiệp vụ do quản trị viên quản lý. Thông báo liên tục không trì hoãn đối soát định kỳ. SIGINT/SIGTERM đóng máy chủ và luồng đọc sự kiện.",
+  "sdk_title": "Tích hợp Python SDK",
+  "sdk_setup": "Cài mã nguồn máy khách đi kèm cùng Core; gói 1.0.2 chưa có callback được quản lý. Thay jumpserver.example.com bằng địa chỉ Core và giữ thư mục jms-pam-clients, kể cả đường dẫn thay thế mô-đun Go.",
+  "sdk_config": "`jms_pam_config.py` là tệp cấu hình ứng dụng, không thuộc gói `jms-pam` trên PyPI. Tải từ trình hướng dẫn kết nối và lưu cạnh tập lệnh ứng dụng, hoặc tạo tệp theo nội dung bên dưới và thay các giá trị bằng thông tin ứng dụng thực tế. Không đưa `client_options` vào kho mã hay nhật ký. Dùng `instance_id` ổn định, duy nhất cho mỗi bản sao.",
+  "sdk_run": "Để thử tương tác, khởi động Python trong thư mục chứa `jms_pam_config.py`, rồi chạy ví dụ bên dưới. Có thể lưu ví dụ thành `app.py` trong cùng thư mục và chạy `python3 app.py`. Nếu gặp `ModuleNotFoundError: No module named 'jms_pam_config'`, kiểm tra tên và vị trí tệp; cài lại gói không tạo tệp này.",
+  "events": "Sự kiện và áp dụng thông tin xác thực",
+  "event_processing": "Triển khai hàm xử lý thay đổi tài khoản rồi bắt đầu bộ lắng nghe được quản lý. SDK xử lý ảnh chụp trạng thái, lấy dữ liệu trực tiếp, kiểm tra tài khoản và phiên bản, thử lại, nhận quyền thực thi lệnh và báo cáo kết quả. Chỉ trả về sau khi kiểm tra kết nối thật, chuyển nhóm kết nối và giải phóng kết nối cũ. Python và Node.js dùng lớp con, Go dùng OnAccountChanged, Java dùng AccountEventListener. Ví dụ sẽ thất bại cho đến khi triển khai chuyển đổi thực tế.",
+  "apply_error": "Hãy triển khai và xác minh việc chuyển thông tin xác thực của ứng dụng",
+  "commands": "Lệnh ứng dụng",
+  "account_listing_title": "Liệt kê tài khoản được cấp quyền",
+  "account_listing": "Các phương thức danh sách truy vấn phạm vi pull hiện được cấp quyền của ứng dụng, chỉ trả siêu dữ liệu tài khoản, tài sản và chính sách push, không lấy mật khẩu hay ghi nhận lấy bí mật. Bao gồm tài khoản không có chính sách. Danh sách đầy đủ đọc mọi trang; phương thức phân trang trả `count` và `accounts` (Go trả danh sách và tổng riêng). Mặc định limit 200, offset 0; limit 1–500, search tối đa 128 ký tự để tìm tên tài khoản, tên người dùng, tên tài sản hoặc địa chỉ. Trùng lặp, thiếu kết quả hoặc tổng thay đổi gây lỗi; truy vấn lại toàn bộ khi quyền thay đổi. Khi cần bí mật, dùng ID tài khoản với phương thức lấy tài khoản. Ví dụ cần mã SDK có phương thức mới; bản 1.0.2 đã phát hành chưa có chúng trong Python, Java hoặc Node.js.",
+  "application_info_title": "Thông tin ứng dụng, bản sao và chính sách",
+  "application_info": "get_application trả ID, tên, tổ chức và số tài khoản được cấp quyền cùng chính sách hiển thị của ứng dụng đã ký. get_client_info chỉ trả đăng ký, loại và phiên bản của bản sao hiện tại. Danh sách trả toàn bộ chính sách liên kết hiển thị, gồm chính sách vô hiệu; search tìm theo tên hoặc key. Truy vấn chính sách bằng ID hoặc key của chính sách, không dùng key push tài khoản. Chính sách luân phiên yêu cầu quyền cho cả hai tài khoản và tài khoản đang hoạt động; số tài khoản đăng ký chỉ tính tài khoản được cấp quyền. Không trả bí mật, lấy hay xác nhận thông tin xác thực. Lần truy cập đầu đăng ký bản sao. Cần Core và mã SDK mới; bản 1.0.2 đã phát hành chưa có phương thức này.",
+  "methods": "Phương thức thông dụng",
+  "sdk_errors": "with hoặc close đóng phiên HTTP và luồng sự kiện; clone tạo phiên độc lập. Lỗi HTTP, mạng, xác thực và phân tích tạo PAMError có code, status_code, detail, original_error. Thử lại lỗi tạm thời tại ranh giới ứng dụng, xử lý rõ việc từ chối quyền và không ghi thông tin xác thực.",
+  "sdk_receipts": "SDK tự động cố gắng gửi biên nhận received trước khi trả về sự kiện nghiệp vụ. Ứng dụng không cần gửi thêm. Biên nhận chỉ cho biết đã đọc sự kiện, không có nghĩa là đã áp dụng thông tin xác thực và không thay thế xác nhận. Đối chiếu snapshot ban đầu và khi kết nối lại; snapshot và pong không cần biên nhận.\n\nKết quả là success, failed hoặc skip. Service cục bộ không có app_check báo skip khi các bước khác thành công, không tính là ứng dụng đã xác nhận. failed chặn bước tiếp theo dù thử lại thành công hoặc bỏ qua. Quản trị viên phải duyệt tiếp tục kèm lý do; lỗi gốc được giữ lại.",
+  "native_intro": "Triển khai hàm xử lý thay đổi tài khoản rồi bắt đầu bộ lắng nghe được quản lý. SDK xử lý ảnh chụp trạng thái, lấy dữ liệu trực tiếp, kiểm tra tài khoản và phiên bản, thử lại, nhận quyền thực thi lệnh và báo cáo kết quả. Chỉ trả về sau khi kiểm tra kết nối thật, chuyển nhóm kết nối và giải phóng kết nối cũ. Python và Node.js dùng lớp con, Go dùng OnAccountChanged, Java dùng AccountEventListener. Ví dụ sẽ thất bại cho đến khi triển khai chuyển đổi thực tế.",
+  "native_setup": "Install the SDK below and use the identity configuration downloaded from the application access wizard. Protect AK/SK and assign each replica a stable, unique instance ID.",
+  "native_events": "Triển khai hàm xử lý thay đổi tài khoản rồi bắt đầu bộ lắng nghe được quản lý. SDK xử lý ảnh chụp trạng thái, lấy dữ liệu trực tiếp, kiểm tra tài khoản và phiên bản, thử lại, nhận quyền thực thi lệnh và báo cáo kết quả. Chỉ trả về sau khi kiểm tra kết nối thật, chuyển nhóm kết nối và giải phóng kết nối cũ. Python và Node.js dùng lớp con, Go dùng OnAccountChanged, Java dùng AccountEventListener. Ví dụ sẽ thất bại cho đến khi triển khai chuyển đổi thực tế.",
+  "native_commands": "Lấy tài khoản bằng `account_id`. Xác minh kết nối và áp dụng thay đổi trước khi báo `success` hoặc `failed` qua `event_id`. Nhận sự kiện hoặc lấy mật khẩu không có nghĩa là áp dụng thành công. Sự kiện và snapshot có `event_id`, `account_id`, `account_revision`; hãy kiểm tra phiên bản. Nhận lệnh bằng `running` và xử lý lặp lại an toàn.",
+  "native_errors": "Lỗi HTTP, mạng, xác thực và giải mã dùng kiểu lỗi SDK với mã và trạng thái HTTP. Đóng luồng và máy khách sau khi dùng; bản sao có vòng đời độc lập. Thử lại lỗi tạm thời ở tầng ứng dụng và không ghi bí mật hay tiêu đề xác thực vào nhật ký.",
+  "native_agent": "Chạy PAM Agent độc lập trên máy ứng dụng, không cần Python. Thực hiện lần lượt cài đặt, phân phối, thao tác nghiệp vụ và kiểm tra.\n\nDùng `account_id` cho truy vấn và quy tắc. Khi phân phối tệp, đặt đường dẫn cố định như `/etc/sample-app/database.json` hoặc `/etc/sample-app/database.env`. Quy tắc A/B khai báo một ID và `allow_account_switch: true`, giữ nguyên đường dẫn và ghi tài khoản đang dùng vào trường `account_id` trong nội dung.",
+  "native_install": "Cài mã nguồn máy khách đi kèm cùng Core; gói 1.0.2 chưa có callback được quản lý. Thay jumpserver.example.com bằng địa chỉ Core và giữ thư mục jms-pam-clients, kể cả đường dẫn thay thế mô-đun Go.",
+  "managed_title": "Hàm xử lý sự kiện",
+  "managed_intro": "Triển khai hàm xử lý thay đổi tài khoản rồi bắt đầu bộ lắng nghe được quản lý. SDK xử lý ảnh chụp trạng thái, lấy dữ liệu trực tiếp, kiểm tra tài khoản và phiên bản, thử lại, nhận quyền thực thi lệnh và báo cáo kết quả. Chỉ trả về sau khi kiểm tra kết nối thật, chuyển nhóm kết nối và giải phóng kết nối cũ. Python và Node.js dùng lớp con, Go dùng OnAccountChanged, Java dùng AccountEventListener. Ví dụ sẽ thất bại cho đến khi triển khai chuyển đổi thực tế.",
+  "managed_behavior": "Các hàm xử lý chạy tuần tự qua hàng đợi giới hạn; cập nhật thường thất bại sẽ thử lại sau 1–30 giây. Chỉ báo thành công khi hàm nghiệp vụ hoàn tất. Nếu tải kết quả lên thất bại, cùng bộ lắng nghe chỉ gửi lại kết quả, không lặp lại tác vụ đã xong. Lệnh phải được chấp nhận quyền thực thi; tác vụ lệnh thất bại không tự chạy lại. Tài khoản đã áp dụng được tự báo cáo; chuyển A/B thay tài khoản hiện dùng. Cần triển khai giải phóng kết nối bị thu hồi. Báo cáo sử dụng, lấy mật khẩu hoặc giao tệp không tự xác nhận thành công nghiệp vụ. API cũ vẫn xác nhận tường minh. Bảo đảm tính lũy đẳng sau khi khởi động lại.",
+  "event_liveness": "Khi nhàn rỗi gửi ping mỗi 10 giây; khoảng 30 giây không có tin nhắn sẽ kết nối lại, chờ tăng theo hàm mũ 1–30 giây và ký mới. snapshot khôi phục trạng thái hiện tại, không phát lại lịch sử.",
+  "managed_lifecycle_python": "watch_events chờ dừng; start_events không đảm bảo đồng bộ ban đầu. Chờ ứng dụng sẵn sàng. Mỗi client chỉ có một bộ lắng nghe. stop_events và close chờ hàm xử lý; hàm có thể dừng client của mình. clone khởi tạo lại lớp con.",
+  "managed_lifecycle_go": "WatchEvents chờ trong goroutine gọi; StartEvents không đảm bảo đồng bộ ban đầu. Một bộ lắng nghe mỗi client. Stop và Close yêu cầu hủy; gọi Wait bên ngoài hàm xử lý. Tác vụ dài phải xử lý việc hủy context.",
+  "managed_lifecycle_java": "watchEvents chờ trong luồng gọi; startEvents không đảm bảo đồng bộ ban đầu. Một bộ lắng nghe mỗi client. close chờ hàm xử lý và có thể gọi từ hàm đó. awaitTermination phải gọi bên ngoài.",
+  "managed_lifecycle_node": "watchEvents không chặn vòng lặp sự kiện; startEvents không đảm bảo đồng bộ ban đầu. Một bộ lắng nghe mỗi client. Hàm async được await tuần tự và nhận AbortSignal. close yêu cầu hủy; chờ stop() hoặc done bên ngoài. Không chờ done của chính mình. clone trả về Client.",
+  "latest_credentials_title": "Thông tin xác thực mới nhất và lỗi máy chủ",
+  "latest_credentials_behavior": "SDK gọi API trước và cập nhật giá trị giữ lại, không quay về phiên bản cũ. Chỉ timeout, lỗi mạng hoặc HTTP 5xx mới cho phép dùng giá trị đã lấy cho cùng bộ chọn, đánh dấu nguồn cục bộ và không hết hạn theo thời gian. Clone và khởi động lại SDK bắt đầu với bộ nhớ rỗng. HTTP 401/403/404 hoặc credential_not_found (400) xóa giá trị; 426 và phản hồi thành công sai định dạng không dùng dự phòng. API siêu dữ liệu tùy chọn bị thiếu không xóa bộ nhớ. PAM Agent lưu tài khoản khai báo trong store/services; truy vấn tức thời chưa khai báo không tự lưu bền. Thu hồi rõ ràng có hiệu lực trước khi làm mới HTTP, cả khi ngoại tuyến. Snapshot push không xác định toàn bộ quyền lưu trữ; đối soát thành công kiểm tra quyền ứng dụng hiện tại.",
+  "live_refresh": "Khi bật lắng nghe được quản lý, snapshot và credential.secret.updated / credential.switch.published / credential.refresh.requested tự lấy dữ liệu, thay thế giá trị và gọi hàm nghiệp vụ. Lỗi cập nhật giữ bản trước và thử lại. PAM Agent cũng lấy lại theo thông báo, giữ dữ liệu khi máy chủ lỗi. Dùng lời gọi bắt buộc API bên dưới để cập nhật hay chuyển kết nối; giá trị đang giữ không phải phiên bản vừa lấy và không tự xác nhận luân chuyển.",
+  "agent_config_format": "`update_config.format` mặc định là `auto`, kể cả khi bỏ qua trường này. Các đuôi `.txt`, `.env`, `.properties` dùng `env` (`KEY=value`); `.yml`, `.yaml` dùng `yaml` (`KEY: value` cấp cao nhất, giá trị mới ghi dưới dạng chuỗi có dấu ngoặc kép). Với đuôi khác, chỉ định `env` hoặc `yaml`. Mỗi trường ánh xạ phải tồn tại đúng một lần; các thiết lập khác được giữ nguyên. Với section INI hoặc YAML lồng nhau, dùng `files` + `template_file` để tạo toàn bộ tệp, hoặc `script`. Sau khi cập nhật tệp biến môi trường, ứng dụng phải đọc lại tệp hoặc khởi động lại.",
+  "event_results": "Lấy tài khoản bằng `account_id`. Xác minh kết nối và áp dụng thay đổi trước khi báo `success` hoặc `failed` qua `event_id`. Nhận sự kiện hoặc lấy mật khẩu không có nghĩa là áp dụng thành công. Sự kiện và snapshot có `event_id`, `account_id`, `account_revision`; hãy kiểm tra phiên bản. Nhận lệnh bằng `running` và xử lý lặp lại an toàn.",
+  "status_reporting_title": "Báo cáo trạng thái ứng dụng",
+  "status_reporting": "Báo cáo ảnh chụp đầy đủ về trạng thái và ID tài khoản đang sử dụng. Trạng thái: `starting`, `running`, `degraded`, `stopping`, `stopped`, `error`. Danh sách rỗng xóa thông tin sử dụng trước đó. Gọi khi trạng thái thay đổi hoặc từ heartbeat của ứng dụng. Python, Java và Node.js trả về false khi lỗi mạng/API; Go cung cấp `TryReportStatus`. Biến thể nghiêm ngặt cung cấp chi tiết lỗi. Tham số không hợp lệ bị từ chối. Lời gọi dùng thời gian chờ HTTP đã cấu hình. Báo cáo không lấy bí mật, xác nhận luân chuyển hoặc xóa bộ nhớ đệm. Không đặt bí mật hay thông báo ngoại lệ trong `error_code`. ClientInfo trả về báo cáo cuối và thời gian.",
+  "onboarding_title": "Điều kiện và quy trình tích hợp",
+  "agent_install_title": "Cài đặt và khởi động",
+  "agent_delivery_title": "Chọn cách phân phối",
+  "agent_rules_title": "Cập nhật cấu hình và luân chuyển A/B",
+  "agent_format_title": "Định dạng cấu hình",
+  "account_lookup_title": "Truy vấn tài khoản và thông tin xác thực",
+  "confirmation_title": "Xác nhận ứng dụng đã áp dụng",
+  "validation_title": "Kiểm tra tích hợp",
+  "first_account_title": "Lấy thông tin xác thực đầu tiên",
+  "sdk_install_title": "Cài SDK và cấu hình danh tính",
+  "lifecycle_title": "Vòng đời lắng nghe và dừng",
+  "onboarding": "1. Create an application and authorize the accounts it may retrieve.\n2. Enable Account credential change notifications in the application when immediate updates are needed. This covers all authorized accounts. A/B switching uses a separate rotation policy.\n3. Download the application access materials and protect its AK/SK. Give each replica a stable, unique instance ID.",
+  "agent_overview": "Chạy PAM Agent độc lập trên máy ứng dụng, không cần Python. Thực hiện lần lượt cài đặt, phân phối, thao tác nghiệp vụ và kiểm tra.",
+  "agent_bootstrap": "Chạy tại thư mục chứa tệp `pam-agent.json` đã tải. Các lệnh dịch vụ Linux dưới đây cần root và systemd. Khi chạy tiền cảnh, dùng tệp thực thi phù hợp với hệ điều hành và kiến trúc máy.",
+  "agent_queries": "Dùng người dùng ứng dụng cho CLI và Socket. `get_accounts` chỉ liệt kê siêu dữ liệu; `get_secret` lấy cả tài khoản chỉ pull. Mật khẩu xuất ra stdout, hãy dùng thiết bị đầu cuối riêng. Đổi đường dẫn Socket khi chạy cục bộ.",
+  "agent_validation": "1. Verify the instance is online and its authorized account scope is correct.\n2. Enable application notifications, change an authorized account credential and check its version in the delivered file or Socket. Inspect per-instance receipts and results in the application event history.\n3. For A/B switching, verify that the running application uses the new account and releases old connections before confirming success. Receipt, fetch and delivery do not prove business success.",
+  "sdk_workflow": "Chỉ pull thì hoàn thành truy vấn đầu tiên. Push và A/B cần callback nghiệp vụ và lắng nghe. SDK xử lý giao thức và kết quả; ứng dụng đổi kết nối thực. Ví dụ theo mã nguồn hiện tại, cần bản Core/SDK tương thích. Gói 1.0.2 đã phát hành chưa có mọi API mới.",
+  "sdk_validation": "1. Lấy tài khoản được cấp quyền và thử kết nối thực.\n2. Kiểm tra đồng bộ ban đầu và cập nhật; callback phải hoàn tất chuyển đổi trước khi báo thành công.\n3. Kiểm tra trạng thái/sử dụng và kết quả sự kiện riêng. Lấy mật khẩu hoặc báo sử dụng không xác nhận áp dụng.",
+  "agent_confirmation": "Chỉ xác nhận sau khi kiểm tra và đổi kết nối thực. Dùng `app_check` với `confirm_on_success: true` hoặc xác nhận tường minh. Không gọi API xác nhận từ script kiểm tra đồng bộ. Kết quả lưu trước: `confirmed` đã được Core chấp nhận, `pending` sẽ thử lại.\n\nKết quả là success, failed hoặc skip. Service cục bộ không có app_check báo skip khi các bước khác thành công, không tính là ứng dụng đã xác nhận. failed chặn bước tiếp theo dù thử lại thành công hoặc bỏ qua. Quản trị viên phải duyệt tiếp tục kèm lý do; lỗi gốc được giữ lại.",
+  "foreground_title": "Chạy tiền cảnh",
+  "source_install_title": "Cài mã nguồn cục bộ (thay thế)",
+  "source_install": "Nếu Core chưa cung cấp API tải mã nguồn hoặc triển khai ngoại tuyến, đặt mã nguồn tương thích ở `/path/to/pam-clients` rồi chạy trong thư mục ứng dụng. Thay bằng đường dẫn thực.",
+  "credential_check_step": "Tùy chọn: kiểm tra đăng nhập mới trước khi sửa tệp.",
+  "update_config_step": "Cập nhật tệp bằng ánh xạ trường, mẫu hoặc script.",
+  "reload_service_step": "Reload/restart dịch vụ cố định hoặc chạy script cố định.",
+  "app_check_step": "Kiểm tra kết nối ứng dụng đang chạy rồi mới xác nhận.",
+  "foreground_binary": "Đặt tên nhị phân `pam-agent` (`pam-agent.exe` trên Windows); Linux/macOS chạy `chmod 0755 ./pam-agent`.",
+  "agent_environment_file": "EnvironmentFile ghi tên người dùng, mật khẩu và siêu dữ liệu dạng văn bản thuần `KEY=value` vào tệp `.env` riêng (0600). Đặt `EnvironmentFile=` trong dịch vụ systemd của ứng dụng để nạp vào môi trường tiến trình khi khởi động. Không đổi biến toàn cục của máy. Cần khởi động lại dịch vụ sau cập nhật; reload không thay môi trường tiến trình chính đang chạy.",
+  "agent_default_output_title": "store",
+  "store_model": "`store` and `services` are independent. `store.accounts` is a string array: `[\"all\"]` stores every authorized account, or list specific account IDs. Application notifications cover all authorized accounts when enabled. Local declarations control storage and business actions. On-demand access and scheduled synchronization also work with notifications disabled. Omit `store` for services-only use; an empty array stores nothing. Never combine `all` with IDs.",
+  "store_layout": "Mỗi tài khoản, kể cả A và B, có tệp riêng theo account_id. Tệp chứa thông tin xác thực dạng rõ với quyền 0600. Tài khoản không hoạt động đang đổi mật khẩu tạm thời không khả dụng. Đối soát quyền sẽ xóa tệp bị thu hồi. Phiên bản không đổi chỉ đọc siêu dữ liệu; lần lấy bí mật thực tế vẫn được kiểm toán và tính vào quan sát luân chuyển.",
+  "services_model": "Thêm các đối tượng dưới đây vào `services` với `name` duy nhất, ổn định. `allow_account_switch` ở cấp dịch vụ mặc định false: true theo tài khoản hiện hành của liên kết A/B rõ ràng; tài khoản khác giữ cố định. Chỉ cần khai báo A. `update_on_notification` cũng ở cấp dịch vụ, mặc định true. False đợi lần đối soát định kỳ tiếp theo, mặc định 300 giây; lưu trữ và thu hồi quyền vẫn hoạt động. Mỗi dịch vụ lưu phiên bản riêng. Chỉ tự xác nhận luân chuyển khi tất cả dịch vụ liên quan kiểm tra thành công với `app_check.confirm_on_success: true`.\n\nKết quả là success, failed hoặc skip. Service cục bộ không có app_check báo skip khi các bước khác thành công, không tính là ứng dụng đã xác nhận. failed chặn bước tiếp theo dù thử lại thành công hoặc bỏ qua. Quản trị viên phải duyệt tiếp tục kèm lý do; lỗi gốc được giữ lại.",
+  "aliases_model": "Trong `services.accounts`, dùng `id` để chọn tài khoản. Một tài khoản có thể dùng trực tiếp `username` / `secret`. Nhiều tài khoản cần alias duy nhất và tham chiếu như `database.username`, `cache.secret`. Alias không đổi khi chuyển A/B. `username` tùy chọn chỉ để đọc; giá trị thật lấy từ Core. Phải có đủ tài khoản trước khi ghi tệp, sau đó thực hiện hành động dịch vụ một lần. Ánh xạ thiếu hoặc mơ hồ phải báo lỗi trước khi sửa.",
+  "services_upgrade": "Core và PAM Agent dùng giao thức 1 và `version: 1`. Cấu hình `store` và `services` độc lập, không trộn với cấu trúc cũ `delivery` / `rules`. Core đồng bộ phạm vi tài khoản và phiên bản, không gửi đường dẫn thực thi cục bộ. Khởi động lại PAM Agent sau khi sửa cấu hình riêng.",
+  "services_portable": "Trên macOS, Windows hoặc Linux không có root, chạy `init-local` một lần rồi dùng lại cấu hình riêng bằng `run --local`. Hỗ trợ JSON và tệp môi trường; systemd chỉ dùng với dịch vụ Linux.",
+  "store_all_label": "All accounts authorized for this application, independently of the notification setting.",
+  "store_selected_label": "Chỉ các ID tài khoản được khai báo rõ ràng.",
+  "agent_onboarding": "1. Create an application and authorize the accounts it may retrieve. Account IDs below are JumpServer account IDs.\n2. Declare accounts in store/services. Enable Account credential change notifications in the application for immediate updates to all authorized accounts; bind an A/B rotation policy only when switching is required.\n3. Tải cấu hình danh tính từ trình hướng dẫn và bảo vệ AK/SK. `instance_id` là tùy chọn.",
+  "pull_interval": "`pull_interval` là chu kỳ truy vấn chung tính bằng giây, phải là số nguyên dương và mặc định là 300. PAM Agent đồng bộ ngay khi khởi động, sau đó kiểm tra phiên bản tài khoản và thông tin xác thực theo chu kỳ này; chỉ lấy bí mật khi phiên bản hoặc tài khoản đang hoạt động thay đổi. Dịch vụ có `update_on_notification: false` cập nhật ở lần truy vấn kế tiếp; thông báo không trì hoãn chu kỳ này.",
+  "services_field_names": "Cấu hình dùng `update_config` → `reload_service` → `app_check`: cập nhật tệp, reload/restart dịch vụ (hoặc chạy script cố định), rồi kiểm tra ứng dụng đang chạy. Cần PAM Agent đã cập nhật. Ba bước này trong `services` chỉ chấp nhận tên mới; tên cũ bị từ chối.",
+  "agent_sample_title": "Ví dụ cấu hình",
+  "configuration_blocks_help": "Ví dụ đầy đủ cho Linux/systemd gồm danh tính ứng dụng, chu kỳ truy vấn, tệp tiêu chuẩn, API cục bộ và dịch vụ nghiệp vụ. Thay danh tính, ID tài khoản, người dùng hệ thống, đường dẫn, tên dịch vụ và tập lệnh kiểm tra bằng giá trị thực; triển khai tập lệnh trước. Nếu chỉ cần tệp hoặc API cục bộ, đặt `services` thành `[]`. Các phần sau giải thích từng khối trong cùng một tệp cấu hình.",
+  "store_purpose": "`store` lưu thông tin xác thực vào tệp JSON hoặc biến môi trường cho ứng dụng đọc tệp. Khối này chọn tài khoản, thư mục, định dạng và chủ sở hữu. Việc sửa cấu hình nghiệp vụ hoặc tải lại dịch vụ được khai báo trong `services`.",
+  "socket_purpose": "`socket` cấu hình Unix Socket cục bộ cho kiểm tra trạng thái, liệt kê tài khoản, lấy thông tin xác thực, báo cáo sử dụng và xác nhận kết quả nghiệp vụ. Có thể dùng mà không bật `store`. Quyền lấy bí mật theo ủy quyền ứng dụng trong Core; `store.accounts` chỉ chọn tài khoản xuất tệp, không giới hạn phạm vi API.",
+  "socket_model": "`path` mặc định là `/run/jms-pam-agent/agent.sock`. `owner` quản lý quyền truy cập Socket và chủ sở hữu mặc định của tệp nghiệp vụ; nếu bỏ qua, dùng `store.owner` rồi người dùng PAM Agent. Bỏ cả khối `socket` vẫn giữ giao diện mặc định. `init-local` dùng `<directory>/run/agent.sock` và người dùng hiện tại.\n\nKhi chạy không có root, có thể bỏ `store.owner` và `socket.owner` để dùng người dùng hiện tại; `init-local` tự đặt cả hai. Khi chạy bằng root, chỉ định người dùng ứng dụng nếu cần đọc tệp hoặc truy cập Socket. `owner` không thay đổi người dùng chạy tiến trình PAM Agent.",
+  "agent_instance_id": "`instance_id` là tùy chọn. Nếu bỏ qua hoặc để trống, Agent tạo `<hostname>-<4 ký tự thập lục phân ngẫu nhiên>`, ví dụ `orders-pod-a1b2`. Giá trị chỉ định hoặc `--instance-id` được ưu tiên. Cài đặt và `init-local` lưu ID vào cấu hình đầu ra. Chạy trực tiếp lưu ID trong trạng thái riêng và dùng lại sau khi khởi động lại mà không sửa cấu hình đầu vào. Các bản sao K8s có thể dùng chung cấu hình, nhưng mỗi bản sao cần thư mục trạng thái riêng có quyền ghi. Bản sao mới không có trạng thái sẽ tạo ID mới.",
+  "update_config_methods": "Mỗi đối tượng `services` là một dịch vụ nghiệp vụ. Chọn một cách `update_config`: `file + fields_map` sửa trường hiện có, `files + template_file` tạo tệp đầy đủ, hoặc `script` chạy cập nhật tùy chỉnh. Thay khối của dịch vụ bằng một đoạn bên dưới.",
+  "update_config_template": "Mẫu dùng để tạo tệp đầy đủ như JSON lồng nhau hoặc INI. Đặt `files[].format: template` và đường dẫn tuyệt đối cho `template_file`. Sau khi dựng mẫu, thay tệp nguyên tử với quyền 0600; `owner` mặc định dùng `socket.owner`. Hàm `json` xử lý dấu ngoặc kép và ký tự thoát JSON.",
+  "update_config_payload_keys": "Khóa của `.Credentials` trong mẫu và `credentials` trong script là `services.accounts[].id` đã khai báo, không phải alias. Thay `<primary-account-id>`. Khi chuyển A/B, khóa vẫn là ID A; `AccountID` (`account_id` trong script) chỉ tài khoản đang hoạt động.",
+  "update_config_script": "Khai báo một tệp bằng `target` hoặc nhiều tệp bằng `targets` để sao lưu trước khi sửa. Triển khai `script.path` dưới dạng tệp thực thi cục bộ. `args` chứa tham số cố định; thông tin xác thực đến bằng JSON qua stdin. `timeout_seconds` từ 1–300 giây, mặc định 120. Script chạy bằng người dùng PAM Agent. Mã 0 là thành công; mã khác hoặc hết hạn sẽ thất bại và thử lại, nên thao tác phải có thể lặp lại.",
+  "update_config_script_payload": "Ví dụ dữ liệu đầu vào chuẩn (trích đoạn):",
+  "update_config_script_example": "Ví dụ Python 3 cho Linux/macOS cập nhật database trong JSON hiện có, giữ cấu hình khác và chủ sở hữu, rồi thay nguyên tử với quyền 0600. Chuẩn bị thư mục và JSON ban đầu, triển khai script và cấp quyền thực thi. Script tự quản lý định dạng, quyền và chủ sở hữu.",
+  "update_config_apply": "Thành công của mẫu hoặc script chỉ hoàn tất cập nhật tệp. Khi cần, khai báo `reload_service` và `app_check` trong cùng dịch vụ. Kiểm tra cấu hình trước khi khởi động lại PAM Agent:",
+  "overview_title": "Application integration overview",
+  "overview_relationships_title": "Authorization, notifications and rotation",
+  "overview_relationships": "1. **Account authorization** controls which accounts the application may fetch on demand. Authorize the application before installing a client.\n2. **Account credential change notifications** is an application-level switch covering all authorized accounts. Use it when applications should react to password changes; no subscription policy is required.\n3. **A/B rotation** is a separately bound policy for switching between two accounts before changing the original password. Both accounts must be authorized. Open the policy’s operation guide for its cycle, waiting conditions, cancellation and recovery.",
+  "overview_choices_title": "Choose an integration",
+  "overview_choices": "Choose by who applies PAM-managed usernames and passwords to the service. Socket API is an application integration through PAM Agent: the application calls a local API while the Agent handles communication with PAM.\n\n| Method | Integration characteristics | Responsibilities |\n| --- | --- | --- |\n| PAM Agent | Integrate through configuration, templates or adaptation scripts; suitable for existing services. | The Agent retrieves and refreshes the accounts required by the service. Configure field mappings, templates or adaptation scripts to update service configuration, reload or restart the service, and verify that the credentials are in use. |\n| SDK | Use the SDK for the application language and call it directly from business code. | The application embeds a language-specific SDK and connects directly to PAM. The SDK handles PAM communication and event processing; the application implements connection validation, credential changes and release of old connections in business callbacks. |\n| Socket API | Cross-language integration without embedding a JumpServer SDK; the Agent can be upgraded independently of the application. | The application uses HTTP / WebSocket over the local Agent's Unix Socket to retrieve credentials, receive notifications and report results. The Agent handles PAM authentication, credential refresh and reporting retries; the application validates and switches its own connections. |\n\nAgent automation follows the configured service adaptation and checks. For every method, successful credential retrieval or delivery alone does not prove that the service has switched successfully.",
+  "overview_flow_title": "Setup and acceptance",
+  "overview_flow": "1. Create an application, authorize accounts and download its private identity configuration.\n2. Choose Agent service adaptation, an embedded SDK or the Agent's Socket API according to who will apply credentials. Install the matching components, fetch an account and verify a real connection.\n3. For automatic updates, enable application notifications and configure Agent business actions or implement application connection changes. For A/B switching, also bind a rotation policy and enable following its current account.\n4. Verify one account update or A/B switch: the application uses the new credential, old connections are released and the business result is successful. Reception, fetching and file delivery alone are insufficient.",
+  "overview_reading_title": "Where to find the details",
+  "overview_reading": "Agent integration covers deployment and service adaptation: credential files, configuration updates, reload/restart actions and validation. SDK integration covers language-specific installation and business callbacks. Socket API access covers local API calls, credential retrieval, notifications, business results and A/B switching. Events and commands is the shared reference for event payloads, snapshots, receipts and administrator commands. The operation guide inside each rotation policy explains its own cycle, blockers and recovery.",
+  "protocol_title": "Events and commands",
+  "protocol_intro": "This reference applies to all SDK languages and PAM Agent. Prefer managed SDK callbacks or configured Agent services for normal integration; use the raw protocol only when implementing an event consumer yourself.",
+  "protocol_events_title": "Event responsibilities",
+  "protocol_events": "| Event | Responsibility |\n| --- | --- |\n| credential.secret.updated / credential.switch.published / credential.refresh.requested and snapshot items | Fetch the named account, verify its version, apply it and report the business result. Managed SDK callbacks handle the protocol. |\n| app.scope.updated | Reconcile scope and remove invalid state. Removing a rotation binding does not revoke account authorization. |\n| `rotation.*` (such as `rotation.started` and `rotation.completed`), `credential.change.*` (such as `credential.change.started` and `credential.change.completed`) | Update progress, logs or alerts. Do not repeat credential application or confirm business success for these notifications. |\n| credential.switch.requested and app.restart.requested | Administrator commands for selected instances: claim, execute and report the command result. |",
+  "protocol_fields_title": "Payload fields",
+  "protocol_fields": "| Field | Meaning |\n| --- | --- |\n| event_id | Event identity for receipts and application results. snapshot itself has no receipt; credential items can have their own event_id. |\n| event / occurred_at | Event type and publication time. |\n| account_id / account_revision | Concrete target account and password version. A fresh account revision must match before application. |\n| credential_key / revision | Policy publication metadata for A/B rotation. Ordinary account notifications use account revisions. Do not mix the two version domains. |\n| credential_mode | alternating_rotation for an A/B policy; subscription for application-level account notifications, without a subscription policy. Application-wide events may use null. |\n| account_switch.account_ids | Accounts associated with an A/B switch. |\n| operation_id | Correlates events belonging to one change operation or rotation cycle. |\n| command_id / expires_at | Administrator command identity and execution deadline. Commands have a separate result API. |",
+  "protocol_snapshot_title": "Snapshots and authorization",
+  "protocol_results_title": "Receipts and business results",
+  "protocol_commands_title": "Command execution and results",
+  "protocol_commands": "Administrators select target instances and an expiry time. Use credential.switch.requested to apply the published rotation target, and app.restart.requested for application operations.\n\n1. Poll GET /api/v1/accounts/credential-client/commands/ or receive commands through WebSocket.\n2. Claim through POST /api/v1/accounts/credential-client/command-result/ with status: running. Execute only when accepted is true.\n3. Report success after actual switching or a successful restart health check; report failed with a safe error code on failure.\n\nManaged SDK callbacks claim and report automatically. received means receipt only. Automatic rotation progress events update progress without repeating command execution.",
+  "protocol_connection_title": "Connection liveness",
+  "protocol_snapshot": "Core gửi snapshot khi kết nối, kết nối lại và thay đổi phạm vi. credentials gồm tất cả tài khoản được cấp quyền khi bật thông báo, cùng các chính sách A/B đã liên kết, đang hoạt động và còn quyền. Xử lý từng mục như credential.secret.updated / credential.switch.published / credential.refresh.requested với event_id, account_id và account_revision. authorized_account_ids chỉ phạm vi cấp quyền; get_accounts trả siêu dữ liệu. Bỏ liên kết chính sách không thu hồi quyền tài khoản.",
+  "protocol_catalog_title": "Complete event catalog",
+  "protocol_catalog_intro": "Current application events, rotation operation commands and connection control messages. Rotation details display progress; each event has one execution responsibility.",
+  "protocol_event_name": "Event code",
+  "protocol_event_meaning": "Meaning",
+  "protocol_catalog_accounts_title": "Credential and scope events",
+  "protocol_catalog_accounts_help": "credential.secret.updated / credential.switch.published / credential.refresh.requested applies credentials. app.scope.updated and snapshot reconcile scope: detach a missing rotation policy while preserving use of authorized accounts. Only actual account authorization removal disables local access, clears retained credentials and asks the application to release connections.",
+  "protocol_event_credential_secret_updated": "The account secret version changed. Fetch and apply the named account; this does not change the selected account.",
+  "protocol_event_credential_switch_published": "A target account and policy revision were published for switching, including return to the source account. Fetch and apply the named target; publication is not application success.",
+  "protocol_event_credential_refresh_requested": "Fetch and apply the currently published credentials for an authorization grant, manual refresh or snapshot reconciliation. This does not mean the password changed or a rotation started.",
+  "protocol_event_app_scope_updated": "Account authorization, notification settings or rotation bindings changed. Use authorized_account_ids to determine account access, then snapshot to reconcile notifications and rotation following. Removing a binding must not close an otherwise authorized account connection.",
+  "protocol_catalog_changes_title": "General password-change events",
+  "protocol_catalog_changes_help": "General task lifecycle notifications for progress and alerts. Do not fetch again or report application success for these notifications; apply credentials on credential.secret.updated / credential.switch.published / credential.refresh.requested or snapshot.",
+  "protocol_event_credential_change_started": "A password-change task is queued or running; the remote password may not have changed yet.",
+  "protocol_event_credential_change_completed": "The password-change task succeeded; this is not proof that applications applied the credentials.",
+  "protocol_event_credential_change_failed": "The password change failed or could not be verified; inspect the task and remote account.",
+  "protocol_catalog_rotation_title": "Rotation progress events",
+  "protocol_catalog_rotation_help": "These notifications explain cycle progress and outcomes. Application switching follows credential.secret.updated / credential.switch.published / credential.refresh.requested or snapshot, not a second action on each progress event.",
+  "protocol_event_rotation_verify_started": "Backup-account login verification started.",
+  "protocol_event_rotation_verify_failed": "Backup verification failed; no switch is published.",
+  "protocol_event_rotation_verify_cancelled": "Backup verification was cancelled.",
+  "protocol_event_rotation_started": "The rotation cycle has published the target account and started switching.",
+  "protocol_event_rotation_waiting_for_app": "Waiting for required application instances to apply and confirm the target.",
+  "protocol_event_rotation_source_waiting": "Chỉ bắt đầu theo dõi tài khoản nguồn sau khi mọi phiên bản xác nhận hoặc bỏ qua kiểm tra ứng dụng và quản trị viên đã duyệt các lỗi.",
+  "protocol_event_rotation_source_ready": "The original account no-fetch window and required client conditions allow password change.",
+  "protocol_event_rotation_completed": "The original account password change was verified and the rotation completed.",
+  "protocol_event_rotation_failed": "Rotation entered a password-change failure or recovery-required state.",
+  "protocol_event_rotation_force_stopped": "An administrator ended the cycle without waiting for remaining recovery confirmations.",
+  "protocol_event_credential_switch_requested": "Apply the already published account and version on selected instances; this does not start a rotation.",
+  "protocol_event_app_restart_requested": "Execute the supported application restart action and verify health.",
+  "protocol_catalog_connection_title": "Connection and receipt messages",
+  "protocol_catalog_connection_help": "SDK and Agent manage liveness and receipts. snapshot and pong need no received receipt; snapshot credential items are applied separately.",
+  "protocol_event_snapshot": "Core sends the current notification scope and authorized account IDs on connection, reconnection or scope changes.",
+  "protocol_event_ping": "The client sends an application-level keepalive to Core.",
+  "protocol_event_pong": "Core replies to an application-level ping.",
+  "protocol_event_received": "The client acknowledges reading an event; it does not report business success.",
+  "protocol_event_rotation_verify_skipped": "Backup-account login verification skipped by credential policy.",
+  "socket_title": "Tích hợp Socket API",
+  "socket_intro": "Ứng dụng kết nối PAM Agent cục bộ mà không cần SDK JumpServer hoặc lưu AK/SK trong tiến trình nghiệp vụ. Kết nối dùng Unix Domain Socket, không phải TCP. Tài liệu giao thức đầy đủ bằng tiếng Anh ở bên dưới.",
+  "socket_transport": "The transport is a Unix Domain Socket (AF_UNIX), not TCP. Connect to its filesystem path; no IP address or port is opened. HTTP/JSON requests and the WebSocket event channel share this socket. The localhost URL supplies the HTTP Host only. Agent-to-Core traffic still uses HTTPS/WSS.",
+  "socket_config": "Add a socket service to the Agent configuration. Use the same account declarations and allow_account_switch rules as file delivery. The declared A ID remains the map key while account_id identifies the active A/B account. Socket services cannot also configure update_config, reload_service, credential_check or app_check. restart_supported is an explicit opt-in for business restart commands.",
+  "socket_workflow": "Connect, read the initial snapshot, retrieve the delivery credentials, verify new real connections, replace business connections and release old sessions, then submit success. Receiving a notification or fetching a password never proves that the business has switched. A failed callback submits failed and is retried after the Agent backoff.",
+  "socket_snapshots": "Every connection starts with the latest snapshot; this is current-state reconciliation, not historical replay. delivery contains metadata only, including delivery_id, declared-account keys and exact account/policy revisions. Revocations are delivered even during a Core outage; revoked_account_ids requires closing old sessions. With no complete credentials, a delivery may be absent while refresh is pending. Each independently applied business instance needs its own service_id. Only one WebSocket connection per service is accepted.",
+  "socket_results": "Return the exact delivery_id with success or failed. The Agent persists accepted results before reporting to Core and waits for every relevant service before confirming a credential event. accepted means locally saved, not that Core has already accepted it. Duplicate successful results are idempotent; a superseded version returns HTTP 409. After failed, retry_ready becomes true after 1–30 seconds. If a result response is lost, retry the result rather than repeating successful business work. Callbacks must be idempotent: a crash between a business effect and its local ACK cannot guarantee exactly-once execution.",
+  "socket_commands": "Commands are claimed by the Agent before delegation. Restart commands appear in commands only for services with restart_supported=true. Report command.result after restart and readiness validation; success or failure is persisted and Core reporting is retried without executing the command again. A/B switch commands reuse credential delivery and its business result. Expired commands cannot be acknowledged.",
+  "socket_status": "Business status is separate from credential confirmation. Use starting, running, degraded, stopping, stopped or error and a short non-secret error_code. Account usage is updated only after business success, and the Agent aggregates all service reports. GET /v1/usage returns the aggregate. The existing POST /v1/usage replaces the instance-wide explicit account declaration; it does not acknowledge events.",
+  "socket_boundary": "Unix socket ownership is the access boundary. service_id identifies a business consumer, not a separate security identity: processes able to open the same socket share the application authorization. Keep unrelated trust domains on separate Agent instances/sockets. Events omit passwords; retrieve credentials explicitly and never log them. Polling the service snapshot and posting results is supported when a language has no Unix-socket WebSocket client.",
+  "socket_example": "The Python example uses websockets, not a JumpServer SDK. By default it only observes metadata and never acknowledges business success. Implement the Business callbacks and call run(socket_path, service_id, business) for real processing. On a new business process, initialize connections from the current delivery even when it was applied by the previous process. Persist business-side delivery IDs when crash-safe de-duplication is required.",
+  "agent_account_result": "Truy vấn CLI/Socket và đọc thông tin xác thực của dịch vụ trả về `account`, `source`, `last_pull_at`. `account.version` là phiên bản thông tin xác thực thực tế của tài khoản; kết quả thông thường bỏ phiên bản chính sách, `account_revision` và `event_id`. `source` là `api` khi lấy trực tiếp từ Core, hoặc `local` khi dùng bộ nhớ đệm. `last_pull_at` là thời điểm RFC 3339 lấy thành công tài khoản đó từ Core gần nhất, kể cả khi phiên bản không đổi. Thời điểm được lưu cùng bộ nhớ đệm qua lần khởi động lại. Đồng bộ siêu dữ liệu, đọc bộ nhớ đệm và lỗi không cập nhật thời điểm. Bộ nhớ đệm cũ không rõ thời điểm trả null. Truy vấn theo nhu cầu không tự bật lưu thông tin xác thực ngoại tuyến.\n\n`event_id` vẫn nằm trong siêu dữ liệu thông báo và lớp ngoài thông báo cho script để báo cáo kết quả. Snapshot dùng lại sự kiện mới nhất khớp tài khoản, phiên bản, chính sách và máy khách, hoặc tạo sự kiện phát lại. Script đọc `credentials[selector].account`. Mẫu Go, ánh xạ trường và biến EnvironmentFile giữ tên cũ. Trình đọc JSON hiện có cần chuyển sang cấu trúc account lồng nhau.",
+  "agent_file_result": "Tệp JSON thông tin xác thực chỉ chứa `account`, không có `source` hoặc `last_pull_at`. Thời điểm lấy được xuất theo ID tài khoản thực tế vào `last_pull_at.json` cùng cấp thư mục `store.root`, đồng thời được giữ trong trạng thái riêng tư. Truy vấn trực tiếp thành công cập nhật tệp chẩn đoán ngay cả khi phiên bản không đổi, không ghi lại tệp thông tin xác thực. Kiểm tra phiên bản, đọc bộ nhớ đệm và lỗi không đổi thời điểm. Tài khoản bị thu hồi được xóa khỏi tệp chẩn đoán.",
+  "protocol_catalog_rotation_actions_title": "Manual account rotation operations",
+  "protocol_catalog_rotation_actions_help": "credential.switch.requested asks selected instances to apply the account and revision already published by the rotation policy. Administrators can manually apply or retry the switch; the command does not start a new rotation.",
+  "protocol_catalog_operations_title": "Application operation commands",
+  "protocol_catalog_operations_help": "app.restart.requested restarts the application and verifies its health. Manual account switching belongs to the account rotation operations above.",
+  "curl_intro": "Use signed HTTP requests to fetch the current credentials for an application-authorized account.",
+  "curl_config": "Set the server, application identity, organization, instance ID and account ID.",
+  "curl_response": "The response contains the account, asset and credential revision. Secrets are returned only by the signed credential-fetch API.",
+  "curl_errors": "Check identity, authorization, signature and instance ID.",
+  "protocol_failure_review": "Quản trị viên dùng phiên người dùng có quyền accounts.change_applicationcredential. Gửi failure_id hiện tại và lý do; lỗi hoặc phiên bản chính sách lỗi thời sẽ bị từ chối. Việc duyệt được ghi nhật ký và giữ nguyên kết quả khách hàng.",
+  "audit_catalog_title": "Đối chiếu hoạt động và sự kiện giao thức",
+  "audit_catalog_intro": "Nhật ký hoạt động ghi thao tác kiểm toán; nhật ký sự kiện hiển thị thông báo và lệnh cùng trạng thái giao và xử lý. Thao tác kiểm toán và thông báo là hai danh mục khác nhau. Bảng chỉ nêu liên hệ có thể có, không xác nhận đã giao; xem sự kiện và kết quả thực trong chi tiết. Biên nhận, lấy, áp dụng, bỏ qua và duyệt được ghi riêng. credential_fetched nằm trong nhật ký lấy thông tin.",
+  "audit_type_label": "Loại hoạt động",
+  "audit_code_label": "Mã hoạt động",
+  "audit_protocol_label": "Thông báo / thông điệp liên quan",
+  "audit_no_protocol": "Không có sự kiện giao thức cố định",
+  "audit_events": {
+    "command_requested": {
+      "name": "Gửi lệnh ứng dụng",
+      "meaning": "Yêu cầu phiên bản được chọn áp dụng thông tin đã công bố hoặc khởi động lại; không bắt đầu vòng luân chuyển mới."
+    },
+    "command_result": {
+      "name": "Kết quả xử lý ứng dụng",
+      "meaning": "Máy khách báo tiến độ và kết quả áp dụng hoặc lệnh. Lỗi luân chuyển vẫn cần quản trị viên duyệt dù thử lại thành công."
+    },
+    "configuration_created": {
+      "name": "Tạo cấu hình tích hợp hoặc luân chuyển",
+      "meaning": "Tạo ứng dụng hoặc chính sách; thay đổi phạm vi có thể phát app.scope.updated."
+    },
+    "configuration_updated": {
+      "name": "Sửa cấu hình tích hợp hoặc luân chuyển",
+      "meaning": "Thay đổi thiết lập; thay đổi phạm vi có thể phát app.scope.updated."
+    },
+    "configuration_deleted": {
+      "name": "Xóa cấu hình tích hợp hoặc luân chuyển",
+      "meaning": "Xóa ứng dụng hoặc chính sách; không phải kết quả áp dụng thông tin đăng nhập."
+    },
+    "authorization_granted": {
+      "name": "Thêm quyền hoặc liên kết thông tin đăng nhập",
+      "meaning": "Thêm quyền hoặc liên kết luân chuyển và yêu cầu làm mới; liên kết không mở rộng quyền tài khoản."
+    },
+    "authorization_revoked": {
+      "name": "Gỡ quyền hoặc liên kết thông tin đăng nhập",
+      "meaning": "Gỡ quyền hoặc liên kết. Chỉ giải phóng kết nối nghiệp vụ khi thực sự mất quyền tài khoản."
+    },
+    "credential_fetched": {
+      "name": "Lấy thông tin đăng nhập",
+      "meaning": "Ghi trong nhật ký lấy riêng; lấy thành công không chứng minh nghiệp vụ đã sử dụng."
+    },
+    "credential_secret_updated": {
+      "name": "Cập nhật phiên bản mật khẩu tài khoản",
+      "meaning": "Phiên bản thay đổi và cần được lấy rồi áp dụng; không đổi tài khoản A/B đang chọn."
+    },
+    "credential_switch_published": {
+      "name": "Công bố chuyển tài khoản",
+      "meaning": "Công bố tài khoản đích hoặc quay về cùng phiên bản chính sách; không chứng minh ứng dụng đã chuyển."
+    },
+    "credential_refresh_requested": {
+      "name": "Yêu cầu áp dụng thông tin hiện tại",
+      "meaning": "Yêu cầu lấy và áp dụng phiên bản công bố; không có nghĩa mật khẩu đổi hoặc vòng luân chuyển mới bắt đầu."
+    },
+    "credential_republished": {
+      "name": "Công bố lại thông báo thông tin đăng nhập",
+      "meaning": "Làm mới thủ công hoặc đối soát snapshot yêu cầu áp dụng lại; phiên bản mật khẩu có thể không đổi."
+    },
+    "credential_confirmed": {
+      "name": "Xác nhận đã áp dụng thông tin mới",
+      "meaning": "Máy khách xác nhận áp dụng phiên bản hiện tại; tách biệt với biên nhận và việc lấy thông tin."
+    },
+    "credential_confirmation_skipped": {
+      "name": "Bỏ qua kiểm tra ứng dụng",
+      "meaning": "Các bước giao khác thành công và máy khách báo skip cho kiểm tra tùy chọn; không phải kiểm tra đạt."
+    },
+    "application_failure_reviewed": {
+      "name": "Quản trị viên duyệt tiếp tục",
+      "meaning": "Quản trị viên ghi lý do và gỡ chặn do lỗi; giữ nguyên bản ghi lỗi gốc."
+    },
+    "credential_stream_connected": {
+      "name": "Kết nối luồng sự kiện thông tin đăng nhập",
+      "meaning": "Máy khách kết nối và đối soát phạm vi qua snapshot; không chứng minh áp dụng thành công."
+    },
+    "credential_stream_disconnected": {
+      "name": "Ngắt luồng sự kiện thông tin đăng nhập",
+      "meaning": "Luồng thông báo bị ngắt; riêng việc này không chứng minh kết nối nghiệp vụ lỗi."
+    },
+    "rotation_step": {
+      "name": "Thay đổi giai đoạn luân chuyển",
+      "meaning": "Ghi kiểm tra, chờ ứng dụng, theo dõi tài khoản nguồn và kết quả; xem giai đoạn cụ thể trong chi tiết."
+    },
+    "rotation_started": {
+      "name": "Bắt đầu luân chuyển tài khoản",
+      "meaning": "Đã công bố tài khoản đích và bắt đầu chuyển ứng dụng; vòng luân chuyển chưa hoàn tất."
+    },
+    "rotation_cancelled": {
+      "name": "Hủy hoặc buộc kết thúc luân chuyển",
+      "meaning": "Hủy sẽ chờ xác nhận quay về tài khoản nguồn; buộc kết thúc sẽ bỏ các lần chờ phục hồi còn lại."
+    },
+    "secret_change_started": {
+      "name": "Bắt đầu đổi mật khẩu tài khoản",
+      "meaning": "Tác vụ đã xếp hàng hoặc bắt đầu; mật khẩu từ xa có thể chưa đổi."
+    },
+    "secret_change_completed": {
+      "name": "Hoàn tất đổi mật khẩu tài khoản",
+      "meaning": "Tác vụ thành công; không chứng minh ứng dụng đã áp dụng thông tin đăng nhập."
+    },
+    "secret_change_failed": {
+      "name": "Đổi mật khẩu tài khoản thất bại",
+      "meaning": "Tác vụ lỗi hoặc kết quả chưa rõ; kiểm tra tác vụ và tài khoản từ xa."
+    },
+    "client_registered": {
+      "name": "Đăng ký phiên bản máy khách",
+      "meaning": "Đăng ký phiên bản SDK hoặc Agent; không chứng minh áp dụng thông tin đăng nhập."
+    },
+    "client_enabled": {
+      "name": "Bật phiên bản máy khách",
+      "meaning": "Khôi phục truy cập trong quyền hiện có; không cấp quyền tài khoản mới."
+    },
+    "client_disabled": {
+      "name": "Tắt phiên bản máy khách",
+      "meaning": "Các lần truy cập tiếp theo bị từ chối; thao tác này không đổi mật khẩu tài khoản."
+    },
+    "notification": {
+      "name": "Giao thông báo ứng dụng",
+      "meaning": "Ghi giao Webhook và thử lại. Giao HTTP không chứng minh áp dụng thành công; xem mã sự kiện thực trong chi tiết."
+    },
+    "application_secret_reset": {
+      "name": "Đặt lại khóa truy cập ứng dụng",
+      "meaning": "Đổi khóa xác thực ứng dụng với JumpServer; tách biệt với mật khẩu tài khoản nghiệp vụ."
+    }
+  }
+}

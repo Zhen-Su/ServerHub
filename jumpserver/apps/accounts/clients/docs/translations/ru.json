@@ -1,0 +1,312 @@
+{
+  "agent_store_title": "Хранение учётных записей store",
+  "agent_socket_title": "Локальный API socket",
+  "agent_service_title": "Обновление приложения service",
+  "curl_note": "Нужны Bash, cURL, OpenSSL и base64. Измените ASSET и ACCOUNT и убедитесь, что подписанный запрос закодирован точно так же, как запрос, отправляемый cURL.",
+  "guide": "Руководство по использованию",
+  "requirements": "Требования",
+  "configure": "Настройка и запуск",
+  "targets": "По умолчанию запрашиваются ресурс ubuntu_docker и аккаунт root. Замените их разрешёнными именами в коде. Команды выполняются из корня репозитория. Вывод содержит секреты; не направляйте его в журналы приложения.",
+  "response": "Запрос и ответ",
+  "troubleshooting": "Устранение неполадок",
+  "credential_policies": "Подключение к политикам учётных данных",
+  "policy_access": "Подробности подписи и таблица протокола ниже предназначены для диагностики. Для политик учётных данных используйте методы SDK или Go pam-agent через JSON-файлы, EnvironmentFile или Unix Socket.",
+  "signature": "Вычисляйте подпись HMAC-SHA256 в указанном порядке заголовков. request-target включает кодированный путь и запрос, Digest содержит SHA-256 фактического тела, X-JMS-Request-ID — уникальный UUID, Date — время HTTP UTC. Укажите X-JMS-Client-Version, X-JMS-Protocol-Version: 1 и X-JMS-Config-Schema-Version: 0 для SDK. API и WebSocket используют AK/SK приложения и стабильный уникальный instance_id; обновляйте подпись для каждого запроса и переподключения.",
+  "confirmation": "Получите аккаунт по `account_id`. После проверки подключения и применения изменений передайте `success` или `failed` по `event_id`. Получение события или секрета не означает успешное применение. События и снимки содержат `event_id`, `account_id`, `account_revision`; проверяйте версию. Сначала захватывайте команды со статусом `running`; обработка должна быть идемпотентной.",
+  "receipts": "received означает только чтение события. Перед обработкой события с event_id отправьте received по тому же WebSocket; snapshot и pong квитанции не требуют. При каждом подключении и переподключении сверяйте снимок, обрабатывайте credential.secret.updated / credential.switch.published / credential.refresh.requested, отзыв разрешений и изменения конфигурации.",
+  "python_intro": "Python 3.9+ предоставляет SDK политик учётных данных. Go pam-agent доставляет данные через локальные файлы, фиксированные действия или локальный Socket без Python. Запуск на переднем плане поддерживается в Linux, macOS и Windows; встроенная установка systemd доступна только в Linux.",
+  "agent_title": "Интеграция JumpServer PAM Agent",
+  "agent_setup": "[Linux x86_64 (amd64)](/download/pam/pam-agent-linux-amd64) · [Linux ARM64](/download/pam/pam-agent-linux-arm64) · [SHA256SUMS](/download/pam/SHA256SUMS)\n\n```bash\n# Run in the directory containing the downloaded PAM Agent and SHA256SUMS.\ncase \"$(uname -m)\" in\n  x86_64) agent_arch=amd64 ;;\n  aarch64|arm64) agent_arch=arm64 ;;\n  *) echo \"Unsupported CPU architecture\"; exit 1 ;;\nesac\nsha256sum --ignore-missing --check SHA256SUMS && \\\nsudo install -m 0755 \"./pam-agent-linux-${agent_arch}\" /usr/local/bin/pam-agent\n```",
+  "local_api": "Локальный API и подтверждение",
+  "agent_confirm": "Получите аккаунт по `account_id`. После проверки подключения и применения изменений передайте `success` или `failed` по `event_id`. Получение события или секрета не означает успешное применение. События и снимки содержат `event_id`, `account_id`, `account_revision`; проверяйте версию. Сначала захватывайте команды со статусом `running`; обработка должна быть идемпотентной.",
+  "recovery": "PAM Agent синхронизирует при запуске, по значимым уведомлениям и периодически, по умолчанию каждые 300 секунд. Временные сбои сохраняют разрешённые значения. Явный отзыв или отключение блокирует локальное чтение и удаляет стандартные файлы, даже если обновление не удалось. Файлы приложения остаются под контролем администратора. Уведомления не откладывают плановую сверку. SIGINT/SIGTERM закрывает сервер и чтение событий.",
+  "sdk_title": "Подключение Python SDK",
+  "sdk_setup": "Установите исходный код клиента из той же версии Core; пакеты 1.0.2 не содержат управляемых обработчиков. Замените jumpserver.example.com адресом Core и сохраните каталог jms-pam-clients, включая локальный путь замены модуля Go.",
+  "sdk_config": "`jms_pam_config.py` — файл конфигурации приложения, он не входит в пакет `jms-pam` на PyPI. Загрузите его через мастер подключения и сохраните рядом со скриптом приложения либо создайте файл с содержимым ниже и замените значения данными приложения. Не сохраняйте `client_options` в репозитории или журналах. Используйте стабильный уникальный `instance_id` для каждой реплики.",
+  "sdk_run": "Для интерактивного теста запустите Python из каталога с `jms_pam_config.py` и выполните пример ниже. Скрипт можно сохранить как `app.py` в том же каталоге и запустить командой `python3 app.py`. При `ModuleNotFoundError: No module named 'jms_pam_config'` проверьте имя и расположение файла; переустановка пакета не создаёт этот файл.",
+  "events": "События и применение учётных данных",
+  "event_processing": "Реализуйте обработчик смены аккаунта и запустите управляемое прослушивание. SDK обрабатывает снимки, получение актуальных данных, проверку аккаунта и версии, повторы, получение права выполнения команды и результаты. Возвращайтесь только после проверки реального подключения, переключения пула и закрытия старых соединений. Python и Node.js используют подклассы, Go — OnAccountChanged, Java — AccountEventListener. Без реализации переключения пример завершается ошибкой.",
+  "apply_error": "Реализуйте и проверьте переключение учётных данных приложения",
+  "commands": "Команды приложения",
+  "account_listing_title": "Список разрешённых аккаунтов",
+  "account_listing": "Методы списка возвращают текущую область pull-доступа приложения: метаданные аккаунтов, активов и push-политик без чтения паролей и записи получения секретов. Включены аккаунты без политик. Полный список читает все страницы; метод страницы возвращает `count` и `accounts` (Go возвращает список и число отдельно). По умолчанию limit 200, offset 0; limit 1–500, search до 128 символов ищет по имени аккаунта, пользователю, имени актива или адресу. Дубликаты, неполные результаты и изменение числа вызывают ошибку; при изменении доступа повторите полный запрос. Для получения секрета используйте ID аккаунта. Примеры требуют исходный код SDK с новыми методами; опубликованная 1.0.2 ещё не содержит их в Python, Java или Node.js.",
+  "application_info_title": "Информация о приложении, экземпляре и политиках",
+  "application_info": "get_application возвращает ID, имя, организацию и число разрешённых аккаунтов и видимых политик подписавшего приложения. get_client_info возвращает регистрацию, тип и версии только текущей реплики. Список возвращает все видимые привязанные политики, включая отключённые; search ищет по имени или ключу. Для одной политики используйте ID либо собственный ключ политики, а не push-ключ аккаунта. Ротация требует доступа к обоим аккаунтам и активному аккаунту; число подписок учитывает только разрешённые аккаунты. Запросы не возвращают секреты, не получают и не подтверждают учётные данные. Первый доступ регистрирует реплику. Нужны обновлённые Core и исходный код SDK; в опубликованной 1.0.2 методов пока нет.",
+  "methods": "Основные методы",
+  "sdk_errors": "with или close закрывают HTTP-сеанс и поток событий, clone создаёт независимый сеанс. Ошибки HTTP, сети, аутентификации и разбора вызывают PAMError с code, status_code, detail и original_error. Повторяйте временные ошибки на границе приложения, явно обрабатывайте отказ доступа и не записывайте учётные данные.",
+  "sdk_receipts": "SDK автоматически пытается отправить квитанцию received перед передачей бизнес-события. Приложению не нужно отправлять её повторно. Квитанция означает только чтение события, а не применение учётных данных, и не заменяет подтверждение. Сверяйте начальный снимок и снимки при переподключении; snapshot и pong не требуют квитанций.\n\nРезультаты: success, failed или skip. Локальный service без app_check отправляет skip после успеха остальных шагов; это не подтверждение применения. failed блокирует следующий этап даже после успешной или пропущенной повторной попытки. Администратор должен разрешить продолжение с указанием причины; исходная ошибка сохраняется.",
+  "native_intro": "Реализуйте обработчик смены аккаунта и запустите управляемое прослушивание. SDK обрабатывает снимки, получение актуальных данных, проверку аккаунта и версии, повторы, получение права выполнения команды и результаты. Возвращайтесь только после проверки реального подключения, переключения пула и закрытия старых соединений. Python и Node.js используют подклассы, Go — OnAccountChanged, Java — AccountEventListener. Без реализации переключения пример завершается ошибкой.",
+  "native_setup": "Install the SDK below and use the identity configuration downloaded from the application access wizard. Protect AK/SK and assign each replica a stable, unique instance ID.",
+  "native_events": "Реализуйте обработчик смены аккаунта и запустите управляемое прослушивание. SDK обрабатывает снимки, получение актуальных данных, проверку аккаунта и версии, повторы, получение права выполнения команды и результаты. Возвращайтесь только после проверки реального подключения, переключения пула и закрытия старых соединений. Python и Node.js используют подклассы, Go — OnAccountChanged, Java — AccountEventListener. Без реализации переключения пример завершается ошибкой.",
+  "native_commands": "Получите аккаунт по `account_id`. После проверки подключения и применения изменений передайте `success` или `failed` по `event_id`. Получение события или секрета не означает успешное применение. События и снимки содержат `event_id`, `account_id`, `account_revision`; проверяйте версию. Сначала захватывайте команды со статусом `running`; обработка должна быть идемпотентной.",
+  "native_errors": "Ошибки HTTP, сети, аутентификации и декодирования представлены типом ошибки SDK с кодом и HTTP-статусом. Закрывайте потоки и клиенты после использования; жизненные циклы копий независимы. Повторяйте временные сбои на уровне приложения и не записывайте секреты или заголовки авторизации.",
+  "native_agent": "Запустите отдельный PAM Agent на хосте приложения; Python не требуется. Далее: установка, доставка, бизнес-действия и проверка.\n\nДля запросов и правил используйте `account_id`. Задайте фиксированный путь в правиле, например `/etc/sample-app/database.json` или `/etc/sample-app/database.env`. Правило A/B объявляет один ID с `allow_account_switch: true`, сохраняет путь, а текущий аккаунт записывается в поле `account_id` содержимого.",
+  "native_install": "Установите исходный код клиента из той же версии Core; пакеты 1.0.2 не содержат управляемых обработчиков. Замените jumpserver.example.com адресом Core и сохраните каталог jms-pam-clients, включая локальный путь замены модуля Go.",
+  "managed_title": "Обработчики событий",
+  "managed_intro": "Реализуйте обработчик смены аккаунта и запустите управляемое прослушивание. SDK обрабатывает снимки, получение актуальных данных, проверку аккаунта и версии, повторы, получение права выполнения команды и результаты. Возвращайтесь только после проверки реального подключения, переключения пула и закрытия старых соединений. Python и Node.js используют подклассы, Go — OnAccountChanged, Java — AccountEventListener. Без реализации переключения пример завершается ошибкой.",
+  "managed_behavior": "Обработчики выполняются последовательно через ограниченную очередь; обычные обновления повторяются с задержкой 1–30 секунд. Успех сообщается только после завершения обработчика. При сбое отправки результата завершённое действие в том же слушателе не повторяется. Команды требуют подтверждённого права выполнения; неудачные действия команд автоматически не повторяются. Применённые аккаунты сообщаются автоматически, при A/B-переключении текущий аккаунт заменяется. Реализуйте закрытие отозванных соединений. Отчёт об использовании, получение пароля и доставка файла сами не подтверждают успех приложения. Старые API сохраняют явное подтверждение. Обеспечьте идемпотентность после перезапуска.",
+  "event_liveness": "При простое ping отправляется каждые 10 секунд. Около 30 секунд без сообщений вызывают переподключение с задержкой 1–30 секунд и новой подписью. snapshot восстанавливает текущее состояние без воспроизведения истории.",
+  "managed_lifecycle_python": "watch_events ждёт остановки; start_events не гарантирует начальную синхронизацию. Дождитесь готовности приложения. Один слушатель на клиент. stop_events и close ждут обработчик; он может остановить свой клиент. clone заново создаёт состояние подкласса.",
+  "managed_lifecycle_go": "WatchEvents ждёт в вызывающей goroutine; StartEvents не гарантирует синхронизацию. Один слушатель на клиент. Stop и Close отменяют работу; вызывайте Wait вне обработчика. Учитывайте отмену context.",
+  "managed_lifecycle_java": "watchEvents ждёт в вызывающем потоке; startEvents не гарантирует синхронизацию. Один слушатель на клиент. close ждёт обработчик, который может закрыть свой клиент. awaitTermination вызывается извне.",
+  "managed_lifecycle_node": "watchEvents не блокирует цикл событий; startEvents не гарантирует синхронизацию. Один слушатель на клиент. async-методы ожидаются последовательно и получают AbortSignal. close отменяет работу; ожидайте stop() или done извне. Не ждите собственного done. clone возвращает Client.",
+  "latest_credentials_title": "Последние учётные данные и недоступность сервера",
+  "latest_credentials_behavior": "SDK сначала обращается к API и обновляет сохранённое значение без отката версии. Только тайм-аут, сетевая ошибка или HTTP 5xx допускают прежнее значение того же селектора с отметкой локального источника и без временного срока. Клоны и перезапуски SDK начинают с пустого кэша. HTTP 401/403/404 или credential_not_found (400) удаляют значения; 426 и неверные успешные ответы завершаются ошибкой без кэша. Отсутствие необязательного API метаданных кэш не очищает. PAM Agent сохраняет записи, объявленные в store/services; необъявленный разовый запрос автоматически не сохраняется. Явный отзыв применяется до HTTP-обновления даже офлайн. Push-снимки не определяют все права хранения; успешная сверка проверяет текущие права приложения.",
+  "live_refresh": "При управляемой подписке snapshot и credential.secret.updated / credential.switch.published / credential.refresh.requested автоматически получают данные, заменяют локальное значение и вызывают обработчик. Ошибка обновления сохраняет прежнее значение и запускает повтор. PAM Agent также получает данные по уведомлениям и сохраняет их при сбоях сервера. Для обновления и ручного переключения используйте вызовы с обязательным запросом API ниже. Сохранённое значение не считается новой полученной версией и не подтверждает ротацию автоматически.",
+  "agent_config_format": "`update_config.format` по умолчанию равен `auto`, в том числе при отсутствии поля. Расширения `.txt`, `.env`, `.properties` используют `env` (`KEY=value`), а `.yml`, `.yaml` — `yaml` (`KEY: value` верхнего уровня, новые значения записываются как строки в кавычках). Для других расширений задайте `env` или `yaml`. Каждое поле должно уже существовать ровно один раз; остальные настройки сохраняются. Для секций INI и вложенного YAML используйте `files` + `template_file` для генерации всего файла либо `script`. После обновления файла переменных приложение должно перечитать его или перезапуститься.",
+  "event_results": "Получите аккаунт по `account_id`. После проверки подключения и применения изменений передайте `success` или `failed` по `event_id`. Получение события или секрета не означает успешное применение. События и снимки содержат `event_id`, `account_id`, `account_revision`; проверяйте версию. Сначала захватывайте команды со статусом `running`; обработка должна быть идемпотентной.",
+  "status_reporting_title": "Отчёт о состоянии приложения",
+  "status_reporting": "Передавайте полный снимок состояния и ID используемых аккаунтов. Состояния: `starting`, `running`, `degraded`, `stopping`, `stopped`, `error`. Пустой список очищает прежние сведения. Вызывайте при изменении состояния или из heartbeat приложения. Python, Java и Node.js возвращают false при ошибках сети/API; Go предоставляет `TryReportStatus`. Строгие варианты возвращают подробности ошибок. Неверные аргументы отклоняются. Используется настроенный HTTP timeout. Отчёт не получает секреты, не подтверждает ротацию и не очищает кеш. Не передавайте секреты и тексты исключений в `error_code`. ClientInfo возвращает последний отчёт и его время.",
+  "onboarding_title": "Условия и порядок подключения",
+  "agent_install_title": "Установка и запуск",
+  "agent_delivery_title": "Способы доставки",
+  "agent_rules_title": "Обновление конфигурации и ротация A/B",
+  "agent_format_title": "Формат конфигурации",
+  "account_lookup_title": "Запрос аккаунтов и учётных данных",
+  "confirmation_title": "Подтверждение применения",
+  "validation_title": "Проверка интеграции",
+  "first_account_title": "Первое получение учётных данных",
+  "sdk_install_title": "Установка SDK и настройка идентификации",
+  "lifecycle_title": "Жизненный цикл и завершение",
+  "onboarding": "1. Create an application and authorize the accounts it may retrieve.\n2. Enable Account credential change notifications in the application when immediate updates are needed. This covers all authorized accounts. A/B switching uses a separate rotation policy.\n3. Download the application access materials and protect its AK/SK. Give each replica a stable, unique instance ID.",
+  "agent_overview": "Запустите отдельный PAM Agent на хосте приложения; Python не требуется. Далее: установка, доставка, бизнес-действия и проверка.",
+  "agent_bootstrap": "Выполняйте команды из каталога скачанного файла `pam-agent.json`. Команды службы Linux требуют root и systemd. Для запуска на переднем плане используйте исполняемый файл для своей ОС и архитектуры.",
+  "agent_queries": "Выполняйте CLI и Socket-запросы от пользователя приложения. `get_accounts` возвращает метаданные, `get_secret` получает секреты, включая pull-only. Пароль выводится в stdout: используйте приватный терминал. Для локального режима замените путь Socket.",
+  "agent_validation": "1. Verify the instance is online and its authorized account scope is correct.\n2. Enable application notifications, change an authorized account credential and check its version in the delivered file or Socket. Inspect per-instance receipts and results in the application event history.\n3. For A/B switching, verify that the running application uses the new account and releases old connections before confirming success. Receipt, fetch and delivery do not prove business success.",
+  "sdk_workflow": "Для pull достаточно первого запроса. Для push и A/B реализуйте бизнес-обработчики и слушатель. SDK ведёт протокол и результаты, приложение переключает реальные соединения. Примеры для текущих исходников: нужны совместимые сборки Core и SDK. Опубликованные пакеты 1.0.2 содержат не все новые API.",
+  "sdk_validation": "1. Получите разрешённый аккаунт и проверьте реальное соединение.\n2. Проверьте начальную синхронизацию и обновление; успех — после завершения обработчика.\n3. Отдельно проверьте статус/использование и результат события. Получение и отчёт не подтверждают применение.",
+  "agent_confirmation": "Подтверждайте после проверки и переключения реального соединения. Используйте `app_check` с `confirm_on_success: true` или явное подтверждение. Не вызывайте API подтверждения из синхронной проверки. Результат сохраняется: `confirmed` принят Core, `pending` повторяется.\n\nРезультаты: success, failed или skip. Локальный service без app_check отправляет skip после успеха остальных шагов; это не подтверждение применения. failed блокирует следующий этап даже после успешной или пропущенной повторной попытки. Администратор должен разрешить продолжение с указанием причины; исходная ошибка сохраняется.",
+  "foreground_title": "Запуск на переднем плане",
+  "source_install_title": "Альтернатива: локальные исходники",
+  "source_install": "Если Core не предоставляет API загрузки исходников или установка автономная, подготовьте совместимые исходники в `/path/to/pam-clients` и выполните команды из каталога приложения. Замените путь.",
+  "credential_check_step": "Необязательно: проверьте новый вход до изменения файлов.",
+  "update_config_step": "Обновите файл через поля, шаблон или скрипт.",
+  "reload_service_step": "Выполните reload/restart фиксированной службы или фиксированный скрипт.",
+  "app_check_step": "Проверьте реальное соединение работающего приложения и подтвердите.",
+  "foreground_binary": "Назовите файл `pam-agent` (`pam-agent.exe` в Windows); в Linux/macOS выполните `chmod 0755 ./pam-agent`.",
+  "agent_environment_file": "EnvironmentFile сохраняет имя, пароль и метаданные открытым текстом `KEY=value` в приватный `.env` (0600). Задайте `EnvironmentFile=` в systemd-службе приложения: значения загружаются в окружение процесса при запуске. Глобальное окружение хоста не меняется. После обновления перезапустите службу; reload не заменяет окружение работающего главного процесса.",
+  "agent_default_output_title": "store",
+  "store_model": "`store` and `services` are independent. `store.accounts` is a string array: `[\"all\"]` stores every authorized account, or list specific account IDs. Application notifications cover all authorized accounts when enabled. Local declarations control storage and business actions. On-demand access and scheduled synchronization also work with notifications disabled. Omit `store` for services-only use; an empty array stores nothing. Never combine `all` with IDs.",
+  "store_layout": "Для каждой записи, включая A и B, создаётся отдельный файл по account_id. Файл содержит открытые учётные данные с правами 0600. Неактивная запись во время смены пароля временно недоступна. Проверка прав удаляет отозванные файлы. При неизменной версии читаются только метаданные; реальные запросы секретов остаются в аудите и учитываются при наблюдении ротации.",
+  "services_model": "Добавьте объекты ниже в `services`, задав уникальный стабильный `name`. `allow_account_switch` задаётся на уровне сервиса, по умолчанию false: true следует активной записи однозначной пары A/B; остальные записи фиксированы. Достаточно объявить A. `update_on_notification` также относится к сервису, по умолчанию true. False откладывает действия до плановой сверки, по умолчанию через 300 секунд; хранение и отзыв прав продолжают работать. Каждый сервис хранит свои версии. Ротация подтверждается только после проверки всех связанных сервисов с `app_check.confirm_on_success: true`.\n\nРезультаты: success, failed или skip. Локальный service без app_check отправляет skip после успеха остальных шагов; это не подтверждение применения. failed блокирует следующий этап даже после успешной или пропущенной повторной попытки. Администратор должен разрешить продолжение с указанием причины; исходная ошибка сохраняется.",
+  "aliases_model": "В `services.accounts` укажите запись через `id`. Для одной записи допустимы `username` / `secret`. Для нескольких нужны уникальные alias и ссылки вида `database.username`, `cache.secret`. Alias не меняется при переключении A/B. Необязательный `username` — подсказка; реальные значения поступают из Core. Все записи должны быть готовы до изменения файла, затем действие сервиса выполняется один раз. Неоднозначное сопоставление вызывает ошибку до записи.",
+  "services_upgrade": "Core и PAM Agent используют протокол 1 и `version: 1`. Настраивайте `store` и `services` независимо, не смешивая со старой структурой `delivery` / `rules`. Core передаёт область доступа и версии, но не локальные исполняемые пути. После изменения частной конфигурации перезапустите PAM Agent.",
+  "services_portable": "На macOS, Windows и Linux без root выполните `init-local` один раз, затем используйте частную конфигурацию через `run --local`. Поддерживаются JSON и файлы окружения; systemd требует службы Linux.",
+  "store_all_label": "All accounts authorized for this application, independently of the notification setting.",
+  "store_selected_label": "Только явно объявленные ID учётных записей.",
+  "agent_onboarding": "1. Create an application and authorize the accounts it may retrieve. Account IDs below are JumpServer account IDs.\n2. Declare accounts in store/services. Enable Account credential change notifications in the application for immediate updates to all authorized accounts; bind an A/B rotation policy only when switching is required.\n3. Скачайте конфигурацию и защитите AK/SK. Поле `instance_id` необязательно.",
+  "pull_interval": "`pull_interval` — общий интервал опроса в секундах: положительное целое число, по умолчанию 300. PAM Agent синхронизируется сразу при запуске, затем проверяет версии учётных записей и реквизитов с этим интервалом; секреты запрашиваются только при изменении версии или активной учётной записи. Сервисы с `update_on_notification: false` обновляются при следующем опросе; уведомления не откладывают его.",
+  "services_field_names": "Настройки используют `update_config` → `reload_service` → `app_check`: обновить файл, перезагрузить/перезапустить службу (или выполнить фиксированный скрипт), затем проверить работающее приложение. Требуется обновлённый PAM Agent. Для этих трёх этапов `services` принимает только новые имена; старые имена вызывают ошибку.",
+  "agent_sample_title": "Пример конфигурации",
+  "configuration_blocks_help": "Полный пример для Linux/systemd включает идентификатор и ключ приложения, период опроса, стандартные файлы, локальный API и службу приложения. Замените данные приложения, ID записи, системного пользователя, пути, имя службы и скрипт проверки; заранее установите скрипт. Для работы только с файлами или API задайте `services: []`. Следующие разделы объясняют каждый блок одного файла конфигурации.",
+  "store_purpose": "`store` сохраняет секреты в стандартных файлах JSON или переменных окружения для приложений, читающих файлы. Задаёт записи, каталог, формат и владельца. Изменение конфигурации приложения и перезагрузка службы настраиваются в `services`.",
+  "socket_purpose": "`socket` настраивает локальный Unix Socket для проверки состояния, списка записей, получения секретов, отчётов об использовании и подтверждения результатов приложения. Работает без `store`. Доступ определяется правами приложения в Core; `store.accounts` выбирает только файловый вывод и не ограничивает область API.",
+  "socket_model": "По умолчанию `path` равен `/run/jms-pam-agent/agent.sock`. `owner` задаёт доступ к Socket и владельца выходных файлов; при отсутствии используются `store.owner`, затем пользователь PAM Agent. Отсутствие блока `socket` не отключает интерфейс. `init-local` использует `<directory>/run/agent.sock` и текущего пользователя.\n\nПри запуске без root можно опустить `store.owner` и `socket.owner`: используется текущий пользователь. `init-local` задаёт его для обоих полей. При запуске от root укажите пользователя приложения, если ему нужен доступ к файлам или Socket. `owner` не меняет пользователя процесса PAM Agent.",
+  "agent_instance_id": "Поле `instance_id` необязательно. Если оно отсутствует или пусто, создаётся `<hostname>-<4 случайных шестнадцатеричных символа>`, например `orders-pod-a1b2`. Явное значение или `--instance-id` имеет приоритет. Установка и `init-local` сохраняют ID в выходной конфигурации. При прямом запуске ID хранится в закрытом файле состояния и повторно используется после перезапуска без изменения входной конфигурации. Реплики K8s могут использовать общую конфигурацию, но каждой нужен отдельный каталог состояния с правом записи. Новая реплика без состояния получает новый ID.",
+  "update_config_methods": "Каждый объект `services` описывает службу приложения. Выберите один способ `update_config`: `file + fields_map` меняет существующие поля, `files + template_file` создаёт полный файл, `script` выполняет собственное обновление. Замените блок службы одним из фрагментов ниже.",
+  "update_config_template": "Шаблоны создают полные файлы, включая вложенный JSON или INI. Укажите `files[].format: template` и абсолютный путь `template_file`. После рендеринга файл атомарно заменяется с правами 0600; по умолчанию `owner` берётся из `socket.owner`. Функция `json` добавляет кавычки и экранирует JSON.",
+  "update_config_payload_keys": "Ключи `.Credentials` в шаблоне и `credentials` в скрипте — объявленные `services.accounts[].id`, а не alias. Замените `<primary-account-id>`. При переключении A/B ключ остаётся ID A, а `AccountID` (`account_id` в скрипте) указывает активную запись.",
+  "update_config_script": "Объявите один выходной путь через `target` или несколько через `targets` для резервного копирования до изменений. `script.path` — установленный локальный исполняемый файл. `args` содержит фиксированные параметры, секреты поступают JSON через stdin. `timeout_seconds`: 1–300 секунд, по умолчанию 120. Скрипт запускается пользователем PAM Agent. Код 0 означает успех; иной код или тайм-аут вызывает сбой и повтор, поэтому обработка должна быть идемпотентной.",
+  "update_config_script_payload": "Пример стандартного ввода (фрагмент):",
+  "update_config_script_example": "Пример Python 3 для Linux/macOS обновляет database в существующем JSON, сохраняет другие настройки и владельца и атомарно заменяет файл с правами 0600. Подготовьте каталог и начальный JSON, установите скрипт и разрешите выполнение. Скрипт сам управляет форматом, правами и владельцем.",
+  "update_config_apply": "Успех шаблона или скрипта означает только обновление файла. При необходимости настройте `reload_service` и `app_check` в той же службе. Проверьте конфигурацию перед перезапуском PAM Agent:",
+  "overview_title": "Application integration overview",
+  "overview_relationships_title": "Authorization, notifications and rotation",
+  "overview_relationships": "1. **Account authorization** controls which accounts the application may fetch on demand. Authorize the application before installing a client.\n2. **Account credential change notifications** is an application-level switch covering all authorized accounts. Use it when applications should react to password changes; no subscription policy is required.\n3. **A/B rotation** is a separately bound policy for switching between two accounts before changing the original password. Both accounts must be authorized. Open the policy’s operation guide for its cycle, waiting conditions, cancellation and recovery.",
+  "overview_choices_title": "Choose an integration",
+  "overview_choices": "Choose by who applies PAM-managed usernames and passwords to the service. Socket API is an application integration through PAM Agent: the application calls a local API while the Agent handles communication with PAM.\n\n| Method | Integration characteristics | Responsibilities |\n| --- | --- | --- |\n| PAM Agent | Integrate through configuration, templates or adaptation scripts; suitable for existing services. | The Agent retrieves and refreshes the accounts required by the service. Configure field mappings, templates or adaptation scripts to update service configuration, reload or restart the service, and verify that the credentials are in use. |\n| SDK | Use the SDK for the application language and call it directly from business code. | The application embeds a language-specific SDK and connects directly to PAM. The SDK handles PAM communication and event processing; the application implements connection validation, credential changes and release of old connections in business callbacks. |\n| Socket API | Cross-language integration without embedding a JumpServer SDK; the Agent can be upgraded independently of the application. | The application uses HTTP / WebSocket over the local Agent's Unix Socket to retrieve credentials, receive notifications and report results. The Agent handles PAM authentication, credential refresh and reporting retries; the application validates and switches its own connections. |\n\nAgent automation follows the configured service adaptation and checks. For every method, successful credential retrieval or delivery alone does not prove that the service has switched successfully.",
+  "overview_flow_title": "Setup and acceptance",
+  "overview_flow": "1. Create an application, authorize accounts and download its private identity configuration.\n2. Choose Agent service adaptation, an embedded SDK or the Agent's Socket API according to who will apply credentials. Install the matching components, fetch an account and verify a real connection.\n3. For automatic updates, enable application notifications and configure Agent business actions or implement application connection changes. For A/B switching, also bind a rotation policy and enable following its current account.\n4. Verify one account update or A/B switch: the application uses the new credential, old connections are released and the business result is successful. Reception, fetching and file delivery alone are insufficient.",
+  "overview_reading_title": "Where to find the details",
+  "overview_reading": "Agent integration covers deployment and service adaptation: credential files, configuration updates, reload/restart actions and validation. SDK integration covers language-specific installation and business callbacks. Socket API access covers local API calls, credential retrieval, notifications, business results and A/B switching. Events and commands is the shared reference for event payloads, snapshots, receipts and administrator commands. The operation guide inside each rotation policy explains its own cycle, blockers and recovery.",
+  "protocol_title": "Events and commands",
+  "protocol_intro": "This reference applies to all SDK languages and PAM Agent. Prefer managed SDK callbacks or configured Agent services for normal integration; use the raw protocol only when implementing an event consumer yourself.",
+  "protocol_events_title": "Event responsibilities",
+  "protocol_events": "| Event | Responsibility |\n| --- | --- |\n| credential.secret.updated / credential.switch.published / credential.refresh.requested and snapshot items | Fetch the named account, verify its version, apply it and report the business result. Managed SDK callbacks handle the protocol. |\n| app.scope.updated | Reconcile scope and remove invalid state. Removing a rotation binding does not revoke account authorization. |\n| `rotation.*` (such as `rotation.started` and `rotation.completed`), `credential.change.*` (such as `credential.change.started` and `credential.change.completed`) | Update progress, logs or alerts. Do not repeat credential application or confirm business success for these notifications. |\n| credential.switch.requested and app.restart.requested | Administrator commands for selected instances: claim, execute and report the command result. |",
+  "protocol_fields_title": "Payload fields",
+  "protocol_fields": "| Field | Meaning |\n| --- | --- |\n| event_id | Event identity for receipts and application results. snapshot itself has no receipt; credential items can have their own event_id. |\n| event / occurred_at | Event type and publication time. |\n| account_id / account_revision | Concrete target account and password version. A fresh account revision must match before application. |\n| credential_key / revision | Policy publication metadata for A/B rotation. Ordinary account notifications use account revisions. Do not mix the two version domains. |\n| credential_mode | alternating_rotation for an A/B policy; subscription for application-level account notifications, without a subscription policy. Application-wide events may use null. |\n| account_switch.account_ids | Accounts associated with an A/B switch. |\n| operation_id | Correlates events belonging to one change operation or rotation cycle. |\n| command_id / expires_at | Administrator command identity and execution deadline. Commands have a separate result API. |",
+  "protocol_snapshot_title": "Snapshots and authorization",
+  "protocol_results_title": "Receipts and business results",
+  "protocol_commands_title": "Command execution and results",
+  "protocol_commands": "Administrators select target instances and an expiry time. Use credential.switch.requested to apply the published rotation target, and app.restart.requested for application operations.\n\n1. Poll GET /api/v1/accounts/credential-client/commands/ or receive commands through WebSocket.\n2. Claim through POST /api/v1/accounts/credential-client/command-result/ with status: running. Execute only when accepted is true.\n3. Report success after actual switching or a successful restart health check; report failed with a safe error code on failure.\n\nManaged SDK callbacks claim and report automatically. received means receipt only. Automatic rotation progress events update progress without repeating command execution.",
+  "protocol_connection_title": "Connection liveness",
+  "protocol_snapshot": "Core отправляет snapshot при подключении, переподключении и изменении области. credentials содержит все разрешённые учётные записи при включённых уведомлениях, а также привязанные активные и разрешённые политики A/B. Обрабатывайте каждый элемент как credential.secret.updated / credential.switch.published / credential.refresh.requested с event_id, account_id и account_revision. authorized_account_ids задаёт область доступа; get_accounts возвращает метаданные. Отвязка политики не отзывает доступ к учётной записи.",
+  "protocol_catalog_title": "Complete event catalog",
+  "protocol_catalog_intro": "Current application events, rotation operation commands and connection control messages. Rotation details display progress; each event has one execution responsibility.",
+  "protocol_event_name": "Event code",
+  "protocol_event_meaning": "Meaning",
+  "protocol_catalog_accounts_title": "Credential and scope events",
+  "protocol_catalog_accounts_help": "credential.secret.updated / credential.switch.published / credential.refresh.requested applies credentials. app.scope.updated and snapshot reconcile scope: detach a missing rotation policy while preserving use of authorized accounts. Only actual account authorization removal disables local access, clears retained credentials and asks the application to release connections.",
+  "protocol_event_credential_secret_updated": "The account secret version changed. Fetch and apply the named account; this does not change the selected account.",
+  "protocol_event_credential_switch_published": "A target account and policy revision were published for switching, including return to the source account. Fetch and apply the named target; publication is not application success.",
+  "protocol_event_credential_refresh_requested": "Fetch and apply the currently published credentials for an authorization grant, manual refresh or snapshot reconciliation. This does not mean the password changed or a rotation started.",
+  "protocol_event_app_scope_updated": "Account authorization, notification settings or rotation bindings changed. Use authorized_account_ids to determine account access, then snapshot to reconcile notifications and rotation following. Removing a binding must not close an otherwise authorized account connection.",
+  "protocol_catalog_changes_title": "General password-change events",
+  "protocol_catalog_changes_help": "General task lifecycle notifications for progress and alerts. Do not fetch again or report application success for these notifications; apply credentials on credential.secret.updated / credential.switch.published / credential.refresh.requested or snapshot.",
+  "protocol_event_credential_change_started": "A password-change task is queued or running; the remote password may not have changed yet.",
+  "protocol_event_credential_change_completed": "The password-change task succeeded; this is not proof that applications applied the credentials.",
+  "protocol_event_credential_change_failed": "The password change failed or could not be verified; inspect the task and remote account.",
+  "protocol_catalog_rotation_title": "Rotation progress events",
+  "protocol_catalog_rotation_help": "These notifications explain cycle progress and outcomes. Application switching follows credential.secret.updated / credential.switch.published / credential.refresh.requested or snapshot, not a second action on each progress event.",
+  "protocol_event_rotation_verify_started": "Backup-account login verification started.",
+  "protocol_event_rotation_verify_failed": "Backup verification failed; no switch is published.",
+  "protocol_event_rotation_verify_cancelled": "Backup verification was cancelled.",
+  "protocol_event_rotation_started": "The rotation cycle has published the target account and started switching.",
+  "protocol_event_rotation_waiting_for_app": "Waiting for required application instances to apply and confirm the target.",
+  "protocol_event_rotation_source_waiting": "Наблюдение за исходным аккаунтом начинается только после подтверждения или пропуска проверки всеми участниками и одобрения ошибок администратором.",
+  "protocol_event_rotation_source_ready": "The original account no-fetch window and required client conditions allow password change.",
+  "protocol_event_rotation_completed": "The original account password change was verified and the rotation completed.",
+  "protocol_event_rotation_failed": "Rotation entered a password-change failure or recovery-required state.",
+  "protocol_event_rotation_force_stopped": "An administrator ended the cycle without waiting for remaining recovery confirmations.",
+  "protocol_event_credential_switch_requested": "Apply the already published account and version on selected instances; this does not start a rotation.",
+  "protocol_event_app_restart_requested": "Execute the supported application restart action and verify health.",
+  "protocol_catalog_connection_title": "Connection and receipt messages",
+  "protocol_catalog_connection_help": "SDK and Agent manage liveness and receipts. snapshot and pong need no received receipt; snapshot credential items are applied separately.",
+  "protocol_event_snapshot": "Core sends the current notification scope and authorized account IDs on connection, reconnection or scope changes.",
+  "protocol_event_ping": "The client sends an application-level keepalive to Core.",
+  "protocol_event_pong": "Core replies to an application-level ping.",
+  "protocol_event_received": "The client acknowledges reading an event; it does not report business success.",
+  "protocol_event_rotation_verify_skipped": "Backup-account login verification skipped by credential policy.",
+  "socket_title": "Подключение через Socket API",
+  "socket_intro": "Приложение подключается к локальному PAM Agent без SDK JumpServer и без хранения AK/SK в бизнес-процессе. Используется Unix Domain Socket, а не TCP. Ниже приведён полный справочник протокола на английском языке.",
+  "socket_transport": "The transport is a Unix Domain Socket (AF_UNIX), not TCP. Connect to its filesystem path; no IP address or port is opened. HTTP/JSON requests and the WebSocket event channel share this socket. The localhost URL supplies the HTTP Host only. Agent-to-Core traffic still uses HTTPS/WSS.",
+  "socket_config": "Add a socket service to the Agent configuration. Use the same account declarations and allow_account_switch rules as file delivery. The declared A ID remains the map key while account_id identifies the active A/B account. Socket services cannot also configure update_config, reload_service, credential_check or app_check. restart_supported is an explicit opt-in for business restart commands.",
+  "socket_workflow": "Connect, read the initial snapshot, retrieve the delivery credentials, verify new real connections, replace business connections and release old sessions, then submit success. Receiving a notification or fetching a password never proves that the business has switched. A failed callback submits failed and is retried after the Agent backoff.",
+  "socket_snapshots": "Every connection starts with the latest snapshot; this is current-state reconciliation, not historical replay. delivery contains metadata only, including delivery_id, declared-account keys and exact account/policy revisions. Revocations are delivered even during a Core outage; revoked_account_ids requires closing old sessions. With no complete credentials, a delivery may be absent while refresh is pending. Each independently applied business instance needs its own service_id. Only one WebSocket connection per service is accepted.",
+  "socket_results": "Return the exact delivery_id with success or failed. The Agent persists accepted results before reporting to Core and waits for every relevant service before confirming a credential event. accepted means locally saved, not that Core has already accepted it. Duplicate successful results are idempotent; a superseded version returns HTTP 409. After failed, retry_ready becomes true after 1–30 seconds. If a result response is lost, retry the result rather than repeating successful business work. Callbacks must be idempotent: a crash between a business effect and its local ACK cannot guarantee exactly-once execution.",
+  "socket_commands": "Commands are claimed by the Agent before delegation. Restart commands appear in commands only for services with restart_supported=true. Report command.result after restart and readiness validation; success or failure is persisted and Core reporting is retried without executing the command again. A/B switch commands reuse credential delivery and its business result. Expired commands cannot be acknowledged.",
+  "socket_status": "Business status is separate from credential confirmation. Use starting, running, degraded, stopping, stopped or error and a short non-secret error_code. Account usage is updated only after business success, and the Agent aggregates all service reports. GET /v1/usage returns the aggregate. The existing POST /v1/usage replaces the instance-wide explicit account declaration; it does not acknowledge events.",
+  "socket_boundary": "Unix socket ownership is the access boundary. service_id identifies a business consumer, not a separate security identity: processes able to open the same socket share the application authorization. Keep unrelated trust domains on separate Agent instances/sockets. Events omit passwords; retrieve credentials explicitly and never log them. Polling the service snapshot and posting results is supported when a language has no Unix-socket WebSocket client.",
+  "socket_example": "The Python example uses websockets, not a JumpServer SDK. By default it only observes metadata and never acknowledges business success. Implement the Business callbacks and call run(socket_path, service_id, business) for real processing. On a new business process, initialize connections from the current delivery even when it was applied by the previous process. Persist business-side delivery IDs when crash-safe de-duplication is required.",
+  "agent_account_result": "Запросы CLI/Socket и чтение данных сервисами возвращают `account`, `source` и `last_pull_at`. `account.version` — версия учётных данных самой записи; обычные результаты не содержат версию политики, `account_revision` и `event_id`. `source` равен `api` при запросе Core и `local` для кэша. `last_pull_at` — время последнего успешного получения данных этой записи из Core в формате RFC 3339, даже если версия не изменилась. Оно сохраняется с кэшем после перезапуска. Синхронизация метаданных, чтение кэша и ошибки его не обновляют. Старый кэш без известного времени возвращает null. Запрос по требованию сам по себе не включает автономное хранение.\n\n`event_id` остаётся в метаданных уведомлений и оболочках скриптов для отчёта о результате. Снимок повторно использует последнее событие с подходящими записью, версией, политикой и клиентом либо создаёт событие повторной публикации. Скрипты читают `credentials[selector].account`. Имена полей Go-шаблонов, сопоставлений и EnvironmentFile сохраняются. Читатели JSON должны перейти на вложенную структуру account.",
+  "agent_file_result": "JSON-файлы учётных данных содержат только `account`, без `source` и `last_pull_at`. Время получения экспортируется по фактическому ID записи в `last_pull_at.json` рядом с каталогом `store.root` и сохраняется в закрытом состоянии. Успешный прямой запрос сразу обновляет диагностику даже при той же версии, не перезаписывая файлы учётных данных. Проверки версий, чтение кэша и ошибки время не меняют. Отозванные записи удаляются из диагностики.",
+  "protocol_catalog_rotation_actions_title": "Manual account rotation operations",
+  "protocol_catalog_rotation_actions_help": "credential.switch.requested asks selected instances to apply the account and revision already published by the rotation policy. Administrators can manually apply or retry the switch; the command does not start a new rotation.",
+  "protocol_catalog_operations_title": "Application operation commands",
+  "protocol_catalog_operations_help": "app.restart.requested restarts the application and verifies its health. Manual account switching belongs to the account rotation operations above.",
+  "curl_intro": "Use signed HTTP requests to fetch the current credentials for an application-authorized account.",
+  "curl_config": "Set the server, application identity, organization, instance ID and account ID.",
+  "curl_response": "The response contains the account, asset and credential revision. Secrets are returned only by the signed credential-fetch API.",
+  "curl_errors": "Check identity, authorization, signature and instance ID.",
+  "protocol_failure_review": "Для одобрения нужна пользовательская сессия с правом accounts.change_applicationcredential. Передайте текущий failure_id и причину; устаревшие ошибки или версии политики отклоняются. Одобрение фиксируется в аудите, результат клиента сохраняется.",
+  "audit_catalog_title": "Соответствие действий и событий протокола",
+  "audit_catalog_intro": "Журнал действий содержит аудит операций; журнал событий показывает уведомления и команды, состояние доставки и обработки. Действия аудита и уведомления — разные категории. Таблица показывает возможные связи, а не подтверждение доставки; фактическое событие указано в подробностях. Получение уведомления, запрос данных, применение, пропуск и одобрение учитываются отдельно. credential_fetched находится в журнале получения данных.",
+  "audit_type_label": "Тип действия",
+  "audit_code_label": "Код действия",
+  "audit_protocol_label": "Связанные уведомления / сообщения",
+  "audit_no_protocol": "Нет фиксированного события",
+  "audit_events": {
+    "command_requested": {
+      "name": "Отправить команду приложению",
+      "meaning": "Запрашивает применение опубликованных данных или перезапуск выбранных экземпляров; не запускает ротацию."
+    },
+    "command_result": {
+      "name": "Результат обработки приложением",
+      "meaning": "Клиент сообщает ход и результат применения данных или команды. Ошибка ротации требует проверки администратором даже после успешного повтора."
+    },
+    "configuration_created": {
+      "name": "Создать настройки интеграции или ротации",
+      "meaning": "Создано приложение или политика; изменение области может вызвать app.scope.updated."
+    },
+    "configuration_updated": {
+      "name": "Изменить настройки интеграции или ротации",
+      "meaning": "Настройки изменены; изменение области может вызвать app.scope.updated."
+    },
+    "configuration_deleted": {
+      "name": "Удалить настройки интеграции или ротации",
+      "meaning": "Удалено приложение или политика; это не результат применения учётных данных."
+    },
+    "authorization_granted": {
+      "name": "Добавить разрешение или привязку учётных данных",
+      "meaning": "Добавлено разрешение или привязка ротации и запрошено обновление; привязка не расширяет доступ к аккаунту."
+    },
+    "authorization_revoked": {
+      "name": "Удалить разрешение или привязку учётных данных",
+      "meaning": "Удалено разрешение или привязка. Освобождайте рабочие соединения только при действительной утрате доступа к аккаунту."
+    },
+    "credential_fetched": {
+      "name": "Получить учётные данные",
+      "meaning": "Записывается в отдельный журнал получения; получение не доказывает использование приложением."
+    },
+    "credential_secret_updated": {
+      "name": "Версия пароля аккаунта обновлена",
+      "meaning": "Версия изменилась, её нужно получить и применить; выбранный аккаунт A/B не меняется."
+    },
+    "credential_switch_published": {
+      "name": "Опубликовать переключение аккаунта",
+      "meaning": "Опубликованы целевой или исходный аккаунт и ревизия; публикация не доказывает переключение приложения."
+    },
+    "credential_refresh_requested": {
+      "name": "Запросить применение текущих данных",
+      "meaning": "Запрашивает получение и применение опубликованной версии; не означает смену пароля или новую ротацию."
+    },
+    "credential_republished": {
+      "name": "Повторить уведомление об учётных данных",
+      "meaning": "Ручное обновление или сверка snapshot повторно запрашивает применение; версия пароля может остаться прежней."
+    },
+    "credential_confirmed": {
+      "name": "Подтвердить применение новых данных",
+      "meaning": "Клиент подтверждает применение текущей версии; подтверждение получения и запрос данных учитываются отдельно."
+    },
+    "credential_confirmation_skipped": {
+      "name": "Пропустить проверку приложения",
+      "meaning": "Другие этапы доставки успешны, для необязательной проверки сообщён skip; это не успешная проверка."
+    },
+    "application_failure_reviewed": {
+      "name": "Продолжение одобрено администратором",
+      "meaning": "Администратор записал причину и снял блокировку; исходная ошибка сохраняется."
+    },
+    "credential_stream_connected": {
+      "name": "Поток событий учётных данных подключён",
+      "meaning": "Клиент подключается и сверяет область через snapshot; это не доказывает успешное применение."
+    },
+    "credential_stream_disconnected": {
+      "name": "Поток событий учётных данных отключён",
+      "meaning": "Поток уведомлений закрыт; само по себе это не означает сбой рабочего соединения."
+    },
+    "rotation_step": {
+      "name": "Этап ротации изменён",
+      "meaning": "Фиксирует проверку, ожидание приложения, наблюдение за исходным аккаунтом и итоги; точный этап указан в подробностях."
+    },
+    "rotation_started": {
+      "name": "Начать ротацию аккаунта",
+      "meaning": "Целевой аккаунт опубликован, переключение началось; ротация ещё не завершена."
+    },
+    "rotation_cancelled": {
+      "name": "Отменить или принудительно завершить ротацию",
+      "meaning": "Отмена ожидает подтверждения возврата к исходному аккаунту; принудительное завершение прекращает оставшееся ожидание восстановления."
+    },
+    "secret_change_started": {
+      "name": "Смена пароля аккаунта начата",
+      "meaning": "Задание поставлено в очередь или запущено; удалённый пароль ещё мог не измениться."
+    },
+    "secret_change_completed": {
+      "name": "Смена пароля аккаунта завершена",
+      "meaning": "Задание выполнено успешно; это не доказывает применение данных приложениями."
+    },
+    "secret_change_failed": {
+      "name": "Ошибка смены пароля аккаунта",
+      "meaning": "Задание завершилось ошибкой или результат неизвестен; проверьте задание и удалённый аккаунт."
+    },
+    "client_registered": {
+      "name": "Зарегистрировать экземпляр клиента",
+      "meaning": "Зарегистрирован экземпляр SDK или Agent; это не доказывает применение данных."
+    },
+    "client_enabled": {
+      "name": "Включить экземпляр клиента",
+      "meaning": "Возобновляет доступ в рамках существующих разрешений; новые права не выдаются."
+    },
+    "client_disabled": {
+      "name": "Отключить экземпляр клиента",
+      "meaning": "Последующие обращения отклоняются; пароли аккаунтов не изменяются."
+    },
+    "notification": {
+      "name": "Доставка уведомления приложению",
+      "meaning": "Фиксирует доставку Webhook и повторы. Доставка HTTP не доказывает применение данных; фактический код события указан в подробностях."
+    },
+    "application_secret_reset": {
+      "name": "Сбросить секрет доступа приложения",
+      "meaning": "Меняет секрет аутентификации приложения в JumpServer, отдельно от пароля рабочего аккаунта."
+    }
+  }
+}

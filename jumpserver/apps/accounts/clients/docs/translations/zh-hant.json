@@ -1,0 +1,312 @@
+{
+  "agent_store_title": "帳號儲存 store",
+  "agent_socket_title": "本機介面 socket",
+  "agent_service_title": "業務更新 service",
+  "curl_note": "指令碼需要 Bash、cURL、OpenSSL 和 base64。替換 ASSET 和 ACCOUNT，並確保簽章查詢參數與 cURL 實際傳送的編碼完全一致。",
+  "guide": "使用指南",
+  "requirements": "環境需求",
+  "configure": "設定與執行",
+  "targets": "範例預設查詢資產 ubuntu_docker 和帳號 root，請改為實際授權名稱。以下指令從儲存庫根目錄開始執行。範例輸出包含密碼，不要傳送到應用程式日誌。",
+  "response": "請求與回應",
+  "troubleshooting": "問題排查",
+  "credential_policies": "憑證策略接入",
+  "policy_access": "下方簽章細節和協定表供偵錯參考。憑證策略透過 SDK 方法整合，也可透過 Go pam-agent 的 JSON 檔案、EnvironmentFile 或 Unix Socket 整合。",
+  "signature": "依下方標頭順序計算 HMAC-SHA256 簽章。request-target 包含編碼後的路徑及查詢參數，Digest 使用實際請求本文的 SHA-256，X-JMS-Request-ID 使用唯一 UUID，Date 使用 HTTP UTC 時間；設定 X-JMS-Client-Version、X-JMS-Protocol-Version: 1 和 SDK 的 X-JMS-Config-Schema-Version: 0。API 與 WebSocket 都使用應用程式 AK/SK 和穩定、唯一的 instance_id，每次請求及重新連線重新產生簽章。",
+  "confirmation": "使用 `account_id` 取得事件指定帳號。完成連線驗證與切換後，透過 `event_id` 回報 `success` 或 `failed`；收到事件或取密成功不代表套用成功。事件與重連快照包含 `event_id`、`account_id`、`account_revision`，套用前須檢查帳號版本。指令先以 `running` 認領；處理須具冪等性。",
+  "receipts": "received 回執僅表示已讀取事件。處理帶 event_id 的業務事件前，在同一 WebSocket 傳送 received；snapshot 和 pong 無需回執。每次連線或重新連線都同步快照，處理 credential.secret.updated / credential.switch.published / credential.refresh.requested，並回應授權撤銷及設定變更。",
+  "python_intro": "Python 3.9+ 提供憑據策略 SDK。Go pam-agent 無需 Python，可透過本機檔案、固定動作或本機 Socket 交付憑據。Linux、macOS 和 Windows 支援前景執行；內建 systemd 安裝僅支援 Linux。",
+  "agent_title": "JumpServer PAM Agent 接入",
+  "agent_setup": "[Linux x86_64 (amd64)](/download/pam/pam-agent-linux-amd64) · [Linux ARM64](/download/pam/pam-agent-linux-arm64) · [SHA256SUMS](/download/pam/SHA256SUMS)\n\n```bash\n# 在下載的 PAM Agent 和 SHA256SUMS 所在目錄執行。\ncase \"$(uname -m)\" in\n  x86_64) agent_arch=amd64 ;;\n  aarch64|arm64) agent_arch=arm64 ;;\n  *) echo \"Unsupported CPU architecture\"; exit 1 ;;\nesac\nsha256sum --ignore-missing --check SHA256SUMS && \\\nsudo install -m 0755 \"./pam-agent-linux-${agent_arch}\" /usr/local/bin/pam-agent\n```",
+  "local_api": "本地 API 與確認",
+  "agent_confirm": "使用 `account_id` 取得事件指定帳號。完成連線驗證與切換後，透過 `event_id` 回報 `success` 或 `failed`；收到事件或取密成功不代表套用成功。事件與重連快照包含 `event_id`、`account_id`、`account_revision`，套用前須檢查帳號版本。指令先以 `running` 認領；處理須具冪等性。",
+  "recovery": "PAM Agent 在啟動、相關通知及定時週期同步，預設 300 秒。暫時網路故障保留仍獲授權的憑據。明確撤銷或停用應用會封鎖本機取密並刪除對應標準檔案，即使後續刷新失敗。業務設定檔由應用管理員管理。連續通知不會推遲定時業務更新。SIGINT/SIGTERM 會關閉服務及事件讀取執行緒。",
+  "sdk_title": "Python SDK 接入",
+  "sdk_setup": "透過下方命令安裝目前 Core 隨附的用戶端原始碼，避免已發布的 1.0.2 套件缺少託管回呼。將 jumpserver.example.com 替換為 Core 位址；保留解壓後的 jms-pam-clients 目錄，Go 模組使用本機替換路徑。",
+  "sdk_config": "`jms_pam_config.py` 是應用程式設定檔，不屬於 PyPI 的 `jms-pam` 套件。從應用程式接入精靈下載並放在應用程式腳本旁，或依下方內容建立檔案，將佔位值替換為實際身分資訊。不要提交或記錄 `client_options`。每個副本使用穩定且唯一的 `instance_id`。",
+  "sdk_run": "互動測試時，先進入 `jms_pam_config.py` 所在目錄再啟動 Python，然後執行下方範例。腳本可儲存為同目錄的 `app.py`，以 `python3 app.py` 執行。若出現 `ModuleNotFoundError: No module named 'jms_pam_config'`，請檢查檔名及位置；重新安裝套件不會產生此檔案。",
+  "events": "事件與憑證生效",
+  "event_processing": "實作下方的帳號變更回呼並啟動託管監聽即可。SDK 負責快照、即時取密、帳號與版本校驗、重試、指令認領及結果回報。業務回呼必須完成真實連線驗證、連線池切換與舊連線釋放後再返回。Python、Node.js 使用子類鉤子，Go 使用 OnAccountChanged，Java 使用 AccountEventListener。未實作業務切換時，範例會明確失敗。",
+  "apply_error": "請實作並驗證應用程式憑證切換",
+  "commands": "應用程式指令",
+  "account_listing_title": "列出授權帳號",
+  "account_listing": "帳號列表方法查詢應用程式目前授權的 pull 範圍，只回傳帳號、資產及相關 push 策略的中繼資料，不取得密碼或記錄取密；未綁定策略的帳號也會回傳。完整列表方法自動讀取所有分頁；分頁方法回傳 `count` 和 `accounts`（Go 分別回傳列表與總數）。預設 limit 為 200、offset 為 0；limit 為 1–500，search 最長 128 個字元，可搜尋帳號名稱、使用者名稱、資產名稱或地址。重複、不完整或總數變動會報錯；授權變動時重新查詢完整列表。需要密碼時以帳號 ID 呼叫取密方法。範例需要包含新增方法的 SDK 原始碼；已發布的 1.0.2 尚未在 Python、Java、Node.js 提供這些方法。",
+  "application_info_title": "應用程式、實例與策略資訊",
+  "application_info": "get_application 回傳目前簽章應用程式的 ID、名稱、組織及授權帳號與可見策略數量；get_client_info 只回傳目前副本的登記資訊、類型和版本。策略列表一次回傳全部可見的關聯策略，包括停用策略；search 比對策略名稱或 key。單一策略以策略 ID 或策略本身的 key 查詢，不使用帳號 push key。輪換策略的兩個帳號及目前生效帳號都須有授權；訂閱數量只統計目前有權存取的帳號。查詢只回傳中繼資料，不回傳密鑰或密碼、不取密或確認生效。首次存取會登記副本。需要更新 Core 與 SDK 原始碼；已發布的 1.0.2 尚未包含這些方法。",
+  "methods": "常用方法",
+  "sdk_errors": "with 或 close 關閉 HTTP 工作階段和事件串流，clone 建立獨立工作階段。HTTP、網路、驗證及解碼錯誤拋出 PAMError，包含 code、status_code、detail 和 original_error。在應用程式邊界重試暫時故障，明確處理授權拒絕，不記錄憑證。",
+  "sdk_receipts": "SDK 在交出業務事件前自動盡力傳送 received 回執，應用程式無需額外傳送。回執僅表示已讀取事件，不表示憑證已經生效，也不能取代確認。應用程式應處理首次與重新連線快照；snapshot 和 pong 無需回執。\n\n結果為 success、failed 或 skip。未設定 app_check 的本地 service 在其他步驟成功後回報 skip，不計為應用已確認。failed 會阻止進入下一階段；重試成功或略過不會自動解除，須由管理員填寫原因並確認繼續，保留原始失敗記錄。",
+  "native_intro": "實作下方的帳號變更回呼並啟動託管監聽即可。SDK 負責快照、即時取密、帳號與版本校驗、重試、指令認領及結果回報。業務回呼必須完成真實連線驗證、連線池切換與舊連線釋放後再返回。Python、Node.js 使用子類鉤子，Go 使用 OnAccountChanged，Java 使用 AccountEventListener。未實作業務切換時，範例會明確失敗。",
+  "native_setup": "安裝下方 SDK，並使用應用接入精靈下載的身分設定。保護 AK/SK，每個副本使用穩定且唯一的實例 ID。",
+  "native_events": "實作下方的帳號變更回呼並啟動託管監聽即可。SDK 負責快照、即時取密、帳號與版本校驗、重試、指令認領及結果回報。業務回呼必須完成真實連線驗證、連線池切換與舊連線釋放後再返回。Python、Node.js 使用子類鉤子，Go 使用 OnAccountChanged，Java 使用 AccountEventListener。未實作業務切換時，範例會明確失敗。",
+  "native_commands": "使用 `account_id` 取得事件指定帳號。完成連線驗證與切換後，透過 `event_id` 回報 `success` 或 `failed`；收到事件或取密成功不代表套用成功。事件與重連快照包含 `event_id`、`account_id`、`account_revision`，套用前須檢查帳號版本。指令先以 `running` 認領；處理須具冪等性。",
+  "native_errors": "HTTP、網路、認證及解碼錯誤使用 SDK 例外或錯誤類型，包含錯誤碼與 HTTP 狀態。使用完畢後關閉事件流與客戶端，複製客戶端具有獨立生命週期。在業務邊界重試暫時故障，不記錄密碼或認證標頭。",
+  "native_agent": "在應用主機執行獨立 PAM Agent，無需 Python。依序完成安裝、選擇交付方式、設定業務動作和驗收。\n\n應用取密與本機規則使用 `account_id`。檔案交付透過規則指定固定業務路徑，例如 `/etc/sample-app/database.json` 或 `/etc/sample-app/database.env`。A/B 規則宣告一個帳號 ID 並啟用 `allow_account_switch: true`，沿用同一檔案；內容中的 `account_id` 表示目前生效帳號。",
+  "native_install": "透過下方命令安裝目前 Core 隨附的用戶端原始碼，避免已發布的 1.0.2 套件缺少託管回呼。將 jumpserver.example.com 替換為 Core 位址；保留解壓後的 jms-pam-clients 目錄，Go 模組使用本機替換路徑。",
+  "managed_title": "事件監聽與業務切換",
+  "managed_intro": "實作下方的帳號變更回呼並啟動託管監聽即可。SDK 負責快照、即時取密、帳號與版本校驗、重試、指令認領及結果回報。業務回呼必須完成真實連線驗證、連線池切換與舊連線釋放後再返回。Python、Node.js 使用子類鉤子，Go 使用 OnAccountChanged，Java 使用 AccountEventListener。未實作業務切換時，範例會明確失敗。",
+  "managed_behavior": "帳號回呼透過有界事件佇列循序執行；一般更新失敗按 1–30 秒退避重試。業務回呼成功返回後才回報成功；結果上傳失敗時，同一次監聽僅重試上傳，不重複已完成的動作。指令先認領再執行，失敗的指令動作不自動重做。已處理帳號自動以完整快照回報使用情況，A/B 切換會替換目前帳號。撤銷範圍需實作連線清理回呼。使用帳號回報、取密或檔案交付本身不會確認業務生效。原始事件流與舊憑據鉤子保留顯式確認。業務處理仍需支援程序重啟後的冪等執行。",
+  "event_liveness": "閒置時每 10 秒傳送應用層 ping，約 30 秒收不到訊息則重連，以 1–30 秒指數退避並重新簽章。快照恢復目前狀態，不重播歷史事件。",
+  "managed_lifecycle_python": "watch_events 等待停止；start_events 不代表初始同步完成，服務須等待就緒。每個客戶端只有一個高層監聽器。stop_events 與 close 等待鉤子；鉤子可停止自己的客戶端。clone 重建子類別狀態。",
+  "managed_lifecycle_go": "WatchEvents 等待呼叫的 goroutine；StartEvents 不代表初始同步完成。每個客戶端只有一個高層監聽器。Stop 與 Close 請求取消，由外部 Wait 等待，勿在處理函式內 Wait。長操作須回應 context。",
+  "managed_lifecycle_java": "watchEvents 等待呼叫執行緒；startEvents 不代表初始同步完成。每個客戶端只有一個高層監聽器。訂閱與客戶端 close 會等待處理完成；鉤子可自行 close，awaitTermination 須由外部呼叫。",
+  "managed_lifecycle_node": "watchEvents 不阻塞事件迴圈；startEvents 不代表同步完成。每個客戶端只有一個高層監聽器。非同步鉤子循序 await 並收到 AbortSignal。close 取消後，由外部等待 stop() 或 done。鉤子勿等待自己的 done。clone 返回基礎 Client。",
+  "latest_credentials_title": "最新憑據與後端不可用",
+  "latest_credentials_behavior": "SDK 取密先請求 API，成功後替換保留值，不讓舊版本覆蓋新版本。只有逾時、網路錯誤或 HTTP 5xx 可回退到相同條件下已取得的值並標記本機來源；保留值不按時間過期。SDK 使用用戶端私有記憶體，clone 和重新啟動從空狀態開始。HTTP 401/403/404 或 credential_not_found（HTTP 400）會清空憑據並報錯。HTTP 426、成功回應格式錯誤不使用回退；可選中繼資料介面缺失不清空憑據。PAM Agent 在受保護狀態保留 store/services 宣告的帳號，未宣告的按需查詢不自動持久化。明確撤銷在 HTTP 刷新前生效，離線也相同；push 快照不代表儲存帳號的完整授權，成功對帳會核對目前應用授權。",
+  "live_refresh": "啟用高層監聽後，snapshot、credential.secret.updated / credential.switch.published / credential.refresh.requested 自動取密、替換保留值，再呼叫業務函式。刷新失敗保留上一份並重試。PAM Agent 也在更新通知後主動取密，後端故障時保留已有值。刷新與手動切換使用下方即時取得的呼叫；本地保留值不代表剛取得新版本，亦不自動確認輪換。",
+  "agent_config_format": "`update_config.format` 預設為 `auto`，省略與明確填寫的效果相同。依副檔名辨識：`.txt`、`.env`、`.properties` 使用 `env`，替換 `KEY=value`；`.yml`、`.yaml` 使用 `yaml`，替換頂層 `KEY: value`，新值寫為帶引號的字串。其他副檔名需明確指定 `env` 或 `yaml`。映射欄位必須已存在且只出現一次，其他設定保留。INI section、巢狀 YAML 等複雜格式使用 `files` + `template_file` 完整產生，或用 `script` 自訂替換。環境變數檔案更新後，應用仍需重新讀取檔案或重新啟動才會生效。",
+  "event_results": "使用 `account_id` 取得事件指定帳號。完成連線驗證與切換後，透過 `event_id` 回報 `success` 或 `failed`；收到事件或取密成功不代表套用成功。事件與重連快照包含 `event_id`、`account_id`、`account_revision`，套用前須檢查帳號版本。指令先以 `running` 認領；處理須具冪等性。",
+  "status_reporting_title": "應用狀態回報",
+  "status_reporting": "回報應用狀態和目前使用的帳號 ID。支援 `starting`、`running`、`degraded`、`stopping`、`stopped`、`error`。每次都是完整快照，空帳號清單會清除先前記錄。由應用在狀態變更或自己的心跳中呼叫，不會自動啟動背景回報。Python、Java、Node.js 遇到網路或 API 錯誤時預設回傳 false；Go 使用 `TryReportStatus`。嚴格模式可取得錯誤，無效參數仍會明確提示。呼叫使用設定的 HTTP 逾時，請避開影響業務回應的路徑。回報不會取得密碼、確認輪換或清除憑據快取。`error_code` 僅傳機器可讀錯誤碼，不要傳密碼或例外原文。透過 ClientInfo 查詢最後回報和時間。",
+  "onboarding_title": "接入前提與流程",
+  "agent_install_title": "安裝與啟動",
+  "agent_delivery_title": "選擇交付方式",
+  "agent_rules_title": "更新業務配置與 A/B 輪換",
+  "agent_format_title": "配置檔案格式",
+  "account_lookup_title": "查詢帳號與憑據",
+  "confirmation_title": "確認業務生效",
+  "validation_title": "接入驗收",
+  "first_account_title": "首次取得帳號憑據",
+  "sdk_install_title": "安裝 SDK 與身分配置",
+  "lifecycle_title": "監聽生命週期與結束",
+  "onboarding": "1. Create an application and authorize the accounts it may retrieve.\n2. Enable Account credential change notifications in the application when immediate updates are needed. This covers all authorized accounts. A/B switching uses a separate rotation policy.\n3. Download the application access materials and protect its AK/SK. Give each replica a stable, unique instance ID.",
+  "agent_overview": "在應用主機執行獨立 PAM Agent，無需 Python。依序完成安裝、選擇交付方式、設定業務動作和驗收。",
+  "agent_bootstrap": "在下載的 `pam-agent.json` 所在目錄執行。下方 Linux 服務命令需要 root 與 systemd。前台執行時使用符合主機系統與架構的執行檔。",
+  "agent_queries": "CLI 和 Socket 請以設定的應用使用者執行。`get_accounts` 僅列出授權帳號中繼資料；`get_secret` 按需取密，也適用於未訂閱 push 的帳號。密碼會寫到標準輸出，請在私人終端調試。前台模式請替換實際 Socket 路徑。",
+  "agent_validation": "1. Verify the instance is online and its authorized account scope is correct.\n2. Enable application notifications, change an authorized account credential and check its version in the delivered file or Socket. Inspect per-instance receipts and results in the application event history.\n3. For A/B switching, verify that the running application uses the new account and releases old connections before confirming success. Receipt, fetch and delivery do not prove business success.",
+  "sdk_workflow": "僅按需取密時，完成首次取密即可；主動更新或 A/B 輪換還需實作托管業務回呼並啟動監聽。SDK 處理協議與事件結果，業務驗證並切換真實連線。範例對應目前原始碼；新增 API 需要配套的 Core 與 SDK 建置，已發行的 1.0.2 套件尚未包含全部新介面。",
+  "sdk_validation": "1. 使用已授權帳號 ID 取密並驗證真實連線，不記錄密碼。\n2. 監聽事件時，核對首次同步及一次策略更新，業務回呼完成切換後才應回報成功。\n3. 分別檢查使用帳號、執行狀態和事件結果；取密或使用狀態上報不代表生效確認。",
+  "agent_confirmation": "業務驗證真實連線並完成切換後再確認事件。可用 `app_check` 成功後以 `confirm_on_success: true` 自動確認，或由業務驗證後顯式確認；同步檢查腳本不要反向呼叫確認介面。結果先持久化，`confirmed` 表示 Core 已接受，`pending` 會重試。\n\n結果為 success、failed 或 skip。未設定 app_check 的本地 service 在其他步驟成功後回報 skip，不計為應用已確認。failed 會阻止進入下一階段；重試成功或略過不會自動解除，須由管理員填寫原因並確認繼續，保留原始失敗記錄。",
+  "foreground_title": "前台執行（Linux / macOS / Windows）",
+  "source_install_title": "本機原始碼安裝（備用）",
+  "source_install": "若目前 Core 尚未提供原始碼下載介面，或需離線部署，取得配套原始碼放到 `/path/to/pam-clients`，再從業務目錄執行以下命令。請替換實際路徑。",
+  "credential_check_step": "可選：修改檔案前驗證新帳號連線。",
+  "update_config_step": "透過欄位映射、範本或腳本更新業務檔案。",
+  "reload_service_step": "重新載入或重新啟動固定服務，或執行固定腳本。",
+  "app_check_step": "驗證運行中業務已使用新連線，再確認生效。",
+  "foreground_binary": "前台二進位檔命名為 `pam-agent`（Windows 為 `pam-agent.exe`）；Linux/macOS 先執行 `chmod 0755 ./pam-agent`。",
+  "agent_environment_file": "EnvironmentFile 將使用者名稱、密碼和帳號中繼資料以明文 `KEY=value` 寫入私有 `.env` 檔，權限為 `0600`。業務 systemd 服務須明確配置 `EnvironmentFile=檔案路徑`，啟動時載入該服務的進程環境，不會設定主機全域環境。檔案更新後須重新啟動服務；僅 reload 不會取代已執行進程的環境變數。",
+  "agent_default_output_title": "store",
+  "store_model": "`store` and `services` are independent. `store.accounts` is a string array: `[\"all\"]` stores every authorized account, or list specific account IDs. Application notifications cover all authorized accounts when enabled. Local declarations control storage and business actions. On-demand access and scheduled synchronization also work with notifications disabled. Omit `store` for services-only use; an empty array stores nothing. Never combine `all` with IDs.",
+  "store_layout": "每個帳號按實際 account_id 個別產生檔案，A/B 也分開儲存；檔案含明文憑據，權限為 0600。正在改密的 A/B 非目前帳號暫不可用。成功核對授權後清理撤銷帳號的檔案。版本未變時只核對中繼資料，不重複取密；實際取密仍記錄稽核及輪換存取觀察。",
+  "services_model": "將下方業務物件加入 `services`，各業務使用唯一且穩定的 `name`。service 層的 `allow_account_switch` 預設 false；開啟後，有明確 A/B 關聯者跟隨目前帳號，其他帳號保持固定，只需宣告 A。`update_on_notification` 也在 service 層，預設 true；false 會等定時同步再執行業務動作，預設 300 秒，儲存及授權撤銷不受影響。各業務獨立記錄版本；所有相關業務檢查成功且設定 `app_check.confirm_on_success: true` 後才自動確認輪換。\n\n結果為 success、failed 或 skip。未設定 app_check 的本地 service 在其他步驟成功後回報 skip，不計為應用已確認。failed 會阻止進入下一階段；重試成功或略過不會自動解除，須由管理員填寫原因並確認繼續，保留原始失敗記錄。",
+  "aliases_model": "`services.accounts` 用 `id` 指定帳號。單帳號可直接使用 `username` / `secret`。多帳號必須使用唯一 alias，以 `database.username`、`cache.secret` 指定來源，A/B 切換不改 alias。宣告中的可選 `username` 只供閱讀，實際值取自 Core。全部帳號就緒才更新檔案並執行一次業務動作；缺少帳號或對應不明時，在寫入前報錯。",
+  "services_upgrade": "Core 與 PAM Agent 的協定版本及 `version` 統一為 1。`store` 與 `services` 獨立設定，不與舊結構 `delivery` / `rules` 混用。Core 僅同步帳號範圍及版本中繼資料，不下發本機腳本路徑；修改私有設定後重啟 PAM Agent。",
+  "services_portable": "macOS、Windows 或非 root Linux 先執行一次 `init-local`，再以 `run --local` 重用私有設定。支援 JSON 和環境變數檔案；systemd 動作只適用 Linux 服務模式。",
+  "store_all_label": "All accounts authorized for this application, independently of the notification setting.",
+  "store_selected_label": "只儲存明確宣告的帳號 ID。",
+  "agent_onboarding": "1. Create an application and authorize the accounts it may retrieve. Account IDs below are JumpServer account IDs.\n2. Declare accounts in store/services. Enable Account credential change notifications in the application for immediate updates to all authorized accounts; bind an A/B rotation policy only when switching is required.\n3. 在應用接入精靈下載身分設定並保護 AK/SK，`instance_id` 可省略。",
+  "pull_interval": "`pull_interval` 是全域拉取週期，單位為秒，必須為正整數，省略時預設 300。PAM Agent 啟動時立即同步，之後按週期核對帳號與憑據版本，僅在版本或目前帳號變更時取密。`update_on_notification: false` 的業務在下次定時拉取時更新；通知不會延後該週期。",
+  "services_field_names": "業務依 `update_config` → `reload_service` → `app_check` 執行：更新業務設定、重新載入或重啟服務（亦可執行固定腳本）、驗證運行中的業務。新欄位名稱需要新版 PAM Agent；`services` 的這三個步驟僅接受新名稱，舊欄位名稱會報錯。",
+  "agent_sample_title": "設定範例",
+  "configuration_blocks_help": "下方為 Linux/systemd 完整設定範例，包含應用身分、拉取週期、標準憑據檔案、本機 API 與業務服務。請替換應用身分、帳號 ID、系統使用者、檔案路徑、服務名稱與檢查指令碼，並預先部署指令碼。僅需檔案交付或本機 API 時，將 `services` 設為 `[]`。後續章節分別說明各區塊，全部屬於同一份設定檔。",
+  "store_purpose": "`store` 將憑據儲存為標準 JSON 或環境變數檔案，供應用透過檔案讀取。它決定儲存哪些帳號、輸出目錄、格式及擁有者。修改既有業務設定或重新載入服務，應在 `services` 中設定。",
+  "socket_purpose": "`socket` 設定本機 Unix Socket 介面，提供健康狀態、帳號清單、按需取密、帳號使用情況回報及業務結果確認。未設定 `store` 也可使用 Socket。取密範圍由 Core 中的應用授權決定；`store.accounts` 僅選擇輸出檔案的帳號，不限制 API 的帳號範圍。",
+  "socket_model": "`path` 預設為 `/run/jms-pam-agent/agent.sock`。`owner` 控制 Socket 存取及業務輸出檔案的預設擁有者，省略時依序使用 `store.owner`、PAM Agent 執行使用者。省略整個 `socket` 區塊仍會使用預設介面，不會停用。`init-local` 將 Socket 設為 `<directory>/run/agent.sock`，擁有者為目前使用者。\n\n非 root 執行時，可省略 `store.owner` 與 `socket.owner`，預設使用目前使用者；`init-local` 會自動將兩者設為目前使用者。以 root 執行且業務使用者需要讀取檔案或存取 Socket 時，再指定該使用者。`owner` 不會切換 PAM Agent 程序的執行使用者。",
+  "agent_instance_id": "`instance_id` 可省略或留空，PAM Agent 會產生 `<hostname>-<4 位隨機十六進位字元>`，例如 `orders-pod-a1b2`。明確設定或傳入 `--instance-id` 時優先使用指定值。安裝與 `init-local` 將 ID 儲存至輸出設定；直接執行時儲存至私有狀態檔，重新啟動後重用，不改寫輸入設定。K8s 多副本可共用省略此欄位的設定，每個副本須有獨立、可寫入的狀態目錄；無保留狀態的新副本會產生新 ID。",
+  "update_config_methods": "`services` 中每個物件代表一個業務服務。`update_config` 三選一：`file + fields_map` 修改既有欄位、`files + template_file` 依範本產生完整檔案、`script` 執行自訂更新。以下片段替換該服務的 `update_config`，每個服務僅選一種。",
+  "update_config_template": "範本適用於完整產生巢狀 JSON、INI 等設定。設定 `files[].format` 為 `template`，`template_file` 為本機絕對路徑。先渲染再原子替換檔案，權限 0600；省略 `owner` 時使用 `socket.owner`。`json` 函數處理 JSON 引號與跳脫字元。",
+  "update_config_payload_keys": "範本 `.Credentials` 與指令碼 `credentials` 均以宣告的 `services.accounts[].id` 為鍵，不能使用 alias。請替換 `<primary-account-id>`。A/B 切換後鍵仍是宣告的 A ID，值中 `AccountID`（指令碼為 `account_id`）指出目前生效帳號。",
+  "update_config_script": "以 `target` 宣告一個輸出路徑，或以 `targets` 宣告多個，供修改前備份。`script.path` 必須是預先部署的本機執行檔；`args` 僅放固定參數，憑據從標準輸入以 JSON 傳入。`timeout_seconds` 為 1–300 秒，預設 120。指令碼以 PAM Agent 使用者執行；退出碼 0 成功，非 0 或逾時會失敗並重試，因此須可重複執行。",
+  "update_config_script_payload": "標準輸入範例（節錄）：",
+  "update_config_script_example": "以下 Linux/macOS Python 3 範例更新既有 JSON 的 database 欄位，保留其他設定與擁有者，以 0600 原子替換。預先建立目錄與初始 JSON，部署指令碼並授予執行權限。自訂指令碼需自行處理輸出格式、權限及擁有者。",
+  "update_config_apply": "範本或指令碼成功僅代表設定更新完成。需要重新載入或業務驗證時，在同一服務設定 `reload_service`、`app_check`。先檢查設定，再重新啟動 PAM Agent：",
+  "overview_title": "应用集成概览",
+  "overview_relationships_title": "先了解授权、通知与轮换",
+  "overview_relationships": "1. **账号授权**决定应用可以按需获取哪些账号的凭据。安装客户端前，先完成应用授权。\n2. **账号凭据变更通知**是应用级开关，覆盖全部授权账号。应用需要跟随账号密码更新时开启，无需创建订阅策略。\n3. **A/B 账号切换**使用独立绑定的轮换策略，先将业务切到另一个账号，再修改原账号密码。两个账号都须获得授权；周期、等待条件、取消与恢复请查看具体策略中的“轮换运行说明”。",
+  "overview_choices_title": "选择接入方式",
+  "overview_choices": "依「由誰將 PAM 管理的帳號密碼套用至業務服務」選擇接入方式。Socket API 屬於透過 PAM Agent 接入的方式：應用程式呼叫本機 API，由 Agent 負責與 PAM 通訊。\n\n| 接入方式 | 接入特點 | 職責分工 |\n| --- | --- | --- |\n| PAM Agent | 透過設定、範本或適配指令碼接入，適合既有業務服務。 | Agent 取得並更新業務需要的帳號密碼，依設定透過欄位對應、範本或適配指令碼更新業務設定，執行服務重新載入或重新啟動，並驗證憑據生效。 |\n| SDK | 使用對應語言的 SDK，便於在業務程式碼中直接呼叫。 | 業務服務引入對應語言的 SDK，直接連線至 PAM。SDK 處理 PAM 通訊及事件機制；服務本身在業務回呼中實作連線驗證、憑據切換及舊連線釋放。 |\n| Socket API | 支援跨語言接入，減少業務對 JumpServer SDK 的依賴，Agent 可獨立於業務應用程式升級。 | 應用程式透過本機 Agent 的 Unix Socket HTTP / WebSocket 介面取得憑據、接收通知及回報結果。Agent 處理 PAM 驗證、憑據更新及結果回報重試；應用程式自行驗證及切換業務連線。 |\n\nAgent 的自動處理以設定的服務適配及檢查為準。三種方式都需要驗證業務實際使用了新憑據，僅取得或交付成功不代表業務切換成功。",
+  "overview_flow_title": "接入与验收顺序",
+  "overview_flow": "1. 建立應用程式，授權帳號，下載並保護應用程式身分設定。\n2. 依套用憑據的責任分工，選擇 Agent 適配服務、業務整合 SDK，或透過 Agent 的 Socket API 互動。安裝對應元件，先取得一個帳號並驗證實際連線。\n3. 需要自動更新時，開啟應用程式通知，設定 Agent 業務動作或實作應用程式本身的連線切換；需要 A/B 切換時，再繫結輪換策略並允許跟隨目前帳號。\n4. 驗證一次帳號更新或 A/B 切換：執行中的業務採用新憑據、舊連線釋放、業務處理結果成功。僅接收事件、取得憑據或寫入檔案不足以通過驗收。",
+  "overview_reading_title": "后续查阅位置",
+  "overview_reading": "「Agent 接入」說明部署及業務服務適配，包括憑據檔案、設定更新、重新載入或重新啟動及生效檢查；「SDK 接入」說明各語言安裝及業務回呼；「Socket API 接入」說明本機 API 呼叫、取得憑據、通知、業務結果及 A/B 切換。「事件與指令」集中解釋通用事件資料、快照、回執及手動指令。每個帳號切換策略內的「輪換執行說明」解釋該策略的週期、阻塞及復原。",
+  "protocol_title": "事件与指令",
+  "protocol_intro": "本参考适用于各语言 SDK 和 PAM Agent。常规接入优先使用 SDK 托管回调或 Agent 业务服务；自行实现事件消费者时再使用底层协议。",
+  "protocol_events_title": "事件职责",
+  "protocol_events": "| 事件 | 应用职责 |\n| --- | --- |\n| credential.secret.updated / credential.switch.published / credential.refresh.requested、snapshot 条目 | 获取事件指定的账号、校验版本，完成业务应用后上报结果。SDK 托管回调负责协议处理。 |\n| app.scope.updated | 对账范围并清理失效状态。解除轮换绑定不等于撤销账号授权。 |\n| `rotation.*`（如 `rotation.started`、`rotation.completed` 等）、`credential.change.*`（如 `credential.change.started`、`credential.change.completed` 等） | 更新进度、日志或告警，不重复应用凭据，也不对这些通知确认业务成功。 |\n| credential.switch.requested、app.restart.requested | 管理员针对选定实例的手动指令，须认领、执行并上报指令结果。 |",
+  "protocol_fields_title": "事件字段",
+  "protocol_fields": "| 字段 | 含义 |\n| --- | --- |\n| event_id | 用于接收回执和业务结果的事件标识。snapshot 本身无需回执，其中的凭据条目可有各自的 event_id。 |\n| event / occurred_at | 事件类型和发布时间。 |\n| account_id / account_revision | 实际目标账号及密码版本；应用前实时获取的账号版本须匹配。 |\n| credential_key / revision | A/B 策略的发布元数据；普通账号通知使用账号版本，不混用两种版本。 |\n| credential_mode | alternating_rotation 表示 A/B 策略，subscription 表示应用级账号通知，无需订阅策略；应用范围事件可能为 null。 |\n| account_switch.account_ids | A/B 切换关联的账号。 |\n| operation_id | 关联同一次变更或轮换周期中的事件。 |\n| command_id / expires_at | 手动指令标识和执行截止时间，使用独立的指令结果接口。 |",
+  "protocol_snapshot_title": "快照与授权范围",
+  "protocol_results_title": "接收回执与业务结果",
+  "protocol_commands_title": "指令执行与结果",
+  "protocol_commands": "管理员选择目标实例和有效期。账号轮换中使用 credential.switch.requested 应用已发布的目标账号；应用运维使用 app.restart.requested 重启应用。\n\n1. 通过 GET /api/v1/accounts/credential-client/commands/ 获取待处理指令，或通过 WebSocket 接收。\n2. 向 POST /api/v1/accounts/credential-client/command-result/ 上报 status: running 认领指令；仅 accepted 为 true 时执行。\n3. 实际切换或重启并验证成功后，上报 success；失败时上报 failed 和安全错误码。\n\n托管 SDK 回调自动认领并上报结果。received 仅代表收到指令。自动轮换进度事件只更新进度，不重复执行指令。",
+  "protocol_connection_title": "连接保活",
+  "protocol_snapshot": "初次連線、重連及範圍變化時，Core 傳送 snapshot。credentials 包含應用開啟通知後的全部授權帳號，以及已綁定且仍有授權的有效 A/B 輪換策略。每項依 credential.secret.updated / credential.switch.published / credential.refresh.requested 處理，使用 event_id、account_id 和 account_revision。快照也包含 authorized_account_ids；完整授權帳號中繼資料可透過 get_accounts 查詢。解除輪換策略綁定不等於撤銷帳號授權。",
+  "protocol_catalog_title": "完整事件清单",
+  "protocol_catalog_intro": "本页列出当前应用事件、轮换操作指令和连接控制消息。轮换详情展示进度，应用按事件职责执行。",
+  "protocol_event_name": "事件标识",
+  "protocol_event_meaning": "含义",
+  "protocol_catalog_accounts_title": "凭据与范围事件",
+  "protocol_catalog_accounts_help": "credential.secret.updated / credential.switch.published / credential.refresh.requested 负责应用凭据；app.scope.updated 和 snapshot 负责范围对账。绑定消失时停止跟随策略并保留仍授权账号的使用状态；实际授权消失时才停用本地取密、清理凭据并通知业务释放连接。",
+  "protocol_event_credential_secret_updated": "帳號憑證內容及版本已更新。依事件帳號即時取密並套用；此事件不表示切換帳號。",
+  "protocol_event_credential_switch_published": "已發布本輪目標帳號與策略版本，取消時也用於發布切回原帳號。依事件目標帳號取密並套用；發布不等於應用已切換成功。",
+  "protocol_event_credential_refresh_requested": "要求重新取得並套用目前憑證，用於新增授權、手動重新整理與快照核對；不表示密碼已改變，也不啟動新輪換。",
+  "protocol_event_app_scope_updated": "账号授权、通知开关或轮换策略绑定变化。按 authorized_account_ids 判断账号是否仍获授权，再通过 snapshot 对账通知项和轮换绑定；解除绑定不应关闭仍获授权账号的连接。",
+  "protocol_catalog_changes_title": "通用改密事件",
+  "protocol_catalog_changes_help": "通用任务生命周期通知用于进度与告警，不因此再次取密或确认业务成功；通过 credential.secret.updated / credential.switch.published / credential.refresh.requested 或 snapshot 应用凭据。",
+  "protocol_event_credential_change_started": "改密任务进入等待或执行阶段，不代表远端密码已改变。",
+  "protocol_event_credential_change_completed": "改密任务成功，不代表应用已经采用新凭据。",
+  "protocol_event_credential_change_failed": "改密失败或结果无法核验，检查任务及远端账号。",
+  "protocol_catalog_rotation_title": "轮换进度事件",
+  "protocol_catalog_rotation_help": "这些通知说明轮换进度与结果。应用通过 credential.secret.updated / credential.switch.published / credential.refresh.requested 或 snapshot 切换，不因每条进度通知重复执行。",
+  "protocol_event_rotation_verify_started": "开始验证备用账号能否登录。",
+  "protocol_event_rotation_verify_failed": "备用账号验证失败，本次不发布切换。",
+  "protocol_event_rotation_verify_cancelled": "备用账号验证已取消。",
+  "protocol_event_rotation_started": "轮换已发布目标账号并进入切换阶段。",
+  "protocol_event_rotation_waiting_for_app": "等待必需应用实例完成切换并确认。",
+  "protocol_event_rotation_source_waiting": "所有參與實例確認或略過應用驗證，且失敗已由管理員確認後，才開始原主帳號無取密觀察期。",
+  "protocol_event_rotation_source_ready": "原主账号无取密窗口和客户端确认条件达标，可以继续改密。",
+  "protocol_event_rotation_completed": "原主账号改密已核验，本轮轮换完成。",
+  "protocol_event_rotation_failed": "轮换进入改密失败或需要核验恢复的状态。",
+  "protocol_event_rotation_force_stopped": "管理员跳过剩余恢复确认，强制结束周期。",
+  "protocol_event_credential_switch_requested": "要求选定实例应用已经发布的账号及版本，不会启动新轮换。",
+  "protocol_event_app_restart_requested": "执行应用支持的重启动作，并验证健康状态。",
+  "protocol_catalog_connection_title": "连接与回执消息",
+  "protocol_catalog_connection_help": "SDK 和 Agent 管理保活及接收回执。snapshot、pong 无需 received 回执；快照中的凭据条目单独进行应用处理。",
+  "protocol_event_snapshot": "Core 在连接、重连或范围变化时发送当前通知范围及授权账号 ID。",
+  "protocol_event_ping": "客户端向 Core 发送应用层保活消息。",
+  "protocol_event_pong": "Core 对应用层 ping 的响应。",
+  "protocol_event_received": "客户端确认已读取事件，不表示业务成功。",
+  "protocol_event_rotation_verify_skipped": "已依憑據策略跳過備用帳號登入驗證。",
+  "socket_title": "Socket API 接入",
+  "socket_intro": "業務應用透過本機 PAM Agent 接入，無需安裝 JumpServer SDK，也無需在業務進程保存應用 AK/SK。底層使用 Unix Domain Socket，不是 TCP。下方提供完整英文協定參考。",
+  "socket_transport": "The transport is a Unix Domain Socket (AF_UNIX), not TCP. Connect to its filesystem path; no IP address or port is opened. HTTP/JSON requests and the WebSocket event channel share this socket. The localhost URL supplies the HTTP Host only. Agent-to-Core traffic still uses HTTPS/WSS.",
+  "socket_config": "Add a socket service to the Agent configuration. Use the same account declarations and allow_account_switch rules as file delivery. The declared A ID remains the map key while account_id identifies the active A/B account. Socket services cannot also configure update_config, reload_service, credential_check or app_check. restart_supported is an explicit opt-in for business restart commands.",
+  "socket_workflow": "Connect, read the initial snapshot, retrieve the delivery credentials, verify new real connections, replace business connections and release old sessions, then submit success. Receiving a notification or fetching a password never proves that the business has switched. A failed callback submits failed and is retried after the Agent backoff.",
+  "socket_snapshots": "Every connection starts with the latest snapshot; this is current-state reconciliation, not historical replay. delivery contains metadata only, including delivery_id, declared-account keys and exact account/policy revisions. Revocations are delivered even during a Core outage; revoked_account_ids requires closing old sessions. With no complete credentials, a delivery may be absent while refresh is pending. Each independently applied business instance needs its own service_id. Only one WebSocket connection per service is accepted.",
+  "socket_results": "Return the exact delivery_id with success or failed. The Agent persists accepted results before reporting to Core and waits for every relevant service before confirming a credential event. accepted means locally saved, not that Core has already accepted it. Duplicate successful results are idempotent; a superseded version returns HTTP 409. After failed, retry_ready becomes true after 1–30 seconds. If a result response is lost, retry the result rather than repeating successful business work. Callbacks must be idempotent: a crash between a business effect and its local ACK cannot guarantee exactly-once execution.",
+  "socket_commands": "Commands are claimed by the Agent before delegation. Restart commands appear in commands only for services with restart_supported=true. Report command.result after restart and readiness validation; success or failure is persisted and Core reporting is retried without executing the command again. A/B switch commands reuse credential delivery and its business result. Expired commands cannot be acknowledged.",
+  "socket_status": "Business status is separate from credential confirmation. Use starting, running, degraded, stopping, stopped or error and a short non-secret error_code. Account usage is updated only after business success, and the Agent aggregates all service reports. GET /v1/usage returns the aggregate. The existing POST /v1/usage replaces the instance-wide explicit account declaration; it does not acknowledge events.",
+  "socket_boundary": "Unix socket ownership is the access boundary. service_id identifies a business consumer, not a separate security identity: processes able to open the same socket share the application authorization. Keep unrelated trust domains on separate Agent instances/sockets. Events omit passwords; retrieve credentials explicitly and never log them. Polling the service snapshot and posting results is supported when a language has no Unix-socket WebSocket client.",
+  "socket_example": "The Python example uses websockets, not a JumpServer SDK. By default it only observes metadata and never acknowledges business success. Implement the Business callbacks and call run(socket_path, service_id, business) for real processing. On a new business process, initialize connections from the current delivery even when it was applied by the previous process. Persist business-side delivery IDs when crash-safe de-duplication is required.",
+  "agent_account_result": "CLI/Socket 取密及業務憑據讀取回傳 `account`、`source`、`last_pull_at`。`account.version` 是實際帳號的憑據版本；一般結果不再包含策略版本、`account_revision` 或 `event_id`。`source` 為 `api` 表示即時從 Core 取密，`local` 表示讀取本機快取。`last_pull_at` 是該帳號最後成功從 Core 取密的 RFC 3339 時間，即使版本相同仍會更新；隨快取持久化並於重新啟動後保留。中繼資料同步、快取讀取及失敗請求均不更新時間。舊快取缺少時間時，下次線上同步會實際取密一次並補齊，即使版本相同；離線或取密失敗仍回傳 null，之後同步重試。成功補齊後，版本相同不再重複取密。僅按需取密不會啟用離線憑據保留。\n\n`event_id` 留在通知中繼資料及腳本通知外層，用於回報套用結果，不屬於帳號欄位。快照重用符合帳號、版本、策略及用戶端的最新事件，無符合項目則建立補發事件。腳本透過 `credentials[selector].account` 讀取；既有 Go 範本、欄位映射及 EnvironmentFile 變數保留原名稱。既有 JSON 讀取程式需適配巢狀 account 結構。",
+  "agent_file_result": "憑據 JSON 檔案只保留 `account`，不顯示 `source` 或 `last_pull_at`。拉取時間集中寫到 `store.root` 目錄同層的 `last_pull_at.json`，依實際帳號 ID 記錄，私有狀態亦保留。即時取密成功時，即使版本相同，也立即更新診斷檔案，不改寫憑據檔案。僅核對版本、讀取快取或取密失敗均不更新時間；撤銷帳號時移除對應記錄。",
+  "protocol_catalog_rotation_actions_title": "账号轮换的手动操作",
+  "protocol_catalog_rotation_actions_help": "credential.switch.requested 要求选定实例应用本轮已发布的目标账号和版本，用于管理员手动推动或重试应用切换；不启动新轮换。",
+  "protocol_catalog_operations_title": "应用运维指令",
+  "protocol_catalog_operations_help": "app.restart.requested 请求重启应用并验证健康状态。账号轮换的手动切换指令见上一节。",
+  "curl_intro": "使用签名 HTTP 请求读取应用授权账号的当前凭据。",
+  "curl_config": "设置服务端、应用身份、组织、实例 ID 和账号 ID。",
+  "curl_response": "响应包含账号、资产及凭据版本；密码仅通过签名取密接口返回。",
+  "curl_errors": "检查身份、授权、签名和实例 ID。",
+  "protocol_failure_review": "管理員使用具備 accounts.change_applicationcredential 權限的使用者工作階段確認繼續。提交目前的 failure_id 與原因；過期失敗記錄或策略版本會被拒絕。操作保留稽核，不改寫客戶端結果。",
+  "audit_catalog_title": "活動日誌與協定事件對應",
+  "audit_catalog_intro": "活動日誌記錄稽核動作；事件日誌依協定類型顯示通知、指令及其投遞和處理狀態。稽核動作與協定通知是兩套類型。同一次操作可能產生多筆日誌或通知；下表列出可能的關聯，不代表已投遞，實際事件和結果以記錄詳情為準。收到通知、取得憑據、套用新憑據、略過校驗及管理員確認分開記錄。credential_fetched 另外顯示於取密記錄。",
+  "audit_type_label": "活動類型",
+  "audit_code_label": "活動代碼",
+  "audit_protocol_label": "相關通知 / 訊息",
+  "audit_no_protocol": "無固定協定事件",
+  "audit_events": {
+    "command_requested": {
+      "name": "傳送應用程式指令",
+      "meaning": "管理員要求選定執行個體套用已發佈憑據或重新啟動應用程式；不表示發起新的輪換。"
+    },
+    "command_result": {
+      "name": "應用程式處理結果",
+      "meaning": "用戶端回報憑據套用或手動指令的進度與結果；輪換失敗在重試成功後仍須管理員確認。"
+    },
+    "configuration_created": {
+      "name": "建立接入或輪換設定",
+      "meaning": "建立應用程式或輪換策略；涉及範圍變更時可能傳送 app.scope.updated。"
+    },
+    "configuration_updated": {
+      "name": "修改接入或輪換設定",
+      "meaning": "修改應用程式或輪換設定；涉及範圍變更時可能傳送 app.scope.updated。"
+    },
+    "configuration_deleted": {
+      "name": "刪除接入或輪換設定",
+      "meaning": "刪除應用程式或輪換策略；這不是使用新憑據的結果。"
+    },
+    "authorization_granted": {
+      "name": "新增憑據授權或綁定",
+      "meaning": "新增憑據授權或輪換綁定並要求重新整理；綁定本身不擴大帳號存取授權。"
+    },
+    "authorization_revoked": {
+      "name": "移除憑據授權或綁定",
+      "meaning": "移除授權或輪換綁定；只有實際失去帳號授權時，才應釋放業務連線。"
+    },
+    "credential_fetched": {
+      "name": "取得憑據",
+      "meaning": "取密呼叫另外顯示於取密記錄；成功取得不證明業務已使用新憑據。"
+    },
+    "credential_secret_updated": {
+      "name": "帳號密碼版本更新",
+      "meaning": "帳號密碼版本變更，應用程式應重新取密並套用；不切換目前的 A/B 帳號。"
+    },
+    "credential_switch_published": {
+      "name": "發佈帳號切換",
+      "meaning": "發佈 A/B 目標或還原帳號及策略版本；發佈不代表應用程式已完成切換。"
+    },
+    "credential_refresh_requested": {
+      "name": "要求套用目前憑據",
+      "meaning": "要求取得並套用目前發佈版本；不表示密碼已變更或新輪換開始。"
+    },
+    "credential_republished": {
+      "name": "重新發佈憑據通知",
+      "meaning": "手動重新整理或快照對帳時，再次要求套用目前憑據；密碼版本未必變更。"
+    },
+    "credential_confirmed": {
+      "name": "確認已套用新憑據",
+      "meaning": "用戶端確認目前帳號或策略版本已成功套用；與事件回執和取密分開記錄。"
+    },
+    "credential_confirmation_skipped": {
+      "name": "略過應用程式校驗",
+      "meaning": "其他交付步驟成功後，用戶端回報 skip 略過選用的應用程式校驗；不表示校驗通過。"
+    },
+    "application_failure_reviewed": {
+      "name": "管理員確認繼續",
+      "meaning": "管理員填寫原因以解除執行個體的失敗阻擋；保留原始失敗，不改寫為校驗成功。"
+    },
+    "credential_stream_connected": {
+      "name": "憑據事件串流連線",
+      "meaning": "用戶端連上通知串流，隨後透過 snapshot 對帳；連線不代表憑據套用成功。"
+    },
+    "credential_stream_disconnected": {
+      "name": "憑據事件串流中斷",
+      "meaning": "用戶端中斷通知串流；本身不表示業務連線失敗。"
+    },
+    "rotation_step": {
+      "name": "輪換階段變更",
+      "meaning": "記錄備用帳號校驗、應用程式等待、原帳號取密觀察及週期結果；具體階段請看詳情。"
+    },
+    "rotation_started": {
+      "name": "開始帳號輪換",
+      "meaning": "目標帳號已發佈，開始應用程式切換流程；輪換尚未完成。"
+    },
+    "rotation_cancelled": {
+      "name": "取消或強制結束輪換",
+      "meaning": "一般取消會發佈原帳號並等待還原確認；強制結束會略過剩餘恢復確認。"
+    },
+    "secret_change_started": {
+      "name": "開始帳號改密",
+      "meaning": "改密任務已排入佇列或開始執行；遠端密碼可能尚未變更。"
+    },
+    "secret_change_completed": {
+      "name": "帳號改密完成",
+      "meaning": "改密任務成功；不代表業務應用程式已更新憑據。"
+    },
+    "secret_change_failed": {
+      "name": "帳號改密失敗",
+      "meaning": "任務失敗或結果無法確認；需檢查任務和遠端帳號。"
+    },
+    "client_registered": {
+      "name": "註冊用戶端執行個體",
+      "meaning": "註冊 SDK 或 Agent 執行個體；註冊不表示憑據已套用。"
+    },
+    "client_enabled": {
+      "name": "啟用用戶端執行個體",
+      "meaning": "允許執行個體依現有授權恢復存取；不新增帳號授權。"
+    },
+    "client_disabled": {
+      "name": "停用用戶端執行個體",
+      "meaning": "執行個體被停用，後續存取將被拒絕；此操作不修改帳號密碼。"
+    },
+    "notification": {
+      "name": "應用程式通知投遞",
+      "meaning": "記錄 Webhook 投遞與重試；HTTP 送達不代表憑據套用成功，實際事件代碼請看投遞詳情。"
+    },
+    "application_secret_reset": {
+      "name": "重設應用程式接入金鑰",
+      "meaning": "重設應用程式連接 JumpServer 的身分金鑰；不是業務帳號密碼輪換。"
+    }
+  }
+}
