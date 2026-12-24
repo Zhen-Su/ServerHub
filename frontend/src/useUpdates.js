@@ -1,4 +1,5 @@
 import { onMounted, onUnmounted, ref, watch } from 'vue'
+import { apiRoot } from './api'
 
 // The stream contains no dashboard data. Re-read the authenticated view
 // after each change and on every reconnect, including a missed event.
@@ -23,7 +24,7 @@ export function useUpdates(user, refresh, expire) {
   }
   function connect() {
     if (!user.value || document.hidden || source || !window.EventSource) return
-    const events = new EventSource('/api/events')
+    const events = new EventSource(apiRoot + '/events')
     source = events
     function armWatchdog() {
       clearTimeout(watchdog)
