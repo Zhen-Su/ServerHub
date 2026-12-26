@@ -1,4 +1,17 @@
 export const apiRoot = '/api/v1/serverhub'
+// Cookies share a domain across ports. The isolated SSO preview uses its own pair.
+let csrfName = 'sh_csrf'
+
+export function readSsoError() {
+  const url = new URL(window.location.href)
+  if (!url.searchParams.has('sso_error')) return ''
+  const error = url.searchParams.get('sso_error')
+  url.searchParams.delete('sso_error')
+  window.history.replaceState(null, '', url)
+  if (error === 'denied') return '此账号未获得访问权限，请联系管理员。'
+  if (error === 'expired') return '认证请求已过期，请重新登录。'
+  return '暂时无法完成统一认证，请稍后重试。'
+}
 
 export async function api(path, method = 'GET', data) {
   const options = {
@@ -10,7 +23,8 @@ export async function api(path, method = 'GET', data) {
   }
   // 在每次写操作前读取，登录时会轮换 CSRF 令牌。
   if (method !== 'GET') {
-    const token = document.cookie.match(/(?:^|;\s*)sh_csrf=([^;]+)/)?.[1]
+    const token = document.cookie.split(';').map(part => part.trim()).find(part => part.startsWith(csrfName + '='))
+      ?.slice(csrfName.length + 1)
     if (token) options.headers['X-CSRFToken'] = token
   }
   if (data !== undefined) options.body = JSON.stringify(data)
@@ -37,6 +51,7 @@ export async function api(path, method = 'GET', data) {
     if (result?.sessions_at) err.sessions_at = result.sessions_at
     throw err
   }
+  if (path === '/me') csrfName = result?.sso_mock ? 'sh_sso_csrf' : 'sh_csrf'
   return result
 }
 export function duration(m) {

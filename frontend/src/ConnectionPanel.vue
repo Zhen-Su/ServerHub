@@ -10,6 +10,7 @@ const access = ref(null)
 const connection = computed(() => (shared ? { ...props.item, ...access.value } : props.currentAsset))
 const useClient = ref(false)
 const client = computed(() => connection.value.ssh_client)
+const sso = computed(() => client.value?.sso || props.user.sso)
 const clientFields = [
   ['host', '主机'],
   ['port', '端口'],
@@ -97,7 +98,11 @@ async function prepare() {
                 </button>
               </dd>
             </div>
-            <div>
+            <div v-if="sso">
+              <dt>认证</dt>
+              <dd>选择键盘交互（Keyboard Interactive）。在浏览器确认后，回到客户端按回车。</dd>
+            </div>
+            <div v-else>
               <dt>密码</dt>
               <dd>在客户端输入 ServerHub 登录密码</dd>
             </div>
@@ -114,7 +119,8 @@ async function prepare() {
               <Copy />
             </button>
           </div>
-          <p class="sub fine">请按提示输入 <strong>ServerHub 登录密码</strong>。</p>
+          <p v-if="sso" class="sub fine">按终端提示打开授权页面，核对服务器和授权码后确认连接。</p>
+          <p v-else class="sub fine">请按提示输入 <strong>ServerHub 登录密码</strong>。</p>
         </template>
         <p class="sub fine ssh-identity">
           <template v-if="user.connection_username && user.connection_username !== user.username">
@@ -128,7 +134,8 @@ async function prepare() {
       </p>
       <div v-if="shared" class="notice">
         <Info />
-        <span v-if="connection.ssh_command">共享时可直接使用 SSH 命令或保存的 Xshell 会话，无需先登录 ServerHub。</span>
+        <span v-if="sso">仅确认自己发起的 SSH 连接，请勿向他人转发授权码。</span>
+        <span v-else-if="connection.ssh_command">共享时可直接使用 SSH 命令或保存的 Xshell 会话，无需先登录 ServerHub。</span>
         <span v-else>共享时可直接连接，使用结束后请断开连接。</span>
       </div>
       <div v-else class="notice">

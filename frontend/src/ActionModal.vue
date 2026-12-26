@@ -502,6 +502,9 @@ async function submit() {
       <p class="desc" v-if="kind === 'disable' || kind === 'enable'">
         确认{{ kind === 'enable' ? '启用' : '停用' }}成员 {{ item.name }} 的登录和连接账号？
       </p>
+      <div v-if="kind === 'disable'" class="notice warning">
+        <TriangleAlert />停用后将断开该成员的 SSH 连接，取消排队并释放独占。
+      </div>
       <p class="desc" v-if="kind === 'remove'">
         确认从服务器池移出 {{ item.name }}？服务器、托管账号和历史记录均会保留，以后可重新导入。
       </p>

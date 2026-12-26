@@ -7,13 +7,13 @@ import { api, hostBlock } from './api'
 import { openTerminal } from './terminal'
 import '@xterm/xterm/css/xterm.css'
 
-const props = defineProps({ item: Object, currentAsset: Object, now: Number, user: Object, account: String })
+const props = defineProps({ item: Object, currentAsset: Object, now: Number, user: Object, account: String, expired: Boolean, resume: Boolean })
 const emit = defineEmits(['close'])
 const hostMessage = computed(() => hostBlock(props.currentAsset, props.now))
 const shared = !props.item.lease
 const dialog = ref(), screen = ref(), stage = ref('idle'), error = ref('')
 const states = { idle: '待连接', connecting: '连接中', online: '已连接', closed: '已断开' }
-let term, fit, transport, resize, disposed = false
+let term, fit, transport, resize, disposed = false, resume = props.resume
 
 function disconnected(message) {
   if (disposed) return
@@ -25,14 +25,20 @@ function disconnected(message) {
 }
 
 async function connect() {
-  if (hostMessage.value || stage.value === 'connecting' || stage.value === 'online') return
+  if (props.expired || hostMessage.value || stage.value === 'connecting' || stage.value === 'online') return
   error.value = ''
   stage.value = 'connecting'
   term.reset()
   fit.fit()
   try {
-    const credentials = await api('/assets/' + props.item.id + '/terminal', 'POST', {})
-    if (disposed) return
+    const data = resume ? { resume: true } : {}
+    resume = false
+    const credentials = await api('/assets/' + props.item.id + '/terminal', 'POST', data)
+    if (disposed || props.expired) return
+    if (credentials.sso_url) {
+      location.assign(credentials.sso_url)
+      return
+    }
     transport = openTerminal(credentials, {
       dimensions: () => ({ cols: Math.min(1000, term.cols), rows: Math.min(500, term.rows) }),
       output: (bytes) => term.write(bytes),
@@ -104,9 +110,11 @@ onBeforeUnmount(() => {
         <p>
           当前 ServerHub 账号为 <b>{{ user.username }}</b>
         </p>
-        <p v-if="hostMessage" class="shell-error" role="status">{{ hostMessage }}</p>
+        <p v-if="expired" class="shell-error" role="status">网页登录已失效，请关闭终端并重新登录。</p>
+        <p v-else-if="hostMessage" class="shell-error" role="status">{{ hostMessage }}</p>
         <p v-else-if="error" class="shell-error" role="alert">{{ error }}</p>
-        <button class="btn primary" :disabled="!!hostMessage || stage === 'connecting'">
+        <button v-if="expired" type="button" class="btn primary" @click="emit('close')">返回登录</button>
+        <button v-else class="btn primary" :disabled="!!hostMessage || stage === 'connecting'">
           <LoaderCircle v-if="stage === 'connecting'" class="spin" />{{
             stage === 'connecting' ? '正在连接…' : '重新连接'
           }}
@@ -114,8 +122,11 @@ onBeforeUnmount(() => {
       </form>
     </div>
     <div class="shell-foot">
-      SSH · {{ item.ip }}
-      <span>{{ shared ? '共享连接 · 关闭终端后断开' : '关闭终端会断开连接，保留独占时间' }}</span>
+      <template v-if="expired">网页登录已失效，重新连接前请先登录。</template>
+      <template v-else>
+        SSH · {{ item.ip }}
+        <span>{{ shared ? '共享连接 · 关闭终端后断开' : '关闭终端会断开连接，保留独占时间' }}</span>
+      </template>
     </div>
   </dialog>
 </template>

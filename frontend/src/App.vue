@@ -25,7 +25,7 @@ import {
   FolderCog,
   X,
 } from 'lucide-vue-next'
-import { api, stamp, avatarType, assetState, sharing, onlinePeople } from './api'
+import { api, apiRoot, readSsoError, stamp, avatarType, assetState, sharing, onlinePeople } from './api'
 import { useUpdates } from './useUpdates'
 import StatArt from './StatArt.vue'
 import Pool from './Pool.vue'
@@ -34,6 +34,7 @@ import RegisterServer from './RegisterServer.vue'
 import GroupManager from './GroupManager.vue'
 import AssignGroups from './AssignGroups.vue'
 const WebTerminal = defineAsyncComponent(() => import('./WebTerminal.vue'))
+const MemberAccess = defineAsyncComponent(() => import('./MemberAccess.vue'))
 const options = ref({})
 
 const profile = ref(null),
@@ -50,12 +51,14 @@ const assets = ref([]),
   history = ref([]),
   members = ref([])
 const groupOptions = computed(() => [{ id: null, name: '默认分组' }, ...groups.value])
-const modal = ref(null),
+const terminal = ref(null),
+  modal = ref(null),
   menu = ref(''),
   msg = ref(''),
   problem = ref(''),
   loading = ref(false)
-const username = ref(''),
+const localLogin = ref(false),
+  username = ref(''),
   password = ref(''),
   loginError = ref(''),
   showPwd = ref(false)
@@ -119,14 +122,20 @@ function notify(message) {
     msg.value = ''
   }, 3500)
 }
-function open(kind, item = null) {
+function open(kind, item = null, resume = false) {
   menu.value = ''
+  // Keep the active transport independent from the web login lifetime.
+  if (kind === 'terminal') {
+    terminal.value = { item, user: user.value, account: options.value.account, resume }
+    modal.value = null
+    return
+  }
   modal.value = { kind, item }
 }
 function closeModal() {
   const kind = modal.value?.kind
   modal.value = null
-  if (['details', 'connect', 'terminal', 'claim', 'queue'].includes(kind)) refresh()
+  if (['details', 'connect', 'claim', 'queue'].includes(kind)) refresh()
 }
 function navigate(id) {
   page.value = id
@@ -181,6 +190,11 @@ async function refresh(manual = false) {
       target === 'history' ? api('/history') : target === 'members' ? api('/users') : null,
     ])
     if (seq !== generation || user.value !== viewer) return
+    if (board.user_id && board.user_id !== viewer.id) {
+      clearSession()
+      loginError.value = '登录账号已切换，请刷新页面。'
+      return
+    }
     options.value = {
       manageAssets: board.manage_assets,
       manageUsers: profile.value.manage_users,
@@ -249,7 +263,9 @@ function clearSession() {
   options.value = {}
   history.value = []
   members.value = []
+  localLogin.value = false
   password.value = ''
+  showPwd.value = false
   loginError.value = ''
   problem.value = ''
 }
@@ -282,9 +298,21 @@ async function start() {
   loading.value = true
   try {
     profile.value = await api('/me')
+    const error = readSsoError()
+    if (error) {
+      if (user.value) notify(error)
+      else loginError.value = error
+    }
+    const terminalId = new URLSearchParams(location.search).get('terminal')
+    if (terminalId) window.history.replaceState(null, '', '/')
     if (user.value) {
       onHash()
       await refresh()
+      if (terminalId && user.value?.sso) {
+        const target = assets.value.find(a => a.id === terminalId)
+        if (target) open('terminal', target, true)
+        else notify('服务器暂不可用，请重新确认访问权限。')
+      }
     }
   } catch (e) {
     loginError.value = e.message
@@ -335,7 +363,17 @@ onUnmounted(() => {
           <ShieldCheck />个人账号登录 · 独占到期自动释放
         </div>
       </div>
-      <form v-if="profile" @submit.prevent="login" class="sign-fields">
+      <section v-if="profile?.sso_enabled && !localLogin" class="sign-fields">
+        <h2>登录工作台</h2>
+        <p v-if="profile.sso_mock" class="sub">当前为本机测试环境，请选择模拟身份登录。</p>
+        <p v-else class="sub">使用公司账号登录，访问已授权的服务器。</p>
+        <p v-if="loginError" role="alert" class="danger-text">{{ loginError }}</p>
+        <a :href="apiRoot + '/sso/start'" class="btn primary login-button">
+          <ShieldCheck />{{ profile.sso_mock ? '模拟 SSO 登录' : '公司 SSO 登录' }}<ArrowRight />
+        </a>
+        <button type="button" class="link" @click="localLogin = true; loginError = ''">使用本地账号登录</button>
+      </section>
+      <form v-else-if="profile" @submit.prevent="login" class="sign-fields">
         <h2>登录工作台</h2>
         <p class="sub">使用 ServerHub 账号登录</p>
         <label class="label" for="username">用户名</label>
@@ -370,6 +408,10 @@ onUnmounted(() => {
         <p v-if="loginError" role="alert" class="danger-text">{{ loginError }}</p>
         <button class="btn primary login-button" :disabled="loading">
           {{ loading ? '登录中…' : '登录' }} <ArrowRight />
+        </button>
+        <button v-if="profile.sso_enabled" type="button" class="link" :disabled="loading"
+          @click="localLogin = false; loginError = ''; password = ''; showPwd = false">
+          返回 SSO 登录
         </button>
       </form>
       <section v-else class="sign-fields">
@@ -420,7 +462,7 @@ onUnmounted(() => {
               <button v-if="user.password_from_config" @click="menu = ''; notify('请修改 .env 中的 ADMIN_PASSWORD 并重启后端。')">
                 <KeyRound />密码设置说明
               </button>
-              <button v-else @click="open('password')"><KeyRound />修改密码</button>
+              <button v-else-if="!user.sso" @click="open('password')"><KeyRound />修改密码</button>
               <button @click="logout"><LogOut />退出登录</button>
             </div>
           </div>
@@ -552,7 +594,8 @@ onUnmounted(() => {
                   </div>
                 </td>
                 <td>{{ p.username }}</td>
-                <td title="登录网站和连接服务器使用同一个密码">统一管理</td>
+                <td v-if="p.sso">企业 SSO</td>
+                <td v-else title="登录网站和连接服务器使用同一个密码">本地账号</td>
                 <td>{{ p.is_admin ? '管理员' : '普通成员' }}</td>
                 <td>
                   <span class="badge" :class="p.active ? 'free' : 'offline'">{{
@@ -562,8 +605,15 @@ onUnmounted(() => {
                 <td>
                   <div class="actions">
                     <span v-if="p.password_from_config" class="sub" title="密码由部署配置统一管理">配置管理</span>
-                    <button v-else class="link" @click="open(p.id === user.id ? 'password' : 'reset', p)">
-                      {{ p.id === user.id ? '修改密码' : '重置密码' }}</button><button
+                    <button v-else-if="!p.sso" class="link" @click="open(p.id === user.id ? 'password' : 'reset', p)">
+                      {{ p.id === user.id ? '修改密码' : '重置密码' }}
+                    </button>
+                    <button
+                      v-if="!p.password_from_config && p.id !== user.id"
+                      class="link"
+                      @click="open('access', p)"
+                    >服务器权限</button>
+                    <button
                       v-if="p.id !== user.id && !p.password_from_config"
                       class="link"
                       :class="{ 'danger-text': p.active }"
@@ -603,14 +653,11 @@ onUnmounted(() => {
       @close="closeModal"
       @done="done"
     />
-    <WebTerminal
-      v-else-if="modal?.kind === 'terminal'"
-      :current-asset="currentAsset"
-      :now="now"
-      :item="modal.item"
-      :user="user"
-      :account="options.account"
+    <MemberAccess
+      v-else-if="modal?.kind === 'access' && user.is_admin"
+      :member="modal.item"
       @close="closeModal"
+      @changed="refresh()"
     />
     <ActionModal
       v-else-if="modal"
@@ -626,6 +673,14 @@ onUnmounted(() => {
       @next="open"
     />
   </template>
+  <WebTerminal
+    v-if="terminal"
+    v-bind="terminal"
+    :current-asset="assets.find(a => a.id === terminal.item.id)"
+    :now="now"
+    :expired="user?.id !== terminal.user.id"
+    @close="terminal = null; refresh()"
+  />
   <Transition
     ><div v-if="msg && !modal" role="status" class="toast">
       <Info />{{ msg }}<button aria-label="关闭提示" @click="msg = ''"><X /></button></div
