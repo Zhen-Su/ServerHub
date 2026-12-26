@@ -14,7 +14,7 @@ from orgs.utils import set_to_default_org
 from perms.models import AssetPermission
 from users.models import User
 from terminal.models import Session
-from . import leases, health, access
+from . import leases, health, access, sso
 from .common import RULE
 from .models import Member, Event, PoolAsset, Lease, SSHApproval
 from django.utils import timezone
@@ -52,6 +52,9 @@ def notify():
 if __name__ == '__main__':
     set_to_default_org()
     bootstrap()
+    if sso.enabled():
+        from .ssh_gateway import start_gateway
+        start_gateway()
     check_at = access_at = 0
     while True:
         close_old_connections()
