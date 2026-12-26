@@ -1,20 +1,19 @@
 """Seed only the private preview. Do not mix its credentials with real servers."""
 import http.cookiejar
 import json
-from pathlib import Path
 import secrets
 import subprocess
 import urllib.request
 from urllib.error import HTTPError
 
 
-def seed(config):
+def seed(config, project, runtime):
     origin = 'http://127.0.0.1:' + config['APP_PORT']
     jar = http.cookiejar.CookieJar()
     client = urllib.request.build_opener(urllib.request.ProxyHandler({}), urllib.request.HTTPCookieProcessor(jar))
 
     def api(path, data=None):
-        token = next((item.value for item in jar if item.name == 'sh_csrf'), '')
+        token = next((item.value for item in jar if item.name in ('sh_csrf', 'sh_sso_csrf')), '')
         request = urllib.request.Request(
             origin + '/api/v1/serverhub/' + path,
             None if data is None else json.dumps(data).encode(),
@@ -29,7 +28,7 @@ def seed(config):
 
     api('me')
     api('login', dict(username='admin', password=config['ADMIN_PASSWORD']))
-    state = Path('.runtime/preview.json')
+    state = runtime / 'preview.json'
     if not state.exists():
         state.write_text(json.dumps({f'node{i}': secrets.token_hex(24) for i in range(1, 5)}))
     passwords = json.loads(state.read_text())
@@ -42,10 +41,10 @@ def seed(config):
     addresses = {a['ip'] for a in board['assets']}
     for i, name in enumerate(['dev-01', 'dev-02', 'test-01', 'test-02'], 1):
         node = f'node{i}'
-        container = f'serverhub-next-{node}-1'
+        container = f'{project}-{node}-1'
         label = subprocess.check_output(['docker', 'inspect', '-f',
             '{{ index .Config.Labels "com.docker.compose.project" }}', container]).decode().strip()
-        if label != 'serverhub-next':
+        if label != project:
             raise RuntimeError('预览容器项目不符')
         subprocess.run(['docker', 'exec', '-i', container, 'chpasswd'], check=True,
                        input=f'root:{passwords[node]}\n'.encode())

@@ -1,0 +1,28 @@
+# Only for the isolated --mock-sso project. Never attach to real assets.
+services:
+  core:
+    image: serverhub-sso-core:local
+    environment:
+      SERVERHUB_SSO_MOCK: "1"
+    volumes:
+      - ./.runtime/sso/.env:/run/serverhub.env:ro
+  web:
+    image: serverhub-sso-web:local
+  mock-sso:
+    image: serverhub-sso-core:local
+    pull_policy: never
+    entrypoint: ["/opt/py3/bin/python", "-B", "/mock_sso.py"]
+    restart: unless-stopped
+    user: "65534:65534"
+    read_only: true
+    cap_drop: [ALL]
+    environment:
+      MOCK_CLIENT_SECRET: ${SERVERHUB_OIDC_CLIENT_SECRET}
+      MOCK_ISSUER: http://127.0.0.1:19090
+      MOCK_REDIRECT_URI: http://127.0.0.1:18090/api/v1/serverhub/sso/callback
+      MOCK_TOKEN_TTL: ${MOCK_TOKEN_TTL:-300}
+    volumes:
+      - ./ops/mock_sso.py:/mock_sso.py:ro
+    ports:
+      - "127.0.0.1:19090:9000"
+    networks: [entry]

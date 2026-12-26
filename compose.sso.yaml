@@ -1,0 +1,19 @@
+# Optional OIDC integration. Only expose the interactive SSH listener when enabled.
+services:
+  core:
+    environment:
+      SITE_URL: ${SERVERHUB_SITE_URL:?SSO site URL required}
+      DOMAINS: core,localhost,127.0.0.1,localhost:${APP_PORT},127.0.0.1:${APP_PORT},${SERVERHUB_SITE_HOST}
+      SERVERHUB_SSO_SSH_PORT: ${SERVERHUB_SSO_SSH_PORT:-2224}
+      SERVERHUB_OIDC_ISSUER: ${SERVERHUB_OIDC_ISSUER:?OIDC issuer required}
+      SERVERHUB_OIDC_AUTHORIZE: ${SERVERHUB_OIDC_AUTHORIZE:?Authorization endpoint required}
+      SERVERHUB_OIDC_TOKEN: ${SERVERHUB_OIDC_TOKEN:?Token endpoint required}
+      SERVERHUB_OIDC_JWKS: ${SERVERHUB_OIDC_JWKS:?JWKS endpoint required}
+      SERVERHUB_OIDC_CLIENT_ID: ${SERVERHUB_OIDC_CLIENT_ID:?Client ID required}
+      SERVERHUB_OIDC_CLIENT_SECRET: ${SERVERHUB_OIDC_CLIENT_SECRET:?Client secret required}
+      SERVERHUB_OIDC_SCOPES: ${SERVERHUB_OIDC_SCOPES:-openid profile groups}
+      SERVERHUB_OIDC_EMPLOYEE_CLAIM: ${SERVERHUB_OIDC_EMPLOYEE_CLAIM:-employee_number}
+      SERVERHUB_OIDC_GROUP: ${SERVERHUB_OIDC_GROUP:?Allowed group required}
+      SERVERHUB_DEACTIVATION_SECRET: ${SERVERHUB_DEACTIVATION_SECRET:-}
+    ports:
+      - "127.0.0.1:${SERVERHUB_SSO_SSH_PORT:-2224}:2224"
