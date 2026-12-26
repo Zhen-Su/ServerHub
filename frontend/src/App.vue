@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, watch, onMounted, onUnmounted, defineAsyncComponent } from 'vue'
+import { computed, ref, watch, onMounted, onUnmounted, nextTick, defineAsyncComponent } from 'vue'
 import {
   Server,
   Layers,
@@ -14,6 +14,7 @@ import {
   KeyRound,
   Clock3,
   UserRound,
+  ArrowLeft,
   ArrowRight,
   Info,
   Eye,
@@ -57,8 +58,9 @@ const terminal = ref(null),
   msg = ref(''),
   problem = ref(''),
   loading = ref(false)
-const localLogin = ref(false),
-  username = ref(''),
+const adminLogin = ref(false),
+  passwordField = ref(null),
+  identityLogin = ref(null),
   password = ref(''),
   loginError = ref(''),
   showPwd = ref(false)
@@ -197,7 +199,6 @@ async function refresh(manual = false) {
     }
     options.value = {
       manageAssets: board.manage_assets,
-      manageUsers: profile.value.manage_users,
       terminal: board.terminal_enabled,
       account: board.ssh_account,
     }
@@ -263,7 +264,7 @@ function clearSession() {
   options.value = {}
   history.value = []
   members.value = []
-  localLogin.value = false
+  adminLogin.value = false
   password.value = ''
   showPwd.value = false
   loginError.value = ''
@@ -279,16 +280,27 @@ async function logout() {
     notify(e.message)
   }
 }
-async function login() {
+async function switchLogin(admin) {
+  adminLogin.value = admin
+  loginError.value = ''
+  password.value = ''
+  showPwd.value = false
+  await nextTick()
+  if (admin) passwordField.value?.focus()
+  else identityLogin.value?.focus()
+}
+async function loginAdmin() {
+  if (loading.value) return
   loading.value = true
   loginError.value = ''
   try {
-    await api('/login', 'POST', { username: username.value.trim(), password: password.value })
+    await api('/login', 'POST', { username: 'admin', password: password.value })
+    const session = await api('/me')
     clearSession()
-    profile.value = await api('/me')
+    profile.value = session
     navigate('pool')
   } catch (e) {
-    loginError.value = e.message
+    loginError.value = e.status === 401 ? '管理员密码错误或账号不可用。' : e.message
   } finally {
     loading.value = false
   }
@@ -338,7 +350,16 @@ onMounted(() => {
   document.addEventListener('keydown', key)
   window.addEventListener('hashchange', onHash)
 })
-watch(page, () => (document.title = tabs.value.find((t) => t[0] === page.value)?.[1] + ' · ServerHub'))
+watch(
+  [page, user, adminLogin],
+  () => {
+    const title = user.value
+      ? tabs.value.find((t) => t[0] === page.value)?.[1]
+      : adminLogin.value ? '管理员登录' : '登录工作台'
+    document.title = (title || '工作台') + ' · ServerHub'
+  },
+  { immediate: true },
+)
 onUnmounted(() => {
   clearInterval(timer)
   clearTimeout(changeTimer)
@@ -353,49 +374,44 @@ onUnmounted(() => {
   <div v-else-if="!user" class="sign-in">
     <div class="sign-card">
       <div class="sign-art">
-        <div class="brand"><img src="/logo.svg" />ServerHub</div>
+        <div class="brand"><img src="/logo.svg" alt="" />ServerHub</div>
         <div class="sign-copy">
           <h1>服务器管理</h1>
-          <p>共享服务器可直接连接，需要单独使用时申请独占。</p>
+          <p>共享时可直接连接，需要单独使用时申请独占。</p>
         </div>
         <StatArt type="all" />
         <div class="sign-caption">
-          <ShieldCheck />个人账号登录 · 独占到期自动释放
+          <Clock3 />独占到期自动释放
         </div>
       </div>
-      <section v-if="profile?.sso_enabled && !localLogin" class="sign-fields">
+      <section v-if="profile && !adminLogin" class="sign-fields">
+        <div class="sign-symbol"><ShieldCheck /></div>
         <h2>登录工作台</h2>
-        <p v-if="profile.sso_mock" class="sub">当前为本机测试环境，请选择模拟身份登录。</p>
-        <p v-else class="sub">使用公司账号登录，访问已授权的服务器。</p>
+        <p v-if="profile.sso_enabled" class="sub">使用工号登录</p>
+        <p v-else class="sub" role="status">统一身份登录尚未启用，请联系管理员。</p>
         <p v-if="loginError" role="alert" class="danger-text">{{ loginError }}</p>
-        <a :href="apiRoot + '/sso/start'" class="btn primary login-button">
-          <ShieldCheck />{{ profile.sso_mock ? '模拟 SSO 登录' : '公司 SSO 登录' }}<ArrowRight />
+        <a v-if="profile.sso_enabled" ref="identityLogin" :href="apiRoot + '/sso/start'" class="btn primary login-button">
+          统一身份登录<ArrowRight />
         </a>
-        <button type="button" class="link" @click="localLogin = true; loginError = ''">使用本地账号登录</button>
+        <button v-else class="btn primary login-button" disabled>统一身份登录<ArrowRight /></button>
+        <button type="button" class="sign-switch" @click="switchLogin(true)"><KeyRound />管理员登录</button>
       </section>
-      <form v-else-if="profile" @submit.prevent="login" class="sign-fields">
-        <h2>登录工作台</h2>
-        <p class="sub">使用 ServerHub 账号登录</p>
-        <label class="label" for="username">用户名</label>
-        <div class="control">
-          <UserRound /><input
-            autofocus
-            id="username"
-            autocomplete="username"
-            required
-            v-model="username"
-            placeholder="请输入用户名"
-          />
-        </div>
+      <form v-else-if="profile" @submit.prevent="loginAdmin" class="sign-fields">
+        <div class="sign-symbol"><KeyRound /></div>
+        <h2>管理员登录</h2>
+        <p class="sub">管理员账号 <strong class="code">admin</strong></p>
+        <input type="hidden" autocomplete="username" name="username" value="admin" />
         <label class="label" for="password">密码</label>
         <div class="control">
           <LockKeyhole /><input
             id="password"
+            ref="passwordField"
+            name="password"
             autocomplete="current-password"
             required
             v-model="password"
             :type="showPwd ? 'text' : 'password'"
-            placeholder="请输入密码"
+            placeholder="请输入管理员密码"
           /><button
             class="icon"
             type="button"
@@ -409,9 +425,8 @@ onUnmounted(() => {
         <button class="btn primary login-button" :disabled="loading">
           {{ loading ? '登录中…' : '登录' }} <ArrowRight />
         </button>
-        <button v-if="profile.sso_enabled" type="button" class="link" :disabled="loading"
-          @click="localLogin = false; loginError = ''; password = ''; showPwd = false">
-          返回 SSO 登录
+        <button type="button" class="sign-switch" :disabled="loading" @click="switchLogin(false)">
+          <ArrowLeft />返回统一身份登录
         </button>
       </form>
       <section v-else class="sign-fields">
@@ -459,10 +474,9 @@ onUnmounted(() => {
                 </template>
                 <small>{{ user.username }}</small>
               </div>
-              <button v-if="user.password_from_config" @click="menu = ''; notify('请修改 .env 中的 ADMIN_PASSWORD 并重启后端。')">
+              <button v-if="user.is_admin && user.password_from_config" @click="menu = ''; notify('请修改 .env 中的 ADMIN_PASSWORD 并重启后端。')">
                 <KeyRound />密码设置说明
               </button>
-              <button v-else-if="!user.sso" @click="open('password')"><KeyRound />修改密码</button>
               <button @click="logout"><LogOut />退出登录</button>
             </div>
           </div>
@@ -482,14 +496,7 @@ onUnmounted(() => {
           <button v-if="problem || (last && !connected)" class="btn" :disabled="loading" @click="refresh(true)">
             <RefreshCw :class="{ spin: loading }" />{{ problem ? '立即重试' : '刷新' }}
           </button>
-          <button
-            class="btn primary"
-            v-if="page === 'members'"
-            :disabled="!options.manageUsers"
-            @click="open('create')"
-          >
-            <Plus />添加成员
-          </button>
+          <span v-if="page === 'members'" class="sub">成员由统一身份服务开通，首次登录后显示在列表中。</span>
           <button v-if="page === 'pool' && user.is_admin" class="btn" :disabled="!last" @click="open('groups')">
             <FolderCog />管理分组
           </button>
@@ -506,9 +513,6 @@ onUnmounted(() => {
         </div>
       </div>
       <div class="notice warning" v-if="problem"><Info />{{ problem }}</div>
-      <div v-if="page === 'members' && options.manageUsers === false" class="notice warning">
-        <Info />未开启账号统一管理，暂时无法添加成员。
-      </div>
       <Pool
         v-if="page === 'pool' || page === 'mine'"
         :key="page + user.id"
@@ -569,7 +573,7 @@ onUnmounted(() => {
       <section v-else-if="page === 'members'" class="panel">
         <div class="toolbar">
           <div class="control search">
-            <Search /><input v-model="keyword" placeholder="搜索姓名或用户名" />
+            <Search /><input v-model="keyword" placeholder="搜索姓名或工号" />
           </div>
           <div class="sub push">共 {{ people.length }} 位成员</div>
         </div>
@@ -578,8 +582,8 @@ onUnmounted(() => {
             <thead>
               <tr>
                 <th>成员姓名</th>
-                <th>用户名</th>
-                <th>账号管理</th>
+                <th>工号 / 账号</th>
+                <th>登录方式</th>
                 <th>角色</th>
                 <th>状态</th>
                 <th>操作</th>
@@ -594,8 +598,7 @@ onUnmounted(() => {
                   </div>
                 </td>
                 <td>{{ p.username }}</td>
-                <td v-if="p.sso">企业 SSO</td>
-                <td v-else title="登录网站和连接服务器使用同一个密码">本地账号</td>
+                <td>{{ p.sso ? '统一身份登录' : p.username === 'admin' ? '管理员登录' : '—' }}</td>
                 <td>{{ p.is_admin ? '管理员' : '普通成员' }}</td>
                 <td>
                   <span class="badge" :class="p.active ? 'free' : 'offline'">{{
@@ -603,18 +606,9 @@ onUnmounted(() => {
                   }}</span>
                 </td>
                 <td>
-                  <div class="actions">
-                    <span v-if="p.password_from_config" class="sub" title="密码由部署配置统一管理">配置管理</span>
-                    <button v-else-if="!p.sso" class="link" @click="open(p.id === user.id ? 'password' : 'reset', p)">
-                      {{ p.id === user.id ? '修改密码' : '重置密码' }}
-                    </button>
+                  <div v-if="p.sso && !p.is_admin && p.id !== user.id" class="actions">
+                    <button class="link" @click="open('access', p)">服务器权限</button>
                     <button
-                      v-if="!p.password_from_config && p.id !== user.id"
-                      class="link"
-                      @click="open('access', p)"
-                    >服务器权限</button>
-                    <button
-                      v-if="p.id !== user.id && !p.password_from_config"
                       class="link"
                       :class="{ 'danger-text': p.active }"
                       @click="open(p.active ? 'disable' : 'enable', p)"
@@ -622,6 +616,7 @@ onUnmounted(() => {
                       {{ p.active ? '停用' : '启用' }}
                     </button>
                   </div>
+                  <span v-else class="sub">—</span>
                 </td>
               </tr>
             </tbody>

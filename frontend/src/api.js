@@ -1,6 +1,5 @@
 export const apiRoot = '/api/v1/serverhub'
-// Cookies share a domain across ports. The isolated SSO preview uses its own pair.
-let csrfName = 'sh_csrf'
+const csrfName = 'sh_sso_csrf'
 
 export function readSsoError() {
   const url = new URL(window.location.href)
@@ -51,7 +50,6 @@ export async function api(path, method = 'GET', data) {
     if (result?.sessions_at) err.sessions_at = result.sessions_at
     throw err
   }
-  if (path === '/me') csrfName = result?.sso_mock ? 'sh_sso_csrf' : 'sh_csrf'
   return result
 }
 export function duration(m) {

@@ -31,11 +31,8 @@ const titles = {
   release: '释放服务器',
   cancel: '取消排队',
   details: '服务器详情',
-  create: '添加成员',
   disable: '停用成员',
   enable: '启用成员',
-  password: '修改密码',
-  reset: '重置密码',
   connect: '连接服务器',
   remove: '移出服务器池',
 }
@@ -68,7 +65,6 @@ watch(
 )
 const stale = computed(() => {
   const a = item.value
-  if (kind === 'create' && !props.options.manageUsers) return '未开启账号统一管理，暂时无法添加成员。'
   if (props.currentAsset === null) return '服务器已移出资源池。'
   if (kind === 'cancel' && (!originalEntry || a.queue[queued.value]?.id !== originalEntry.id))
     return mine.value ? '你已获得独占，无需取消排队。' : '原排队记录已结束。'
@@ -141,7 +137,6 @@ const maxExtra = computed(() => {
 const minutes = ref(Math.min(booking ? 120 : 60, maxExtra.value)),
   purpose = ref(''),
   custom = ref(![30, 60, 120, 240].includes(minutes.value))
-const fields = ref({ username: '', name: '', is_admin: false, password: '', current_password: '' })
 const loading = ref(false),
   error = ref('')
 const destructive = ['release', 'cancel', 'disable', 'remove'].includes(kind)
@@ -170,7 +165,6 @@ async function submit() {
   const operation = booking ? (waiting.value ? 'queue' : 'claim') : kind
   error.value = ''
   const action = async () => {
-    const data = fields.value
     if (booking) {
       if (!purpose.value.trim()) throw Error('请填写使用用途')
       return api('/assets/' + original.id + '/' + operation, 'POST', {
@@ -186,19 +180,8 @@ async function submit() {
       )
     if (kind === 'cancel') return api('/queue/' + originalEntry.id, 'DELETE')
     if (kind === 'remove') return api('/inventory/' + original.id, 'DELETE')
-    if (kind === 'create')
-      return api('/users', 'POST', {
-        username: data.username.trim(),
-        name: data.name.trim(),
-        password: data.password,
-        is_admin: data.is_admin,
-      })
     if (kind === 'disable' || kind === 'enable')
       return api('/users/' + original.id, 'PATCH', { active: kind === 'enable' })
-    if (kind === 'password')
-      return api('/password', 'POST', { current_password: data.current_password, password: data.password })
-    if (kind === 'reset')
-      return api('/users/' + original.id + '/password', 'POST', { password: data.password })
   }
   loading.value = true
   try {
@@ -209,10 +192,7 @@ async function submit() {
       cancel: '已取消排队',
       release: '已提交释放请求，正在确认回收状态',
       extend: '已提交续期请求',
-      create: '成员已添加，登录和连接服务器使用同一个密码',
       remove: '已移出服务器池，原资产和账号已保留',
-      password: '已更新密码',
-      reset: '已重置密码',
       disable: '已停用成员',
       enable: '已启用成员',
     }
@@ -453,54 +433,8 @@ async function submit() {
         </template>
         <div class="sub fine">到期或释放后会断开本次独占的连接。有人排队时不可续期。</div>
       </template>
-      <template v-if="kind === 'create'">
-        <label class="label" for="account">用户名</label>
-        <input
-          id="account"
-          required
-          v-model="fields.username"
-          placeholder="请输入用户名"
-          autofocus
-          autocomplete="off"
-        />
-        <label class="label" for="uname">姓名</label
-        ><input id="uname" required v-model="fields.name" placeholder="请输入显示名称" />
-      </template>
-      <div v-if="kind === 'reset'" class="desc">为 {{ item.name }}（{{ item.username }}）重置登录密码。</div>
-      <template v-if="kind === 'password'"
-        ><label class="label" for="old">当前密码</label
-        ><input
-          type="password"
-          id="old"
-          required
-          autocomplete="current-password"
-          v-model="fields.current_password"
-      /></template>
-      <template v-if="['create', 'password', 'reset'].includes(kind)">
-        <label class="label" for="pwd">{{ kind === 'create' ? '初始密码' : '新密码' }}</label>
-        <input
-          type="password"
-          id="pwd"
-          v-model="fields.password"
-          required
-          minlength="8"
-          maxlength="128"
-          placeholder="至少 8 个字符"
-          autocomplete="new-password"
-        />
-        <label class="check" v-if="kind === 'create'"
-          ><input type="checkbox" v-model="fields.is_admin" />设置为 ServerHub 管理员</label
-        >
-        <div class="sub fine">
-          {{
-            kind === 'create'
-              ? '登录 ServerHub 和连接服务器使用同一个密码。'
-              : '修改后，登录 ServerHub 和连接服务器都使用新密码。'
-          }}
-        </div>
-      </template>
       <p class="desc" v-if="kind === 'disable' || kind === 'enable'">
-        确认{{ kind === 'enable' ? '启用' : '停用' }}成员 {{ item.name }} 的登录和连接账号？
+        确认{{ kind === 'enable' ? '启用' : '停用' }} {{ item.name }}（{{ item.username }}）的工作台登录和服务器连接权限？
       </p>
       <div v-if="kind === 'disable'" class="notice warning">
         <TriangleAlert />停用后将断开该成员的 SSH 连接，取消排队并释放独占。

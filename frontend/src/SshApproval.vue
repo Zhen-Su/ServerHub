@@ -98,10 +98,9 @@ onUnmounted(() => clearInterval(timer))
       <div class="request-title">
         <Terminal />
         <h1>SSH 连接授权</h1>
-        <span v-if="profile?.sso_mock" class="badge">本机模拟</span>
       </div>
       <p v-if="step === 'loading'" role="status"><LoaderCircle class="spin" /> 正在查询连接请求…</p>
-      <p v-else-if="step === 'disabled'">当前工作台未开启 SSO 登录。</p>
+      <p v-else-if="step === 'disabled'">统一身份登录尚未启用，请联系管理员。</p>
       <form v-else-if="step === 'input'" @submit.prevent="lookup">
         <label for="code">请输入 SSH 客户端显示的 8 位授权码</label>
         <div class="control">
@@ -113,10 +112,10 @@ onUnmounted(() => clearInterval(timer))
         </button>
       </form>
       <template v-else-if="step === 'login'">
-        <p>请使用发起 SSH 连接的账号完成统一认证，随后核对连接信息。</p>
+        <p>请使用发起 SSH 连接的工号登录，核对授权码后确认连接。</p>
         <div class="code challenge">{{ formatted }}</div>
         <a class="btn primary" :href="apiRoot + '/sso/start?code=' + code">
-          <ShieldCheck />{{ profile.sso_mock ? '模拟 SSO 登录' : '公司 SSO 登录' }}
+          <ShieldCheck />统一身份登录
         </a>
       </template>
       <template v-else-if="step === 'pending'">
@@ -128,7 +127,7 @@ onUnmounted(() => clearInterval(timer))
         </dl>
         <p v-if="expired" class="danger-text" role="alert">授权码已过期，请在 SSH 客户端重新发起连接。</p>
         <template v-else>
-          <p class="warning notice">请核对终端中的授权码和目标服务器。若非本人发起，请拒绝。</p>
+          <p class="warning notice">请核对 SSH 客户端中的授权码和目标服务器。若非本人发起，请拒绝。</p>
           <p class="time"><Clock3 />剩余 {{ countdown(remaining) }}</p>
           <div class="buttons">
             <button class="btn" :disabled="busy" @click="send('deny')">拒绝</button>
@@ -174,7 +173,6 @@ onUnmounted(() => clearInterval(timer))
 }
 h1 { font-size: 21px; }
 .request-title svg { color: var(--blue); width: 22px; height: 22px; }
-.badge { background: var(--soft); color: var(--blue); }
 .control, p, .buttons { margin-top: 12px; }
 .challenge, input {
   font-size: 22px;

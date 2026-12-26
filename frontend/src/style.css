@@ -66,7 +66,6 @@ button,
 .link,
 .last,
 .person,
-.check,
 .label-event,
 .custom,
 .line,
@@ -1294,8 +1293,7 @@ dialog footer .btn {
   border-color: var(--blue);
 }
 .custom,
-.line,
-.check {
+.line {
   margin-top: 13px;
 }
 .custom input {
@@ -1304,11 +1302,6 @@ dialog footer .btn {
 .line svg {
   width: 14px;
   height: 14px;
-}
-.check input {
-  width: 16px;
-  height: 16px;
-  accent-color: var(--blue);
 }
 .fine {
   font-size: 12px;
@@ -1437,6 +1430,7 @@ dd {
   margin-top: 10px;
   font-size: 15px;
   color: #526384;
+  line-height: 1.65;
 }
 .sign-art .stat-art {
   color: #3668f4;
@@ -1444,7 +1438,8 @@ dd {
   max-width: 100%;
   height: 230px;
   position: absolute;
-  right: 14%;
+  margin: 0 auto;
+  inset-inline: 0;
   bottom: 57px;
 }
 .sign-caption {
@@ -1457,27 +1452,66 @@ dd {
 .sign-fields {
   padding: 45px clamp(35px, 5vw, 70px);
   align-self: center;
+  text-align: center;
+  min-width: 0;
+}
+.sign-symbol {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 20px;
+  color: var(--blue);
+  background: var(--soft);
+  border: 1px solid #dfe9ff;
+  border-radius: 16px;
+}
+.sign-symbol svg {
+  width: 30px;
+  height: 30px;
+  stroke-width: 1.7;
 }
 .sign-fields h2 {
   font-size: 25px;
   letter-spacing: -0.6px;
 }
 .sign-fields .sub {
-  margin: 9px 0 25px;
+  margin-top: 9px;
   font-size: 14px;
+  line-height: 1.6;
+  color: #62718b;
+}
+.sign-fields .label {
+  text-align: left;
 }
 .sign-fields .control {
   height: 45px;
 }
 .login-button {
   width: 100%;
-  margin: 27px 0 16px;
-  height: 44px;
+  margin: 28px 0 14px;
+  gap: 10px;
+  height: 46px;
   font-weight: 600;
+  font-size: 15px;
 }
+.sign-switch {
+  height: 34px;
+  color: #62718b;
+  font-size: 13px;
+}
+.sign-switch svg {
+  width: 15px;
+  height: 15px;
+}
+.sign-switch:hover:not(:disabled) {
+  color: var(--blue);
+}
+.sign-fields p.danger-text,
 form p.danger-text {
   font-size: 13px;
   margin-top: 12px;
+  overflow-wrap: anywhere;
 }
 @media (min-width: 1640px) {
   .wrap {
@@ -1883,6 +1917,7 @@ form p.danger-text {
   .sign-art .stat-art {
     width: 136px;
     height: 100px;
+    left: auto;
     right: 4%;
     bottom: 5%;
   }
