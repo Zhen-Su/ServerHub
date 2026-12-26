@@ -14,9 +14,10 @@ from orgs.utils import set_to_default_org
 from perms.models import AssetPermission
 from users.models import User
 from terminal.models import Session
-from . import leases, health
+from . import leases, health, access
 from .common import RULE
-from .models import Member, Event, PoolAsset, Lease
+from .models import Member, Event, PoolAsset, Lease, SSHApproval
+from django.utils import timezone
 
 logger = logging.getLogger(__name__)
 
@@ -51,10 +52,14 @@ def notify():
 if __name__ == '__main__':
     set_to_default_org()
     bootstrap()
-    check_at = 0
+    check_at = access_at = 0
     while True:
         close_old_connections()
         try:
+            if time.monotonic() >= access_at:
+                access_at = time.monotonic() + 5
+                SSHApproval.objects.filter(expires_at__lte=timezone.now()).delete()
+                access.reconcile_access()
             if time.monotonic() >= check_at:
                 health.refresh()
                 check_at = time.monotonic() + 15

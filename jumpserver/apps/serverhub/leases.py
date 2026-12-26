@@ -11,9 +11,9 @@ from rest_framework.response import Response
 from users.models import User
 
 from . import sessions
-from .common import endpoint, fail, is_admin, lock_asset, log, require_access
+from .common import HubError, endpoint, fail, is_admin, lock_asset, log, require_access
 from .health import health_data, require_online
-from .models import Lease, PoolAsset, QueueEntry
+from .models import AccessDenial, Lease, PoolAsset, QueueEntry
 
 
 logger = logging.getLogger(__name__)
@@ -72,6 +72,8 @@ def locked_record(model, pk):
 def asset_sessions(request, asset_id):
     if not PoolAsset.objects.filter(asset_id=asset_id).exists():
         fail(404, '服务器不在可用资源池')
+    if AccessDenial.objects.filter(user=request.user, asset_id=asset_id).exists():
+        fail(403, '服务器访问权限已收回')
     now = timezone.now()
     return Response({'sessions': sessions.describe(asset_id, request.user), 'sessions_at': now})
 
@@ -135,6 +137,7 @@ def extend(request, lease_id):
         fail(409, '已有成员排队，暂不支持续期')
     if not asset.is_active or not PoolAsset.objects.filter(asset=asset).exists():
         fail(409, '服务器不在可用资源池')
+    require_access(asset, request.user)
     require_online(asset)
     if lease.status != 'busy' or lease.expires_at <= timezone.now():
         fail(409, '当前独占已到期或正在释放')
@@ -202,6 +205,12 @@ def reconcile(asset_id):
     if not pool or health_data(pool)['host'] != 'online':
         return
     require_online(asset)
+    try:
+        require_access(asset, first.user)
+    except HubError:
+        log(first.user, '取消排队', '服务器授权已失效', asset)
+        first.delete()
+        return
     log(first.user, '自动分配', f'排队轮到，预计使用 {first.minutes} 分钟', asset)
     reserve(asset, first.user, first.minutes, first.purpose)
     first.delete()

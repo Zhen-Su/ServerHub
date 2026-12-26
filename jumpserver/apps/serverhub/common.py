@@ -14,7 +14,7 @@ from accounts.models import Account
 from assets.models import Asset
 from perms.models import AssetPermission
 from orgs.utils import set_to_default_org
-from .models import Event, Member, PoolAsset
+from .models import AccessDenial, Event, Member, PoolAsset
 
 RULE = 'ServerHub · 资源池默认共享'
 
@@ -100,6 +100,8 @@ def lock_asset(asset_id):
 def require_access(asset, user):
     if not asset.is_active or not user.is_valid or not PoolAsset.objects.filter(asset=asset).exists():
         fail(403, '该服务器或用户不可用')
+    if AccessDenial.objects.filter(user=user, asset=asset).exists():
+        fail(403, '这台服务器的访问权限已收回')
     target = Account.objects.filter(asset=asset, username='root', name='root', is_active=True).first()
     if target:
         account = ConnectionToken.get_user_permed_account(user, asset, str(target.id), 'ssh')

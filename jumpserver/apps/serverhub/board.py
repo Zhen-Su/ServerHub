@@ -14,7 +14,7 @@ from rest_framework.exceptions import PermissionDenied
 import requests
 from . import leases, health, policy
 from .common import endpoint, is_admin, require_access, lock_asset, log, fail, session_user
-from .models import Event, PoolGroup, PoolAsset
+from .models import AccessDenial, Event, PoolGroup, PoolAsset
 
 
 def options(asset, user):
@@ -33,6 +33,8 @@ def dashboard(request):
     admin = is_admin(user)
     rows = list(PoolAsset.objects.select_related('asset__platform', 'group')
                 .prefetch_related('asset__protocols').order_by('-created_at'))
+    denied = set(AccessDenial.objects.filter(user=user).values_list('asset_id', flat=True))
+    rows = [row for row in rows if row.asset_id not in denied]
     current = leases.snapshot([r.asset for r in rows], user)
     assets = []
     for row in rows:
@@ -57,7 +59,8 @@ def dashboard(request):
 def history(request):
     rows = Event.objects.all()
     if not is_admin(request.user):
-        rows = rows.exclude(asset_name='系统')
+        denied = AccessDenial.objects.filter(user=request.user).values_list('asset__name', flat=True)
+        rows = rows.exclude(asset_name='系统').exclude(asset_name__in=denied)
     return Response(list(rows.order_by('-at', 'id').values()[:500]))
 
 

@@ -1,7 +1,6 @@
 """Use the native authentication flow and keep its bearer token server-side."""
 import re
 from django.db import transaction, IntegrityError
-from django.db.models import F
 from django.middleware.csrf import get_token, rotate_token
 from django.urls import path
 from rest_framework.authentication import SessionAuthentication
@@ -10,10 +9,9 @@ from authentication.api.token import TokenCreateApi
 from authentication.backends.drf import AccessTokenAuthentication
 from orgs.utils import set_to_default_org
 from rbac.builtin import BuiltinRole
-from terminal.models import Session
 from users.models import User
 from .common import endpoint, fail, grant, is_admin, log
-from .models import Lease, Member, QueueEntry
+from .models import Member
 
 
 def public(user, admin=None):
@@ -111,7 +109,7 @@ def users(request):
 
 
 def target(pk):
-    user = User.objects.select_for_update().filter(pk=pk).first()
+    user = User.objects.select_for_update(no_key=True).filter(pk=pk).first()
     if not user or not Member.objects.filter(user=user).exists():
         fail(404, '未找到该成员')
     if user.username == 'admin':
@@ -129,17 +127,13 @@ def activate(request, user_id):
     if not active:
         if user.pk == request.user.pk:
             fail(409, '不能停用自己的账号')
-        if Lease.objects.filter(user=user).exists() or QueueEntry.objects.filter(user=user).exists():
-            fail(409, '请先释放服务器并取消排队')
-        if Session.objects.filter(user_id=str(user.pk), is_finished=False).exists():
-            fail(409, '该用户仍有在线终端，请先断开连接')
-    user.is_active = active
-    user.save(update_fields=['is_active'])
     if active:
+        user.is_active = True
+        user.save(update_fields=['is_active'])
         grant().users.add(user)
     else:
-        Member.objects.filter(user=user).update(session_version=F('session_version') + 1)
-        grant().users.remove(user)
+        from .access import deactivate
+        deactivate(user, request.user)
     log(request.user, '启用用户' if active else '停用用户', user.name)
     return Response(public(user))
 

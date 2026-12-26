@@ -50,11 +50,16 @@ def describe(asset_id, user):
 
 def disconnect_holder(lease, actor):
     """Return True only after Core confirms the holder's last session has closed."""
+    return disconnect(lease.user_id, actor, lease.asset_id)
+
+
+def disconnect(user_id, actor, asset_id=None):
     from terminal.api.session.task import create_sessions_tasks
 
-    ids = {str(pk) for pk in live(lease.asset_id).filter(
-        user_id=str(lease.user_id),
-    ).values_list('id', flat=True)}
+    rows = Session.objects.filter(user_id=str(user_id), is_finished=False)
+    if asset_id is not None:
+        rows = rows.filter(asset_id=str(asset_id))
+    ids = {str(pk) for pk in rows.values_list('id', flat=True)}
     if not ids:
         return True
 
