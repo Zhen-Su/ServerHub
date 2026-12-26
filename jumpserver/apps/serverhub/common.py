@@ -50,7 +50,7 @@ def session_user(session):
         from . import sso
         if not sso.enabled() or issuer != sso.ISSUER or 'hub_sso_until' not in session:
             return None
-    elif 'hub_sso_until' in session:
+    elif user.username != 'admin' or 'hub_sso_until' in session:
         return None
     return user
 

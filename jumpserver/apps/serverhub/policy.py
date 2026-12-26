@@ -7,7 +7,7 @@ from users.models import User
 
 from .common import lock_asset
 from .health import health_data
-from .models import AccessDenial, Lease, PoolAsset, QueueEntry
+from .models import AccessDenial, Lease, PoolAsset, QueueEntry, SSOIdentity
 
 
 logger = logging.getLogger(__name__)
@@ -29,6 +29,10 @@ def check_access(asset, user, stage):
         deny('服务器不在可用资源池')
     if not user or not user.is_valid:
         deny('该账号已停用或过期')
+    if user.username != 'admin':
+        from . import sso
+        if not sso.enabled() or not SSOIdentity.objects.filter(user=user, issuer=sso.ISSUER).exists():
+            deny('请使用统一身份登录')
     if AccessDenial.objects.filter(user=user, asset=asset).exists():
         deny('这台服务器的访问权限已收回')
     pool.asset = asset

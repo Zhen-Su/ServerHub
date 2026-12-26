@@ -27,7 +27,7 @@ from .models import Member, SSOIdentity, SSHApproval
 
 logger = logging.getLogger(__name__)
 ISSUER = os.getenv('SERVERHUB_OIDC_ISSUER', '')
-MOCK = os.getenv('SERVERHUB_SSO_MOCK') == '1'
+BUILTIN = os.getenv('SERVERHUB_BUILTIN_IDP') == '1'
 CLIENT = os.getenv('SERVERHUB_OIDC_CLIENT_ID', '')
 SECRET = os.getenv('SERVERHUB_OIDC_CLIENT_SECRET', '')
 GROUP = os.getenv('SERVERHUB_OIDC_GROUP', '')
@@ -41,7 +41,7 @@ def enabled():
 
 
 def flags():
-    return {'sso_enabled': enabled(), 'sso_mock': MOCK}
+    return {'sso_enabled': enabled()}
 
 
 def ssh_address():
@@ -50,11 +50,17 @@ def ssh_address():
 
 def provider_url(name):
     url = os.environ['SERVERHUB_OIDC_' + name]
-    if MOCK:
-        if (SITE != 'http://127.0.0.1:18090' or ISSUER != 'http://127.0.0.1:19090' or
-                url != {'AUTHORIZE': ISSUER + '/authorize', 'TOKEN': 'http://mock-sso:9000/token',
-                        'JWKS': 'http://mock-sso:9000/jwks'}[name]):
-            raise ValueError('Invalid preview configuration')
+    if BUILTIN:
+        # Only the bundled, loopback-bound stack may use HTTP. Its issuer
+        # and internal back channel cannot be overridden independently.
+        prefix = '/identity/realms/serverhub'
+        endpoint = prefix + '/protocol/openid-connect/'
+        expected = {'AUTHORIZE': SITE + endpoint + 'auth',
+                    'TOKEN': 'http://identity:8080' + endpoint + 'token',
+                    'JWKS': 'http://identity:8080' + endpoint + 'certs'}
+        if (not re.fullmatch(r'http://127\.0\.0\.1:[0-9]{4,5}', SITE) or
+                ISSUER != SITE + prefix or url != expected[name]):
+            raise ValueError('Invalid local provider configuration')
     elif any(urlsplit(u).scheme != 'https' or not urlsplit(u).hostname or urlsplit(u).username
              for u in (SITE, ISSUER, url)):
         raise ValueError('HTTPS required')
@@ -140,7 +146,8 @@ def claims_for(code, flow):
         ), timeout=8, allow_redirects=False)
         if response.status_code != 200:
             raise ValueError('Token rejected')
-        token = response.json()['id_token']
+        response_token = response.json()
+        token = response_token['id_token']
         kid = jwt.get_unverified_header(token)['kid']
         response = client.get(provider_url('JWKS'), timeout=8, allow_redirects=False)
         if response.status_code != 200:
@@ -155,7 +162,26 @@ def claims_for(code, flow):
         raise ValueError('Incorrect ID token binding')
     if isinstance(claims['aud'], list) and len(claims['aud']) > 1 and claims.get('azp') != CLIENT:
         raise ValueError('Missing authorized party')
-    return claims
+    # Only the local provider supports this backend logout contract. Keep
+    # the refresh credential in Django's server-side session, never in JS.
+    logout_token = response_token.get('refresh_token') if BUILTIN else None
+    return claims, logout_token
+
+
+def end_session(request):
+    refresh = request.session.get('hub_logout_token')
+    if not BUILTIN or not refresh:
+        return
+    try:
+        with requests.Session() as client:
+            client.trust_env = False
+            url = provider_url('TOKEN').removesuffix('token') + 'logout'
+            response = client.post(url, data=dict(client_id=CLIENT, client_secret=SECRET,
+                                                   refresh_token=refresh), timeout=4, allow_redirects=False)
+            if response.status_code not in (200, 204):
+                logger.warning('身份服务未确认退出 (%s)', response.status_code)
+    except (ValueError, KeyError, requests.RequestException):
+        logger.warning('身份服务暂时不可用，仅退出当前工作台会话')
 
 
 @transaction.atomic
@@ -182,7 +208,7 @@ def identify(claims):
         # Never link by username, email, or name alone.
         if User.objects.filter(username__iexact=username).exists():
             return None
-        user = accounts.provision(username, name.strip(), None)
+        user = accounts.provision(username, name.strip())
         SSOIdentity.objects.create(user=user, issuer=ISSUER, subject=subject)
         log(user, '首次 SSO 登录', username)
     if not user.is_valid or user.username != username:
@@ -203,7 +229,7 @@ def callback(request):
     if 'error' in request.GET or not request.GET.get('code'):
         return destination(code, 'denied')
     try:
-        claims = claims_for(request.GET['code'], flow)
+        claims, logout_token = claims_for(request.GET['code'], flow)
         lifetime = min(int(claims['exp']) - int(time.time()), 8 * 3600)
         if lifetime <= 0:
             return destination(code, 'expired')
@@ -226,6 +252,8 @@ def callback(request):
     bearer, _ = user.create_bearer_token(request, age=lifetime)
     accounts.open_session(request, member, bearer, lifetime)
     request.session['hub_sso_until'] = min(int(claims['exp']), int(time.time()) + lifetime)
+    if logout_token:
+        request.session['hub_logout_token'] = logout_token
     request.session['hub_challenge'] = flow['challenge']
     User.objects.filter(pk=user.pk).update(last_login=timezone.now())
     if terminal:
