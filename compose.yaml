@@ -1,7 +1,7 @@
-name: serverhub-next
+name: serverhub-sso
 services:
   core:
-    image: serverhub-next-core:local
+    image: serverhub-sso-core:local
     build:
       context: ./jumpserver
       target: serverhub
@@ -13,14 +13,12 @@ services:
       DB_PASSWORD: ${DB_PASSWORD:?Run python ops/start.py}
       REDIS_PASSWORD: ${REDIS_PASSWORD:?Run python ops/start.py}
       TZ: Asia/Shanghai
-      DOMAINS: core,localhost,127.0.0.1,localhost:${APP_PORT},127.0.0.1:${APP_PORT}
-      SITE_URL: http://127.0.0.1:${APP_PORT}
       SERVERHUB_SSH_PORT: ${SSH_PORT}
       LANGUAGE_CODE: zh
     volumes:
       - state:/opt/data
       - postgres:/var/lib/postgresql
-      - ./.env:/run/serverhub.env:ro
+      - ./.runtime/sso/.env:/run/serverhub.env:ro
     ports:
       - "127.0.0.1:${SSH_PORT}:2222"
     networks: [entry, pool]
@@ -31,7 +29,7 @@ services:
       start_period: 180s
       retries: 6
   web:
-    image: serverhub-next-web:local
+    image: serverhub-sso-web:local
     build: ./frontend
     pull_policy: never
     restart: unless-stopped

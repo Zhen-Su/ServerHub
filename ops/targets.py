@@ -1,4 +1,4 @@
-"""Seed only the private preview. Do not mix its credentials with real servers."""
+"""Register the optional four isolated SSH targets without creating members."""
 import http.cookiejar
 import json
 import secrets
@@ -13,7 +13,7 @@ def seed(config, project, runtime):
     client = urllib.request.build_opener(urllib.request.ProxyHandler({}), urllib.request.HTTPCookieProcessor(jar))
 
     def api(path, data=None):
-        token = next((item.value for item in jar if item.name in ('sh_csrf', 'sh_sso_csrf')), '')
+        token = next((item.value for item in jar if item.name == 'sh_sso_csrf'), '')
         request = urllib.request.Request(
             origin + '/api/v1/serverhub/' + path,
             None if data is None else json.dumps(data).encode(),
@@ -32,10 +32,6 @@ def seed(config, project, runtime):
     if not state.exists():
         state.write_text(json.dumps({f'node{i}': secrets.token_hex(24) for i in range(1, 5)}))
     passwords = json.loads(state.read_text())
-    members = {row['username'] for row in api('users')}
-    for username, name in [('alice', '林晓'), ('bob', '陈宇')]:
-        if username not in members:
-            api('users', dict(username=username, name=name, password=config['PREVIEW_PASSWORD']))
     board = api('dashboard')
     groups = {g['name']: g['id'] for g in board['groups']}
     addresses = {a['ip'] for a in board['assets']}
@@ -56,4 +52,4 @@ def seed(config, project, runtime):
                                   password=passwords[node], group_id=groups[group]))
     api('sync', {})
     api('logout', {})
-    print('隔离预览账号和四台测试机已就绪。')
+    print('四台隔离 SSH 主机已就绪。')

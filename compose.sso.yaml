@@ -1,4 +1,4 @@
-# Optional OIDC integration. Only expose the interactive SSH listener when enabled.
+# Required OIDC settings for both bundled and external identity providers.
 services:
   core:
     environment:

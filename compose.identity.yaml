@@ -1,0 +1,51 @@
+# Local identity provider. Only the browser login paths are proxied by web.
+services:
+  core:
+    environment:
+      SERVERHUB_BUILTIN_IDP: "1"
+  identity-db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: keycloak
+      POSTGRES_DB: keycloak
+      POSTGRES_PASSWORD: ${IDP_DB_PASSWORD:?Run python ops/start.py}
+    volumes:
+      - identity-db:/var/lib/postgresql/data
+    networks: [identity-data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "keycloak"]
+      interval: 5s
+      timeout: 4s
+      retries: 25
+  identity:
+    image: quay.io/keycloak/keycloak:26.8.4
+    restart: unless-stopped
+    command: ["start", "--import-realm"]
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://identity-db:5432/keycloak
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: ${IDP_DB_PASSWORD}
+      KC_HTTP_ENABLED: "true"
+      KC_HTTP_RELATIVE_PATH: /identity
+      KC_HOSTNAME: ${SERVERHUB_SITE_URL}/identity
+      KC_HEALTH_ENABLED: "true"
+      KC_CACHE: local
+      KC_LOG_LEVEL: warn
+      HUB_CLIENT_SECRET: ${SERVERHUB_OIDC_CLIENT_SECRET}
+      HUB_DIRECTORY_SECRET: ${IDP_DIRECTORY_SECRET:?Run python ops/start.py}
+      HUB_ORIGIN: ${SERVERHUB_SITE_URL}
+    volumes:
+      - ./ops/serverhub-realm.json:/opt/keycloak/data/import/serverhub-realm.json:ro
+      - ./ops/themes/serverhub:/opt/keycloak/themes/serverhub:ro
+    networks: [entry, identity-data]
+    mem_limit: 1536m
+    depends_on:
+      identity-db:
+        condition: service_healthy
+volumes:
+  identity-db: {}
+networks:
+  identity-data:
+    internal: true
