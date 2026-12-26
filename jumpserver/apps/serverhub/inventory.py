@@ -134,14 +134,11 @@ def remove(request, asset_id):
 
 @endpoint('POST', admin=True)
 def sync(request):
-    # PoolAsset points to the live asset. Only the grant and reachability need refreshing.
-    with transaction.atomic():
-        lock_inventory()
-        ids = list(PoolAsset.objects.values_list('asset_id', flat=True))
-        grant().assets.set(ids)
-        log(request.user, '同步资产', f'已同步 {len(ids)} 台服务器')
+    # PoolAsset points to the live asset. A refresh must not undo a revoked grant.
+    count = PoolAsset.objects.count()
     refresh()
-    return Response({'count': len(ids)})
+    log(request.user, '同步资产', f'已同步 {count} 台服务器')
+    return Response({'count': count})
 
 
 urlpatterns = [

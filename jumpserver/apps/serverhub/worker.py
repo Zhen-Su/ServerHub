@@ -33,10 +33,11 @@ def bootstrap():
         user.name = '管理员'
         user.reset_password(secret)
     Member.objects.update_or_create(user=user, defaults={'admin': True})
-    rule, _ = AssetPermission.objects.get_or_create(
+    rule, created = AssetPermission.objects.get_or_create(
         name=RULE, defaults={'accounts': ['root'], 'protocols': ['ssh']})
-    rule.users.set(Member.objects.filter(user__is_active=True).values_list('user_id', flat=True))
-    rule.assets.set(PoolAsset.objects.values_list('asset_id', flat=True))
+    if created:
+        rule.users.set(Member.objects.filter(user__is_active=True).values_list('user_id', flat=True))
+        rule.assets.set(PoolAsset.objects.values_list('asset_id', flat=True))
 
 
 def notify():
