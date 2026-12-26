@@ -15,6 +15,7 @@ import requests
 from . import leases, health, policy
 from .common import endpoint, is_admin, require_access, lock_asset, log, fail, session_user
 from .models import AccessDenial, Event, PoolGroup, PoolAsset
+from .sso import authorize_terminal, flags, ssh_address
 
 
 def options(asset, user):
@@ -22,9 +23,12 @@ def options(asset, user):
     port = int(os.environ.get('SERVERHUB_SSH_PORT', 2223))
     if not re.fullmatch(r'[a-zA-Z0-9_][a-zA-Z0-9_.-]*', user.username):
         fail(422, '用户名不支持客户端连接')
+    sso = hasattr(user, 'ssoidentity')
+    if sso:
+        host, port = ssh_address()
     login = f'{user.username}#ssh#root#{asset.pk}'
     return {'ssh_command': f'ssh -p {port} -l "{login}" {host}',
-            'ssh_client': {'host': host, 'port': port, 'username': login}}
+            'ssh_client': {'host': host, 'port': port, 'username': login, 'sso': sso}}
 
 
 @endpoint('GET')
@@ -50,7 +54,7 @@ def dashboard(request):
             health=probe, removable=admin and not state['sessions'] and not state['queue']
             and not state['lease'], **state))
     now = timezone.now()
-    return Response(dict(now=now, sessions_at=now, assets=assets, manage_assets=admin,
+    return Response(dict(**flags(), user_id=user.pk, now=now, sessions_at=now, assets=assets, manage_assets=admin,
                          groups=list(PoolGroup.objects.order_by('name').values('id', 'name')),
                          terminal_enabled=True, ssh_account='root'))
 
@@ -90,6 +94,10 @@ def connect(request, asset_id):
 def terminal(request, asset_id):
     # The browser receives only the connection ID and KoKo's one-use ticket.
     # Core rechecks the reservation when issuing, consuming and creating a session.
+    if request.session.get('hub_sso_until'):
+        challenge = authorize_terminal(request, asset_id)
+        if challenge is not None:
+            return challenge
     asset, account = checked_target(asset_id, request.user, '请求网页终端')
     with requests.Session() as client:
         client.trust_env = False

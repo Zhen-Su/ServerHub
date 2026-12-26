@@ -1,5 +1,6 @@
 """Shared authentication and the default organization's pool grant."""
 from functools import wraps
+import time
 from secrets import compare_digest
 from django.http import Http404
 from django.utils.timezone import now
@@ -14,7 +15,7 @@ from accounts.models import Account
 from assets.models import Asset
 from perms.models import AssetPermission
 from orgs.utils import set_to_default_org
-from .models import AccessDenial, Event, Member, PoolAsset
+from .models import AccessDenial, Event, Member, PoolAsset, SSOIdentity
 
 RULE = 'ServerHub · 资源池默认共享'
 
@@ -40,8 +41,18 @@ def session_user(session):
         return None
     if not user or not compare_digest(user.get_session_auth_hash(), session.get('hub_key', '')):
         return None
-    valid = Member.objects.filter(user=user, session_version=session.get('hub_version')).exists()
-    return user if valid else None
+    if session.get('hub_sso_until', float('inf')) <= time.time():
+        return None
+    if not Member.objects.filter(user=user, session_version=session.get('hub_version')).exists():
+        return None
+    issuer = SSOIdentity.objects.filter(user=user).values_list('issuer', flat=True).first()
+    if issuer:
+        from . import sso
+        if not sso.enabled() or issuer != sso.ISSUER or 'hub_sso_until' not in session:
+            return None
+    elif 'hub_sso_until' in session:
+        return None
+    return user
 
 
 def endpoint(*methods, admin=False, public=False):

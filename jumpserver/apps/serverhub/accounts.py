@@ -11,12 +11,12 @@ from orgs.utils import set_to_default_org
 from rbac.builtin import BuiltinRole
 from users.models import User
 from .common import endpoint, fail, grant, is_admin, log
-from .models import Member
+from .models import Member, SSOIdentity
 
 
 def public(user, admin=None):
     return dict(id=user.pk, username=user.username, connection_username=user.username, name=user.name,
-                active=user.is_active, is_admin=is_admin(user) if admin is None else admin,
+                active=user.is_active, sso=hasattr(user, 'ssoidentity'), is_admin=is_admin(user) if admin is None else admin,
                 password_from_config=user.username == 'admin')
 
 
@@ -42,22 +42,28 @@ class Login(TokenCreateApi):
         token = response.data.get('token')
         user = AccessTokenAuthentication.authenticate_credentials(token)[0] if token else None
         member = Member.objects.filter(user=user).first() if user else None
-        if not member:
+        if not member or hasattr(user, 'ssoidentity'):
             request.session.flush()
             return Response({'detail': '账号或密码错误，或当前账号不可用'}, status=401)
-        request.session.cycle_key()
-        request.session['hub_bearer'] = token
-        request.session['hub_version'] = member.session_version
-        request.session['hub_key'] = user.get_session_auth_hash()
-        request.session.set_expiry(8 * 3600)
-        rotate_token(request)
+        open_session(request, member, token)
         return Response({'user': public(user)})
+
+
+def open_session(request, member, token, age=8 * 3600):
+    request.session.cycle_key()
+    request.session['hub_bearer'] = token
+    request.session['hub_version'] = member.session_version
+    request.session['hub_key'] = member.user.get_session_auth_hash()
+    request.session.set_expiry(age)
+    rotate_token(request)
 
 
 @endpoint('GET', public=True)
 def me(request):
+    from .sso import flags
     get_token(request)
-    return Response({'manage_users': True, 'user': public(request.user) if request.user.is_authenticated else None})
+    return Response(dict(manage_users=True, **flags(), sso_expires_at=request.session.get('hub_sso_until'),
+                         user=public(request.user) if request.user.is_authenticated else None))
 
 
 @endpoint('POST', public=True)
@@ -75,9 +81,13 @@ def valid_password(value):
 
 
 def provision(username, name, password, admin=False):
-    user = User.objects.create(username=username, name=name, email=username+'@serverhub.invalid',
-                               is_first_login=False)
-    user.reset_password(valid_password(password))
+    user = User(username=username, name=name, email=username+'@serverhub.invalid', is_first_login=False)
+    if password is None:
+        user.source = User.Source.openid
+        user.set_unusable_password()
+    user.save()
+    if password is not None:
+        user.reset_password(valid_password(password))
     user.system_roles.add(BuiltinRole.system_user.get_role())
     user.org_roles.add(BuiltinRole.org_user.get_role())
     Member.objects.create(user=user, admin=admin)
@@ -88,7 +98,7 @@ def provision(username, name, password, admin=False):
 @endpoint('GET', 'POST', admin=True)
 def users(request):
     if request.method == 'GET':
-        members = Member.objects.select_related('user').order_by('user__date_joined', 'user_id')
+        members = Member.objects.select_related('user__ssoidentity').order_by('user__date_joined', 'user_id')
         return Response([public(m.user, m.admin) for m in members])
     body = request.data
     username, name = body.get('username'), body.get('name')
@@ -101,7 +111,7 @@ def users(request):
         with transaction.atomic():
             if User.objects.filter(username__iexact=username).exists():
                 fail(409, '该用户名已存在')
-            user = provision(username, name.strip(), body.get('password'), admin)
+            user = provision(username, name.strip(), valid_password(body.get('password')), admin)
             log(request.user, '创建用户', f'{user.name}（{username}）')
     except IntegrityError:
         fail(409, '该用户名或邮箱已存在')
@@ -150,6 +160,8 @@ def password(request, user_id=None):
         current = request.data.get('current_password')
         if not isinstance(current, str) or not user.check_password(current):
             fail(403, '当前密码错误')
+    if SSOIdentity.objects.filter(user=user).exists():
+        fail(409, 'SSO 账号由身份平台管理密码')
     user.is_first_login = False
     user.reset_password(valid_password(request.data.get('password')))
     if user_id is None:

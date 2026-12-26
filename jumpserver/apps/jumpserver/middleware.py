@@ -168,6 +168,9 @@ class SafeRedirectMiddleware:
     def __call__(self, request):
         response = self.get_response(request)
 
+        if getattr(response, 'serverhub_oidc_redirect', False):
+            # Set only by the ServerHub login view for the configured identity provider.
+            return response
         if not (300 <= response.status_code < 400):
             return response
         if (

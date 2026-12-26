@@ -260,6 +260,9 @@ else:
 # Keep the portal session separate from other applications on the same host.
 CSRF_COOKIE_NAME = 'sh_csrf'
 SESSION_COOKIE_NAME = 'sh_sessionid'
+if os.getenv('SERVERHUB_SSO_MOCK') == '1':
+    CSRF_COOKIE_NAME = 'sh_sso_csrf'
+    SESSION_COOKIE_NAME = 'sh_sso_sessionid'
 
 SESSION_COOKIE_AGE = CONFIG.SESSION_COOKIE_AGE
 SESSION_SAVE_EVERY_REQUEST = False
